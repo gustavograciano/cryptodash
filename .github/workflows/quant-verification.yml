@@ -22,6 +22,7 @@ jobs:
           python-version: '3.13'
       - run: dotnet test CryptoDash.sln
       - run: python scripts/verify-quant.py
+      - run: dotnet build tests/CryptoDash.PaperHarness/CryptoDash.PaperHarness.csproj
       - run: python scripts/verify-paper.py
       - run: npm ci
         working-directory: frontend

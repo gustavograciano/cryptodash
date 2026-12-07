@@ -8,6 +8,8 @@ Novos comandos: `python scripts/verify-paper.py` (fixture com socket/processo re
 
 Veja `PAPER-TRADING.md` e relatórios `paper-*.json`. Não foi realizado soak de 24 h nem deploy externo. O perfil `docker-compose.paper.yml` mantém o worker no servidor e aplica restart; é preciso um host continuamente ativo. O host de teste fica só em `tests/`, com guard Testing/loopback, não na API publicada.
 
+O primeiro CI identificou que `dotnet test` não compila o executável de aceite. O workflow agora compila `CryptoDash.PaperHarness` explicitamente antes do script; o script também falha imediatamente com o comando necessário se faltar o binário.
+
 Pendências: soak em host escolhido, alertas/relatório diário, arquivamento e métricas históricas completas; pesquisa fora da amostra; Testnet, exchangeInfo e conciliação externa; contrato Maestri. Alertas npm herdados permanecem 8. Não habilitar dinheiro real.
 
 ## Registro anterior — incremento 1

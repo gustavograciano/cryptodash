@@ -76,6 +76,7 @@ Endpoints novos: `POST /api/v1/trading/paper` e `GET /api/v1/trading/wallets/{id
 
 ```powershell
 dotnet tool restore
+dotnet build CryptoDash.sln
 dotnet test CryptoDash.sln
 python scripts/verify-quant.py
 python scripts/verify-paper.py

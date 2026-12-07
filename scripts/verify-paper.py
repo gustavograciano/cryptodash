@@ -195,6 +195,9 @@ def independent(detail):
 
 
 def main():
+    dll = ROOT / "tests/CryptoDash.PaperHarness/bin/Debug/net8.0/CryptoDash.PaperHarness.dll"
+    if not dll.is_file():
+        raise SystemExit("Build the acceptance host first: dotnet build tests/CryptoDash.PaperHarness/CryptoDash.PaperHarness.csproj")
     market = MarketFixture()
     try:
         with tempfile.TemporaryDirectory(prefix="criptodash-paper-") as folder:
@@ -219,7 +222,6 @@ def main():
             with open(folder / "host.log", "w", encoding="utf-8") as log:
                 def start():
                     nonlocal process
-                    dll = ROOT / "tests/CryptoDash.PaperHarness/bin/Debug/net8.0/CryptoDash.PaperHarness.dll"
                     process = subprocess.Popen(["dotnet", str(dll)], cwd=ROOT, env=env, stdout=log, stderr=log,
                                                creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
                     wait(lambda: request(base, "/health"), "acceptance host")
