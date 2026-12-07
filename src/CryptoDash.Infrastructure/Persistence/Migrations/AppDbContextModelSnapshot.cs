@@ -75,6 +75,163 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                     b.ToTable("ai_digests", (string)null);
                 });
 
+            modelBuilder.Entity("CryptoDash.Domain.Entities.AiPaperIntent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<long>("CreatedAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("DecisionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("decision_id");
+
+                    b.Property<string>("EvidenceJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("evidence_json");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("reason");
+
+                    b.Property<string>("RequestedAction")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("requested_action");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("state");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.Property<Guid>("WalletId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("wallet_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_ai_paper_intents");
+
+                    b.HasIndex("WalletId")
+                        .HasDatabaseName("ix_ai_paper_intents_wallet_id");
+
+                    b.HasIndex("UserId", "WalletId", "CreatedAt")
+                        .HasDatabaseName("ix_ai_paper_intents_user_id_wallet_id_created_at");
+
+                    b.ToTable("ai_paper_intents", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.AiPaperScenario", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("AccountId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("account_id");
+
+                    b.Property<long>("EndsAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("ends_at");
+
+                    b.Property<string>("IdempotencyKey")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("idempotency_key");
+
+                    b.Property<decimal>("InitialBtcBrl")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("initial_btc_brl");
+
+                    b.Property<decimal>("InitialCashBrl")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("initial_cash_brl");
+
+                    b.Property<decimal>("LastEquityBrl")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("last_equity_brl");
+
+                    b.Property<long>("LastMarkAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("last_mark_at");
+
+                    b.Property<decimal>("LastPriceBrl")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("last_price_brl");
+
+                    b.Property<string>("LocalDate")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("local_date");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("name");
+
+                    b.Property<string>("PolicyVersion")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("policy_version");
+
+                    b.Property<decimal>("SeedPrice")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("seed_price");
+
+                    b.Property<decimal>("SeedQuantity")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("seed_quantity");
+
+                    b.Property<string>("SeedQuoteJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("seed_quote_json");
+
+                    b.Property<long>("StartedAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("started_at");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.Property<Guid>("WalletId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("wallet_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_ai_paper_scenarios");
+
+                    b.HasIndex("AccountId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_ai_paper_scenarios_account_id");
+
+                    b.HasIndex("WalletId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_ai_paper_scenarios_wallet_id");
+
+                    b.HasIndex("UserId", "IdempotencyKey")
+                        .IsUnique()
+                        .HasDatabaseName("ix_ai_paper_scenarios_user_id_idempotency_key");
+
+                    b.ToTable("ai_paper_scenarios", (string)null);
+                });
+
             modelBuilder.Entity("CryptoDash.Domain.Entities.AportExecuted", b =>
                 {
                     b.Property<int>("Id")
@@ -1449,6 +1606,10 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                         .HasColumnType("text")
                         .HasColumnName("kind");
 
+                    b.Property<long?>("NotBeforeEventTime")
+                        .HasColumnType("bigint")
+                        .HasColumnName("not_before_event_time");
+
                     b.Property<decimal>("Quantity")
                         .HasPrecision(28, 12)
                         .HasColumnType("numeric(28,12)")
@@ -1615,10 +1776,24 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                         .HasColumnType("numeric(28,12)")
                         .HasColumnName("high_water");
 
+                    b.Property<decimal>("InitialAssetCost")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasDefaultValue(0m)
+                        .HasColumnName("initial_asset_cost");
+
                     b.Property<decimal>("InitialCash")
                         .HasPrecision(28, 12)
                         .HasColumnType("numeric(28,12)")
                         .HasColumnName("initial_cash");
+
+                    b.Property<decimal>("InitialQuantity")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasDefaultValue(0m)
+                        .HasColumnName("initial_quantity");
 
                     b.Property<long?>("LastOpenTime")
                         .HasColumnType("bigint")
@@ -1657,6 +1832,13 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                         .HasPrecision(28, 12)
                         .HasColumnType("numeric(28,12)")
                         .HasColumnName("quantity");
+
+                    b.Property<string>("QuoteAsset")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("USDT")
+                        .HasColumnName("quote_asset");
 
                     b.Property<decimal>("RealizedPnl")
                         .HasPrecision(28, 12)
@@ -1777,6 +1959,40 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("ix_users_email");
 
                     b.ToTable("users", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.AiPaperIntent", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.OfficeAgentRun", null)
+                        .WithMany()
+                        .HasForeignKey("Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_ai_paper_intents_office_agent_run_id");
+
+                    b.HasOne("CryptoDash.Domain.Entities.TradingWallet", null)
+                        .WithMany()
+                        .HasForeignKey("WalletId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_ai_paper_intents_trading_wallets_wallet_id");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.AiPaperScenario", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.TradingAccount", null)
+                        .WithOne("AiScenario")
+                        .HasForeignKey("CryptoDash.Domain.Entities.AiPaperScenario", "AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_ai_paper_scenarios_trading_accounts_account_id");
+
+                    b.HasOne("CryptoDash.Domain.Entities.TradingWallet", null)
+                        .WithMany()
+                        .HasForeignKey("WalletId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_ai_paper_scenarios_trading_wallets_wallet_id");
                 });
 
             modelBuilder.Entity("CryptoDash.Domain.Entities.AportExecuted", b =>
@@ -2015,6 +2231,8 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("CryptoDash.Domain.Entities.TradingAccount", b =>
                 {
+                    b.Navigation("AiScenario");
+
                     b.Navigation("Paper");
 
                     b.Navigation("Wallets");

@@ -6,12 +6,14 @@ namespace CryptoDash.Infrastructure.Persistence;
 
 public sealed class PaperRepository(AppDbContext db, TimeProvider clock) : IPaperRepository
 {
-    public async Task<IReadOnlyList<Guid>> AccountIdsAsync(CancellationToken ct) => await db.Set<TradingAccount>()
-        .Where(a => a.Environment == "Paper" && a.Paper != null && a.Paper.Enabled).OrderBy(a => a.Id).Select(a => a.Id).ToListAsync(ct);
+    public Task<IReadOnlyList<Guid>> AccountIdsAsync(CancellationToken ct) => AccountIdsForDatasetAsync(PaperData.DatasetId, ct);
+    public async Task<IReadOnlyList<Guid>> AccountIdsForDatasetAsync(string datasetId, CancellationToken ct) => await db.Set<TradingAccount>()
+        .Where(a => a.Environment == "Paper" && a.Paper != null && a.Paper.Enabled && a.Wallets.All(w => w.DatasetId == datasetId))
+        .OrderBy(a => a.Id).Select(a => a.Id).ToListAsync(ct);
 
     public async Task<TradingAccount?> LoadAsync(Guid id, CancellationToken ct)
     {
-        var account = await db.Set<TradingAccount>().Include(a => a.Paper).Include(a => a.Wallets)
+        var account = await db.Set<TradingAccount>().Include(a => a.Paper).Include(a => a.AiScenario).Include(a => a.Wallets)
             .SingleOrDefaultAsync(a => a.Id == id && a.Environment == "Paper", ct);
         if (account is null) return null;
         var wallets = account.Wallets.Select(w => w.Id).ToArray();

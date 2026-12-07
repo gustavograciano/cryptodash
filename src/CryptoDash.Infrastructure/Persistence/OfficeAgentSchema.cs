@@ -31,6 +31,8 @@ public static class OfficeAgentSchema
             if (Convert.ToInt32(await check.ExecuteScalarAsync(ct)) == 0) await Apply(new AddOfficeKnowledge());
             check.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='office_learning_notes'";
             if (Convert.ToInt32(await check.ExecuteScalarAsync(ct)) == 0) await Apply(new AddOfficeLearning());
+            check.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='ai_paper_scenarios'";
+            if (Convert.ToInt32(await check.ExecuteScalarAsync(ct)) == 0) await Apply(new AddAiPaper());
             await transaction.CommitAsync(ct);
         } finally { await db.Database.CloseConnectionAsync(); }
     }

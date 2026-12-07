@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, NavLink, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { isAxiosError } from 'axios';
 import { tradingApi } from './api';
@@ -46,6 +46,7 @@ export default function TradingPage({ view = 'desk' }: { view?: 'desk' | 'lab' |
   const currentPage = Math.min(page, pages - 1);
   const event = data?.decisions.find(x => x.correlationId === selected) ?? [...(data?.decisions ?? [])].reverse().find(x => x.signal !== 'AGUARDAR') ?? data?.decisions.at(-1);
   const suffix = id ? `?wallet=${id}` : '';
+  if (data?.summary.strategyVersion === "news-memory-paper-v1") return <Navigate to="/trading/ai-paper" replace />;
   return <div className="quant-shell">
     <aside className="quant-sidebar"><Link className="quant-brand" to="/portfolio">CriptoDash <span>Quant</span></Link>
       <p>Mesa quantitativa</p><nav aria-label="Navegação da mesa">

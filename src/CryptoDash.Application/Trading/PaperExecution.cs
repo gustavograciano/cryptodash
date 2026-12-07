@@ -7,9 +7,9 @@ public static partial class TradingEngine
     public static bool Reconciles(TradingWallet w, WalletLedgerTotals totals)
     {
         var pending = w.Decisions.SelectMany(d => d.Orders).Where(o => o.Status == "Pending").ToList();
-        return Money(w.Cash + w.LockedCash) == Money(w.InitialCash + totals.CashDelta) &&
-            Money(w.Quantity + w.LockedQuantity) == Money(totals.AssetDelta) && w.Fees == Money(totals.Fees) &&
-            w.RealizedPnl == Money(totals.RealizedPnl) && w.CostBasis == Money(-totals.CashDelta + totals.RealizedPnl) &&
+        return Money(w.Cash + w.LockedCash) == Money(w.InitialCash - w.InitialAssetCost + totals.CashDelta) &&
+            Money(w.Quantity + w.LockedQuantity) == Money(w.InitialQuantity + totals.AssetDelta) && w.Fees == Money(totals.Fees) &&
+            w.RealizedPnl == Money(totals.RealizedPnl) && w.CostBasis == Money(w.InitialAssetCost - totals.CashDelta + totals.RealizedPnl) &&
             w.LockedCash == Money(pending.Where(o => o.Side == "BUY").Sum(o => o.ReservedCash)) &&
             w.LockedQuantity == Money(pending.Where(o => o.Side == "SELL").Sum(o => o.Quantity)) &&
             w.Cash >= 0 && w.LockedCash >= 0 && w.Quantity >= 0 && w.LockedQuantity >= 0;
@@ -23,6 +23,7 @@ public static partial class TradingEngine
         var traced = false;
         foreach (var o in w.Decisions.SelectMany(d => d.Orders).Where(o => o.Status == "Pending").ToList())
         {
+            if (o.NotBeforeEventTime is { } signalAt && e.EventTime <= signalAt) continue;
             if (e.Candle.OpenTime < o.EligibleOpenTime) continue;
             if (o.Side == "BUY" && (account.Paused || w.FeedState != "Ready" || !reconciled))
             { Reject(w, o, "Entrada cancelada: conta pausada, feed incompleto ou divergência."); continue; }
@@ -31,17 +32,22 @@ public static partial class TradingEngine
             if (o.Side == "BUY" && (Money(gross + Money(gross * p.FeeRate)) > o.ReservedCash ||
                 o.Quantity * price * (p.StopFraction + 2 * (p.FeeRate + p.SlippageRate)) > w.InitialCash * p.MaxTradeLossFraction))
             { Reject(w, o, "Preço observado excede reserva ou perda planejada autorizada."); continue; }
+            if (AiPaperPolicy.Is(w) && o.Side == "BUY" && ((w.Quantity + w.LockedQuantity + o.Quantity) * price > w.InitialCash * p.MaxExposureFraction ||
+                gross + Money(gross * p.FeeRate) > w.InitialCash * .10m || gross < p.MinNotional))
+            { Reject(w, o, "Preço posterior excede exposição, valor por entrada ou filtro mínimo."); continue; }
             FillObserved(w, o, e, p); traced = true;
         }
         if (w.Quantity > 0 && w.PositionDecisionId is { } parent &&
+            (!AiPaperPolicy.Is(w) || Floor(w.Quantity, p.QuantityStep) > 0 && Floor(w.Quantity, p.QuantityStep) * e.Candle.Close >= p.MinNotional) &&
             (e.Candle.Close <= w.PositionStop || e.Candle.Close >= w.PositionTarget))
         {
+            var quantity = AiPaperPolicy.Is(w) ? Floor(w.Quantity, p.QuantityStep) : w.Quantity;
             var decision = w.Decisions.Single(d => d.Id == parent);
             var stop = e.Candle.Close <= w.PositionStop;
             var order = new TradingOrder { DecisionId = decision.Id, Side = "SELL", Kind = stop ? "ObservedStop" : "ObservedTarget",
-                Quantity = w.Quantity, EligibleOpenTime = e.EventTime, StopPrice = w.PositionStop, TargetPrice = w.PositionTarget,
+                Quantity = quantity, EligibleOpenTime = e.EventTime, StopPrice = w.PositionStop, TargetPrice = w.PositionTarget,
                 Reason = "Proteção virtual no preço observado; sem execução durante a indisponibilidade do feed." };
-            w.LockedQuantity = w.Quantity; w.Quantity = 0;
+            w.LockedQuantity += quantity; w.Quantity -= quantity;
             FillObserved(w, order, e, p); decision.Orders.Add(order); traced = true;
         }
         if (w.BenchmarkObservationId is null && w.FeedState == "Ready")

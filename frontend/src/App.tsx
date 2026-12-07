@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import LoginPage from './features/auth/LoginPage';
 import AuthGuard from './features/auth/AuthGuard';
 import PortfolioPage from './features/portfolio/PortfolioPage';
+const AiPaperPage = lazy(() => import('./features/trading/AiPaperPage'));
 const TradingPage = lazy(() => import('./features/trading/TradingPage'));
 const SpotTestnetPage = lazy(() => import('./features/trading/SpotTestnetPage'));
 const TradingOfficePage = lazy(() => import('./features/trading/office3d/OfficeExperience'));
@@ -15,6 +16,7 @@ export default function App() {
       <Route path="/trading" element={<AuthGuard><TradingPage /></AuthGuard>} />
       <Route path="/trading/lab" element={<AuthGuard><TradingPage view="lab" /></AuthGuard>} />
       <Route path="/trading/performance" element={<AuthGuard><TradingPage view="performance" /></AuthGuard>} />
+      <Route path="/trading/ai-paper" element={<AuthGuard><AiPaperPage /></AuthGuard>} />
       <Route path="/trading/testnet" element={<AuthGuard><SpotTestnetPage /></AuthGuard>} />
       <Route path="/trading/office" element={<AuthGuard><TradingOfficePage /></AuthGuard>} />
       <Route path="/trading/research" element={<AuthGuard><TradingResearchPage /></AuthGuard>} />

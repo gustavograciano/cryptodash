@@ -2,7 +2,7 @@ using CryptoDash.Domain.Entities;
 
 namespace CryptoDash.Application.Trading;
 
-public record PaperMarketEvent(string Key, long EventTime, bool IsClosed, Candle Candle, string RawPayload, DateTimeOffset ReceivedAt);
+public record PaperMarketEvent(string Key, long EventTime, bool IsClosed, Candle Candle, string RawPayload, DateTimeOffset ReceivedAt, string Symbol = "BTCUSDT");
 public record CreatePaperRequest { public TradingParameters Parameters { get; init; } = new(); }
 public record PaperStatusDto(string State, string Reason, DateTimeOffset ActivatedAt, DateTimeOffset? LastReceivedAt,
     long? LastEventTime, DateTimeOffset? LastRecoveryAt, decimal LastPrice, double? EventAgeSeconds,
@@ -41,6 +41,8 @@ public interface IPaperClockCalibration
 public interface IPaperRepository
 {
     Task<IReadOnlyList<Guid>> AccountIdsAsync(CancellationToken ct);
+    Task<IReadOnlyList<Guid>> AccountIdsForDatasetAsync(string datasetId, CancellationToken ct)
+        => datasetId == PaperData.DatasetId ? AccountIdsAsync(ct) : Task.FromResult<IReadOnlyList<Guid>>([]);
     Task<TradingAccount?> LoadAsync(Guid id, CancellationToken ct);
     Task<IReadOnlyList<Candle>> WindowAsync(string datasetId, long untilOpenTime, int take, CancellationToken ct);
     Task<IReadOnlyList<Candle>> RangeAsync(string datasetId, long fromOpenTime, long untilOpenTime, CancellationToken ct);

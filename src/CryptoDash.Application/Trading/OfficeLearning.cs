@@ -51,6 +51,10 @@ public static partial class OfficeLearningPolicy
     public static string Context(string context, string agent) {
         var root = JsonNode.Parse(context)!.AsObject();
         if (root["memory"] is JsonArray records) root["memory"] = new JsonArray(records.Where(x => x?["AgentId"]?.GetValue<string>() == agent).Take(3).Select(x => x!.DeepClone()).ToArray());
+        // Historical citations belong to the stored case, not to this call's allowed
+        // reference set. Hide nested IDs so models cite the visible case Id itself.
+        if (root["memory"] is JsonArray scoped) foreach (var record in scoped.OfType<JsonObject>())
+            if (record["Analysis"] is JsonObject analysis) analysis["MemoryIds"] = new JsonArray();
         return root.ToJsonString();
     }
     public static OfficeAnalysis Enrich(OfficeAnalysis analysis, string context) {

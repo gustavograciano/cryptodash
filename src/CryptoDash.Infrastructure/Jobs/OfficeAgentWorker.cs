@@ -18,11 +18,13 @@ public sealed class OfficeAgentWorker(IServiceScopeFactory scopes, OfficeAgentOp
                 if (options.AutoMeetings && DateTimeOffset.UtcNow >= nextAuto) {
                     nextAuto = DateTimeOffset.UtcNow.AddSeconds(30);
                     var trading = scope.ServiceProvider.GetRequiredService<TradingService>();
-                    var wallet = (await trading.ListAsync(options.OwnerUserId, ct)).FirstOrDefault(w => w.Environment == "Paper" && w.LastOpenTime is not null);
+                    var wallets = await trading.ListAsync(options.OwnerUserId, ct);
+                    var experiment = wallets.FirstOrDefault(w => w.StrategyVersion == AiPaperPolicy.Version);
+                    var wallet = experiment is not null ? (!experiment.Paused && experiment.FeedState == "Ready" ? experiment : null) : wallets.FirstOrDefault(w => w.Environment == "Paper" && w.LastOpenTime is not null);
                     if (wallet is not null) {
                         var status = await agents.GetAsync(options.OwnerUserId, wallet.WalletId, ct);
                         var waitingForFirstNewsFetch = status.Knowledge is { Enabled: true } news && news.Sources.Any(s => s.State == "NeverFetched");
-                        if (status.State == "Ready" && !waitingForFirstNewsFetch) await agents.RequestAsync(options.OwnerUserId, wallet.WalletId, ct);
+                        if (status.State == "Ready" && !waitingForFirstNewsFetch && (experiment is null || !status.Runs.Any(r => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - r.CreatedAt < 900000))) await agents.RequestAsync(options.OwnerUserId, wallet.WalletId, ct);
                     }
                 }
             } catch (OperationCanceledException) when (ct.IsCancellationRequested) { break; }

@@ -10,7 +10,7 @@ using CryptoDash.Application.Trading;
 
 namespace CryptoDash.Infrastructure.External.Binance;
 
-public sealed class BinancePublicFeed(HttpClient http, PaperOptions options, TimeProvider clock) : IPublicBinanceFeed
+public sealed class BinancePublicFeed(HttpClient http, PaperOptions options, TimeProvider clock, string symbol = "BTCUSDT") : IPublicBinanceFeed
 {
     public async Task SynchronizeClockAsync(CancellationToken ct)
     {
@@ -24,14 +24,14 @@ public sealed class BinancePublicFeed(HttpClient http, PaperOptions options, Tim
         using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
         calibration.Synchronize(body.RootElement.GetProperty("serverTime").GetInt64(), sent, calibration.HostUtcNow, Stopwatch.GetElapsedTime(timestamp));
     }
-    public static void ValidateOptions(PaperOptions p, bool testing = false)
+    public static void ValidateOptions(PaperOptions p, bool testing = false, string symbol = "BTCUSDT")
     {
         var rest = new Uri(p.RestBaseUrl); var stream = new Uri(p.StreamUrl);
         var loopbackFixture = testing && rest.IsLoopback && stream.IsLoopback;
-        if (rest.UserInfo.Length > 0 || stream.UserInfo.Length > 0 || rest.Query.Length > 0 || stream.Query.Length > 0 ||
+        if (symbol is not ("BTCUSDT" or "BTCBRL") || rest.UserInfo.Length > 0 || stream.UserInfo.Length > 0 || rest.Query.Length > 0 || stream.Query.Length > 0 ||
             (!loopbackFixture && (rest.Scheme != "https" || rest.Host != "data-api.binance.vision" || !rest.IsDefaultPort ||
              stream.Scheme != "wss" || stream.Host != "data-stream.binance.vision" || !stream.IsDefaultPort)) ||
-            rest.AbsolutePath != "/" || stream.AbsolutePath != "/ws/btcusdt@kline_1h")
+            rest.AbsolutePath != "/" || stream.AbsolutePath != $"/ws/{symbol.ToLowerInvariant()}@kline_1h")
             throw new InvalidOperationException("Paper aceita somente os endpoints oficiais de dados públicos; fixtures de loopback exigem ambiente Testing.");
         if (p.MaxEventAgeSeconds is < 1 or > 120 || p.ReceiveTimeoutSeconds is < 1 or > 120 ||
             p.IdlePollSeconds is < 1 or > 60 || p.ConnectionLifetimeSeconds is < 5 or > 23 * 3600 || p.RetryMaxSeconds is < 1 or > 300)
@@ -43,7 +43,7 @@ public sealed class BinancePublicFeed(HttpClient http, PaperOptions options, Tim
         var cursor = fromOpenTime;
         while (cursor <= untilOpenTime)
         {
-            using var response = await http.GetAsync($"/api/v3/klines?symbol=BTCUSDT&interval=1h&timeZone=0&startTime={cursor}&endTime={untilOpenTime + TradingEngine.Hour - 1}&limit=1000", ct);
+            using var response = await http.GetAsync($"/api/v3/klines?symbol={symbol}&interval=1h&timeZone=0&startTime={cursor}&endTime={untilOpenTime + TradingEngine.Hour - 1}&limit=1000", ct);
             response.EnsureSuccessStatusCode();
             await using var stream = await response.Content.ReadAsStreamAsync(ct);
             using var document = await JsonDocument.ParseAsync(stream, cancellationToken: ct);
@@ -88,23 +88,23 @@ public sealed class BinancePublicFeed(HttpClient http, PaperOptions options, Tim
                     payload.Write(buffer, 0, result.Count);
                 } while (!result.EndOfMessage);
             }
-            yield return Parse(Encoding.UTF8.GetString(payload.ToArray()), clock.GetUtcNow());
+            yield return Parse(Encoding.UTF8.GetString(payload.ToArray()), clock.GetUtcNow(), symbol);
         }
     }
 
-    public static PaperMarketEvent Parse(string json, DateTimeOffset receivedAt)
+    public static PaperMarketEvent Parse(string json, DateTimeOffset receivedAt, string symbol = "BTCUSDT")
     {
         using var doc = JsonDocument.Parse(json);
         var root = doc.RootElement;
         var k = root.GetProperty("k");
-        if (root.GetProperty("e").GetString() != "kline" || root.GetProperty("s").GetString() != "BTCUSDT" ||
-            k.GetProperty("s").GetString() != "BTCUSDT" || k.GetProperty("i").GetString() != "1h")
+        if (symbol is not ("BTCUSDT" or "BTCBRL") || root.GetProperty("e").GetString() != "kline" || root.GetProperty("s").GetString() != symbol ||
+            k.GetProperty("s").GetString() != symbol || k.GetProperty("i").GetString() != "1h")
             throw new TradingValidationException("Stream de mercado diferente de BTCUSDT/1h.");
         var c = new Candle(Timestamp(k.GetProperty("t")), Timestamp(k.GetProperty("T")), Number(k.GetProperty("o")),
             Number(k.GetProperty("h")), Number(k.GetProperty("l")), Number(k.GetProperty("c")), Number(k.GetProperty("v")));
         TradingEngine.ValidateCandle(c);
         return new(Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(json))), Timestamp(root.GetProperty("E")),
-            k.GetProperty("x").GetBoolean(), c, json, receivedAt);
+            k.GetProperty("x").GetBoolean(), c, json, receivedAt, symbol);
     }
     private static long Timestamp(JsonElement e) => BinanceDatasetSource.NormalizeTimestamp(e.GetInt64());
     private static decimal Number(JsonElement e) => decimal.Parse(e.GetString()!, CultureInfo.InvariantCulture);

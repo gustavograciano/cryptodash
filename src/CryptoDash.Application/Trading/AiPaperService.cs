@@ -1,0 +1,57 @@
+using System.Text.Json;
+using CryptoDash.Domain.Entities;
+
+namespace CryptoDash.Application.Trading;
+
+public sealed class AiPaperService(IAiPaperRepository repository, ITradingRepository trading, TradingService view,
+    IAiPaperQuoteFeed feed, AiPaperOptions options, OfficeAgentOptions agents, TimeProvider clock)
+{
+    public async Task<AiPaperReport?> CurrentAsync(int userId, CancellationToken ct) {
+        var scenario = await repository.FindAsync(userId, null, "brl-1500-v1", ct);
+        return scenario is null ? null : await GetAsync(userId, scenario.WalletId, ct);
+    }
+    public async Task<AiPaperReport> StartAsync(int userId, CreateAiPaperRequest request, CancellationToken ct) {
+        if (userId != agents.OwnerUserId) throw new KeyNotFoundException();
+        if (await repository.FindAsync(userId, null, "brl-1500-v1", ct) is { } existing) return await GetAsync(userId, existing.WalletId, ct);
+        if (!options.Enabled) throw new TradingValidationException("Experimento paper IA desabilitado.");
+        if ((await trading.ListAsync(userId, ct)).Count >= 20) throw new TradingValidationException("Limite de contas virtuais atingido.");
+        var quote = await feed.QuoteAsync(ct); var now = clock.GetUtcNow(); var at = now.ToUnixTimeMilliseconds();
+        if (at - quote.ObservedAt is < 0 or > 15000) throw new TradingValidationException("Cotação de ativação vencida.");
+        var price = TradingEngine.Money((quote.Bid + quote.Ask) / 2);
+        var p = new TradingParameters { InitialCash = 1500, MaxExposureFraction = .5m, MaxDailyLossFraction = .03m, MaxDrawdownFraction = .10m,
+            MaxOrdersPerDay = 6, QuantityStep = quote.QuantityStep, PriceTick = quote.PriceTick, MinNotional = quote.MinNotional };
+        TradingEngine.Validate(p);
+        var quantity = TradingEngine.Money(500 / price);
+        if (quantity <= 0) throw new TradingValidationException("Quantidade inicial inválida.");
+        if (await trading.DatasetAsync(AiPaperPolicy.DatasetId, ct) is null) await trading.AddDatasetAsync(AiPaperPolicy.Dataset(now), ct);
+        var account = new TradingAccount { UserId = userId, Environment = "Paper", Paper = new() { ActivatedAt = now } };
+        account.Paper.AccountId = account.Id;
+        var wallet = new TradingWallet { AccountId = account.Id, DatasetId = AiPaperPolicy.DatasetId, QuoteAsset = "BRL", StrategyVersion = AiPaperPolicy.Version,
+            ParametersJson = JsonSerializer.Serialize(p), InitialCash = 1500, InitialAssetCost = 500, InitialQuantity = quantity, Cash = 1000, Quantity = quantity,
+            CostBasis = 500, HighWater = 1500, BenchmarkCash = 1000, BenchmarkQuantity = quantity, UpdatedAt = now, FeedState = "Recovering",
+            FeedReason = "Aguardando sincronização e stream público BTCBRL.", PositionStop = decimal.Floor(price * .98m / p.PriceTick) * p.PriceTick,
+            PositionTarget = decimal.Floor(price * 1.04m / p.PriceTick) * p.PriceTick };
+        var seed = new TradingDecision { WalletId = wallet.Id, OpenTime = at, CloseTime = at, Signal = "SALDO_INICIAL", Equity = 1500, Cash = 1000, Quantity = quantity,
+            Benchmark = 1500, Reason = "Saldo virtual de abertura: R$ 500 em BTC e R$ 1.000 livres; não representa compra ou custo fiscal histórico.", RiskReason = "Experimento IA não validado; somente paper." };
+        wallet.PositionDecisionId = seed.Id; wallet.Decisions.Add(seed); account.Wallets.Add(wallet);
+        var zone = TimeZoneInfo.FindSystemTimeZoneById("America/Sao_Paulo"); var local = TimeZoneInfo.ConvertTime(now, zone);
+        var end = new DateTimeOffset(TimeZoneInfo.ConvertTimeToUtc(local.Date.AddDays(1), zone));
+        var scenario = new AiPaperScenario { UserId = userId, AccountId = account.Id, WalletId = wallet.Id, Name = "Teste R$ 1.500", IdempotencyKey = "brl-1500-v1",
+            PolicyVersion = AiPaperPolicy.Version, StartedAt = at, EndsAt = end.ToUnixTimeMilliseconds(), LocalDate = local.ToString("yyyy-MM-dd"),
+            InitialBtcBrl = 500, InitialCashBrl = 1000, SeedPrice = price, SeedQuantity = quantity, SeedQuoteJson = JsonSerializer.Serialize(quote),
+            LastMarkAt = at, LastEquityBrl = 1500, LastPriceBrl = price };
+        account.AiScenario = scenario;
+        var observation = new TradingObservation { Id = $"seed-{scenario.Id:N}", EventTime = at, Price = price, ReceivedAt = now, OpenTime = at, RawPayload = JsonSerializer.Serialize(quote) };
+        seed.ObservationId = observation.Id; wallet.BenchmarkObservationId = observation.Id; account.Paper.LastPrice = price;
+        await repository.CreateAsync(scenario, account, observation, ct);
+        return await GetAsync(userId, wallet.Id, ct);
+    }
+    public async Task<AiPaperReport> GetAsync(int userId, Guid walletId, CancellationToken ct) {
+        var s = await repository.FindAsync(userId, walletId, null, ct) ?? throw new KeyNotFoundException();
+        var detail = await view.GetAsync(userId, walletId, ct); var now = clock.GetUtcNow().ToUnixTimeMilliseconds();
+        var ended = now >= s.EndsAt; var fresh = (ended ? s.EndsAt : now) - s.LastMarkAt <= 30000;
+        var hold = TradingEngine.Money(s.InitialCashBrl + s.SeedQuantity * s.LastPriceBrl);
+        return new(s, detail, TradingEngine.Money(s.LastEquityBrl - 1500), hold, TradingEngine.Money(s.LastEquityBrl - hold), ended,
+            fresh ? ended ? "Ended" : "Live" : "Stale", await repository.IntentsAsync(userId, walletId, ct));
+    }
+}

@@ -12,6 +12,7 @@ public class TradingAccount
     public Guid Version { get; set; } = Guid.NewGuid();
     public List<TradingWallet> Wallets { get; set; } = new();
     public TradingPaperSession? Paper { get; set; }
+    public AiPaperScenario? AiScenario { get; set; }
 }
 
 public class TradingDataset
@@ -37,6 +38,9 @@ public class TradingWallet
     public string StrategyVersion { get; set; } = "trend-sma-v1";
     public string ParametersJson { get; set; } = "{}";
     public decimal InitialCash { get; set; }
+    public decimal InitialQuantity { get; set; }
+    public decimal InitialAssetCost { get; set; }
+    public string QuoteAsset { get; set; } = "USDT";
     public decimal Cash { get; set; }
     public decimal LockedCash { get; set; }
     public decimal Quantity { get; set; }
@@ -93,6 +97,7 @@ public class TradingOrder
     public decimal StopPrice { get; set; }
     public decimal TargetPrice { get; set; }
     public long EligibleOpenTime { get; set; }
+    public long? NotBeforeEventTime { get; set; }
     public List<TradingFill> Fills { get; set; } = new();
 }
 

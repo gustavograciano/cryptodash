@@ -6,8 +6,9 @@ using Microsoft.Extensions.Logging;
 namespace CryptoDash.Infrastructure.Jobs;
 
 public sealed class BinancePaperWorker(IServiceScopeFactory scopes, IPublicBinanceFeed feed, PaperOptions options,
-    TimeProvider clock, ILogger<BinancePaperWorker> logger) : BackgroundService
+    TimeProvider clock, ILogger<BinancePaperWorker> logger, string datasetId = PaperData.DatasetId) : BackgroundService
 {
+    internal Task RunFeedAsync(CancellationToken ct) => ExecuteAsync(ct);
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         if (!options.Enabled) return;
@@ -49,7 +50,7 @@ public sealed class BinancePaperWorker(IServiceScopeFactory scopes, IPublicBinan
                         await foreach (var page in feed.BackfillAsync(from, until, stoppingToken))
                         {
                             using var scope = scopes.CreateScope();
-                            await scope.ServiceProvider.GetRequiredService<IPaperRepository>().StoreCandlesAsync(PaperData.DatasetId, page, "Binance REST", clock.GetUtcNow(), stoppingToken);
+                            await scope.ServiceProvider.GetRequiredService<IPaperRepository>().StoreCandlesAsync(datasetId, page, "Binance REST", clock.GetUtcNow(), stoppingToken);
                         }
                         foreach (var id in recover)
                         {
@@ -98,7 +99,7 @@ public sealed class BinancePaperWorker(IServiceScopeFactory scopes, IPublicBinan
     private async Task<IReadOnlyList<Guid>> Accounts(CancellationToken ct)
     {
         using var scope = scopes.CreateScope();
-        return await scope.ServiceProvider.GetRequiredService<IPaperRepository>().AccountIdsAsync(ct);
+        return await scope.ServiceProvider.GetRequiredService<IPaperRepository>().AccountIdsForDatasetAsync(datasetId, ct);
     }
     private async Task MarkAll(IReadOnlyList<Guid> ids, string state, string reason, CancellationToken ct)
     {

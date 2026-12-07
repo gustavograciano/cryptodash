@@ -1,0 +1,28 @@
+using CryptoDash.Application.Trading;
+using CryptoDash.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace CryptoDash.Infrastructure.Persistence;
+
+public sealed class AiPaperRepository(AppDbContext db) : IAiPaperRepository, IAiPaperMandateReader
+{
+    public Task<AiPaperScenario?> FindAsync(int userId, Guid walletId, CancellationToken ct) => FindAsync(userId, walletId, null, ct);
+    public Task<AiPaperScenario?> FindAsync(int userId, Guid? walletId, string? key, CancellationToken ct) => db.Set<AiPaperScenario>().AsNoTracking()
+        .SingleOrDefaultAsync(s => s.UserId == userId && (walletId == null || s.WalletId == walletId) && (key == null || s.IdempotencyKey == key), ct);
+    public async Task CreateAsync(AiPaperScenario scenario, TradingAccount account, TradingObservation observation, CancellationToken ct) {
+        db.Add(account); db.Add(observation);
+        try { await db.SaveChangesAsync(ct); }
+        catch (DbUpdateException) { db.ChangeTracker.Clear(); throw new TradingConflictException("Cenário já criado ou conta alterada; recarregue a página."); }
+    }
+    public async Task<IReadOnlyList<AiPaperIntent>> IntentsAsync(int userId, Guid walletId, CancellationToken ct) => await db.Set<AiPaperIntent>().AsNoTracking()
+        .Where(x => x.UserId == userId && x.WalletId == walletId).OrderByDescending(x => x.CreatedAt).Take(100).ToListAsync(ct);
+    public Task<AiPaperIntent?> IntentAsync(Guid runId, CancellationToken ct) => db.Set<AiPaperIntent>().AsNoTracking().SingleOrDefaultAsync(x => x.Id == runId, ct);
+    public async Task<IReadOnlyList<OfficeAgentRun>> PendingRunsAsync(int userId, CancellationToken ct) => await db.Set<OfficeAgentRun>().AsNoTracking()
+        .Where(r => r.UserId == userId && r.CompletedAt != null && db.Set<AiPaperScenario>().Any(s => s.UserId == userId && s.WalletId == r.WalletId)
+            && !db.Set<AiPaperIntent>().Any(i => i.Id == r.Id)).OrderBy(r => r.CreatedAt).Take(16).ToListAsync(ct);
+    public async Task CommitAsync(AiPaperIntent intent, TradingAccount account, CancellationToken ct) {
+        db.Add(intent); account.Version = Guid.NewGuid();
+        try { await db.SaveChangesAsync(ct); }
+        catch (DbUpdateException) { db.ChangeTracker.Clear(); throw new TradingConflictException("Proposta já aplicada ou conta alterada; nova leitura necessária."); }
+    }
+}

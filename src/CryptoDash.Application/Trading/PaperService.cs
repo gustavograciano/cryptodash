@@ -57,6 +57,7 @@ public sealed class PaperService(ITradingRepository trading, IPaperRepository re
     {
         var a = await repository.LoadAsync(id, ct);
         if (a?.Paper is null) return false;
+        var datasetId = a.Wallets.Select(w => w.DatasetId).Distinct().Single();
         if (a.Paper.State == "Conflict") return false;
         if (clock is IPaperClockCalibration { IsSynchronized: false })
         { SetState(a, "Recovering", "Aguardando sincronização válida do horário público."); await trading.SaveAsync(a, ct); return false; }
@@ -64,8 +65,8 @@ public sealed class PaperService(ITradingRepository trading, IPaperRepository re
         var latest = PaperData.HourFloor(now) - TradingEngine.Hour;
         var maxPeriod = a.Wallets.Max(w => TradingEngine.Parameters(w).SlowPeriod);
         var from = a.Paper.LastClosedOpenTime is { } last ? last + TradingEngine.Hour : latest - maxPeriod * TradingEngine.Hour;
-        var rows = await repository.RangeAsync(PaperData.DatasetId, from, latest, ct);
-        var window = (await repository.WindowAsync(PaperData.DatasetId, from - TradingEngine.Hour, maxPeriod, ct)).ToList();
+        var rows = await repository.RangeAsync(datasetId, from, latest, ct);
+        var window = (await repository.WindowAsync(datasetId, from - TradingEngine.Hour, maxPeriod, ct)).ToList();
         var totals = await repository.LedgerAsync(id, ct);
         var reconciled = a.Wallets.All(w => TradingEngine.Reconciles(w, totals.Single(t => t.WalletId == w.Id)));
         SetState(a, reconciled ? "Recovering" : "Conflict", reconciled
@@ -78,7 +79,8 @@ public sealed class PaperService(ITradingRepository trading, IPaperRepository re
             window.Add(c);
             foreach (var w in a.Wallets.OrderBy(w => w.StrategyVersion, StringComparer.Ordinal))
             {
-                TradingEngine.RecordClosed(a, w, window, window.Count - 1, reconciled, allowOrders: false);
+                if (AiPaperPolicy.Is(w)) w.LastOpenTime = c.OpenTime;
+                else TradingEngine.RecordClosed(a, w, window, window.Count - 1, reconciled, allowOrders: false);
                 w.UpdatedAt = now;
             }
             a.Paper.LastClosedOpenTime = c.OpenTime;
@@ -86,7 +88,7 @@ public sealed class PaperService(ITradingRepository trading, IPaperRepository re
             if (window.Count > maxPeriod) window.RemoveAt(0);
             expected += TradingEngine.Hour;
         }
-        var tail = await repository.WindowAsync(PaperData.DatasetId, latest, maxPeriod, ct);
+        var tail = await repository.WindowAsync(datasetId, latest, maxPeriod, ct);
         var complete = reconciled && a.Paper.LastClosedOpenTime == latest && tail.Count == maxPeriod &&
             tail[^1].OpenTime == latest && !tail.Zip(tail.Skip(1)).Any(x => x.First.OpenTime + TradingEngine.Hour != x.Second.OpenTime);
         if (a.Paper.State != "Conflict") SetState(a, complete ? "Ready" : rows.Count == 256 ? "Recovering" : "Gap", complete
@@ -104,12 +106,16 @@ public sealed class PaperService(ITradingRepository trading, IPaperRepository re
         var fresh = clock is not IPaperClockCalibration { IsSynchronized: false } && age >= -5000 && age <= options.MaxEventAgeSeconds * 1000L && e.EventTime >= e.Candle.OpenTime &&
             (e.IsClosed ? e.EventTime >= e.Candle.CloseTime && e.EventTime - e.Candle.CloseTime <= options.MaxEventAgeSeconds * 1000L
                         : e.EventTime <= e.Candle.CloseTime + 5000);
-        // Market rows commit separately, before loading financial state. A crash here
-        // leaves data to replay, never half an economic operation.
-        if (fresh && e.IsClosed) await repository.StoreCandlesAsync(PaperData.DatasetId, new[] { e.Candle }, "Binance WebSocket", now, ct);
         var a = await repository.LoadAsync(id, ct);
         if (a?.Paper is null) return false;
         var session = a.Paper;
+        var datasetId = e.Symbol switch { "BTCUSDT" => PaperData.DatasetId, "BTCBRL" => AiPaperPolicy.DatasetId, _ => "" };
+        if (datasetId == "" || a.Wallets.Any(w => w.DatasetId != datasetId)) {
+            session.RejectedEvents++; await trading.SaveAsync(a, ct); return false;
+        }
+        // Public rows commit separately after pair validation, before financial changes.
+        // Account concurrency still protects the later economic commit.
+        if (fresh && e.IsClosed) await repository.StoreCandlesAsync(datasetId, new[] { e.Candle }, "Binance WebSocket", now, ct);
         if (session.State == "Conflict" || e.EventTime < session.ActivatedAt.ToUnixTimeMilliseconds())
         {
             session.RejectedEvents++;
@@ -134,6 +140,10 @@ public sealed class PaperService(ITradingRepository trading, IPaperRepository re
         var totals = await repository.LedgerAsync(id, ct);
         var reconciled = a.Wallets.All(w => TradingEngine.Reconciles(w, totals.Single(t => t.WalletId == w.Id)));
         if (!reconciled) SetState(a, "Conflict", "Divergência no razão da conta paper. Intervenção necessária.");
+        if (a.AiScenario is { } expired && e.EventTime >= expired.EndsAt) {
+            a.Paused = true;
+            foreach (var w in a.Wallets) TradingEngine.CancelAiPaperIntents(w);
+        }
         var traced = false;
         if (reconciled && session.State != "Conflict")
         {
@@ -142,11 +152,17 @@ public sealed class PaperService(ITradingRepository trading, IPaperRepository re
             if (e.IsClosed && session.State == "Ready" && session.LastClosedOpenTime < e.Candle.OpenTime)
             {
                 var period = a.Wallets.Max(w => TradingEngine.Parameters(w).SlowPeriod);
-                var history = await repository.WindowAsync(PaperData.DatasetId, e.Candle.OpenTime, period, ct);
-                foreach (var w in a.Wallets.OrderBy(w => w.StrategyVersion, StringComparer.Ordinal))
-                    TradingEngine.RecordClosed(a, w, history, history.Count - 1, reconciled, observationId: e.Key);
+                var history = await repository.WindowAsync(datasetId, e.Candle.OpenTime, period, ct);
+                foreach (var w in a.Wallets.OrderBy(w => w.StrategyVersion, StringComparer.Ordinal)) {
+                    if (AiPaperPolicy.Is(w)) w.LastOpenTime = e.Candle.OpenTime;
+                    else TradingEngine.RecordClosed(a, w, history, history.Count - 1, reconciled, observationId: e.Key);
+                }
                 session.LastClosedOpenTime = e.Candle.OpenTime; traced = true;
             }
+        }
+        if (a.AiScenario is { } scenario && e.EventTime < scenario.EndsAt) {
+            scenario.LastMarkAt = e.EventTime; scenario.LastPriceBrl = e.Candle.Close;
+            scenario.LastEquityBrl = TradingEngine.Equity(a.Wallets.Single(), e.Candle.Close);
         }
         if (traced) await repository.StageObservationAsync(e, ct);
         session.LastEventTime = e.EventTime; session.LastReceivedAt = now; session.LastPrice = e.Candle.Close;

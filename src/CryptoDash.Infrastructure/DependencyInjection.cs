@@ -48,6 +48,16 @@ public static class DependencyInjection
         }).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(5) }),
             tentativas: 2, atrasoBase: TimeSpan.FromSeconds(2), timeoutTotal: TimeSpan.FromSeconds(45));
         services.AddHostedService<BinancePaperWorker>();
+        var aiPaper = new CryptoDash.Application.Trading.AiPaperOptions(); config.GetSection("AiPaper").Bind(aiPaper); services.AddSingleton(aiPaper);
+        services.AddScoped<AiPaperRepository>();
+        services.AddScoped<CryptoDash.Application.Trading.IAiPaperRepository>(sp => sp.GetRequiredService<AiPaperRepository>());
+        services.AddScoped<CryptoDash.Application.Trading.IAiPaperMandateReader>(sp => sp.GetRequiredService<AiPaperRepository>());
+        services.AddHttpClient("AiPaperPublic", c => c.Timeout = TimeSpan.FromSeconds(15))
+            .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
+        services.AddHttpClient<CryptoDash.Application.Trading.IAiPaperQuoteFeed, CryptoDash.Infrastructure.External.Binance.AiPaperQuoteFeed>(c => c.Timeout = TimeSpan.FromSeconds(15))
+            .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
+        services.AddHostedService<BinanceBrlPaperWorker>();
+        services.AddHostedService<AiPaperApplier>();
 
         var testnet = new CryptoDash.Application.Trading.SpotTestnetOptions();
         config.GetSection("BinanceSpotTestnet").Bind(testnet);

@@ -119,3 +119,5 @@ A demonstração de replay de Binance Spot, com três telas, livro de execuçõe
 Equipe especializada, fontes de notícias e consultas antes dos pareceres: [incremento 7](docs/quant/OFFICE-SPECIALISTS.md).
 
 Análise própria, memória dos especialistas e revisão prospectiva: [analysis-v1](docs/quant/OFFICE-LEARNING.md).
+
+Paper IA com notícias, memória e cenário BTC/BRL de R$ 1.500: [contrato do experimento](docs/quant/ai-paper.md). Dinheiro real continua desabilitado.

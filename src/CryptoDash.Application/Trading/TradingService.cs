@@ -166,7 +166,7 @@ public sealed class TradingService(ITradingRepository repository, ITradingDatase
     }
     public static IReadOnlyList<Candle> Candles(TradingDataset d) => JsonSerializer.Deserialize<List<Candle>>(d.CandlesJson)!;
     private static TradingSummaryDto Summary(TradingAccount a, TradingWallet w) => new(a.Id, w.Id, a.Environment,
-        w.StrategyVersion, "BTCUSDT", "1h", w.InitialCash, a.Paper is { LastPrice: > 0 } p ? TradingEngine.Equity(w, p.LastPrice) : w.Decisions.MaxBy(x => x.OpenTime)?.Equity ?? w.InitialCash,
+        w.StrategyVersion, w.QuoteAsset == "BRL" ? "BTCBRL" : "BTCUSDT", "1h", w.InitialCash, a.Paper is { LastPrice: > 0 } p ? TradingEngine.Equity(w, p.LastPrice) : w.Decisions.MaxBy(x => x.OpenTime)?.Equity ?? w.InitialCash,
         w.RealizedPnl, w.Fees, a.Paused, w.FeedState, w.LastOpenTime, w.UpdatedAt);
     private static TradingDetailDto Detail(TradingAccount a, TradingWallet w, TradingDataset d, bool? reconciledOverride = null, PaperStatusDto? status = null)
     {

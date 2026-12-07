@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 namespace CryptoDash.Application.Trading;
 
 public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeAgentModel model, OfficeAgentOptions options,
-    TradingService trading, IResearchStudy research, OfficeAgentClock clock, ILogger<OfficeAgentService>? logger = null, IOfficeKnowledge? knowledge = null, IOfficeLearning? learning = null)
+    TradingService trading, IResearchStudy research, OfficeAgentClock clock, ILogger<OfficeAgentService>? logger = null, IOfficeKnowledge? knowledge = null, IOfficeLearning? learning = null, IAiPaperMandateReader? mandates = null)
 {
     public static IReadOnlyList<(string Id, string Name, string Role, int Floor, string Color, bool Ai)> Roster { get; } = new[] {
         ("atlas", "Atlas", "Central de dados", 2, "#54bad1", false), ("sigma", "Sigma", "Pesquisa quantitativa", 3, "#ae89d0", false),
@@ -66,7 +66,10 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
                 desk.ParameterVersion, desk.Parameters,
                 decision = last is null ? null : new { last.Signal, last.Fast, last.Slow, last.Reason, last.RiskAllowed, last.RiskReason, last.CloseTime } });
         }
-        var context = JsonSerializer.Serialize(new { observedAt = clock.Now, environment = detail.Summary.Environment,
+        var mandate = mandates is null ? null : await mandates.FindAsync(userId, walletId, ct);
+        if (mandate is not null && (detail.Summary.Paused || clock.Now >= mandate.EndsAt)) throw new TradingValidationException("Experimento pausado ou dia encerrado.");
+        var context = JsonSerializer.Serialize(new { paperMandate = mandate is null ? null : new { policy = mandate.PolicyVersion, paperOnly = true, mandate.StartedAt, mandate.EndsAt,
+                rules = "HOLD por padrão. BUY/SELL exige notícia pertinente com citação exata, memória anterior própria e revisão Aegis. Não invente causa nem lucro. Limite por entrada 10%, exposição 50%, perda diária planejada 3%, seis intenções/dia. Memórias Pending são hipóteses sem resultado validado." }, observedAt = clock.Now, environment = detail.Summary.Environment,
             teamProtocol = OfficeSpecialists.Version,
             analysisProtocol = learning is null ? "" : OfficeLearningPolicy.Version,
             memory = learning is null ? [] : await learning.ReadAsync(userId, null, ct),
@@ -82,11 +85,11 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
         var newsKey = learning is null ? "" : string.Join('/', (snapshot.Knowledge?.Items.GroupBy(x => x.SourceId).SelectMany(g => g.Take(2)).Select(x => x.Id) ?? Enumerable.Empty<string>()).Order());
         var fingerprint = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"{OfficeAgentTextPolicy.Version}/{OfficeSpecialists.Version}/{(learning is null ? "" : OfficeLearningPolicy.Version)}/{newsKey}/{userId}/{walletId}/{decision.CorrelationId}/{research.Report.ProtocolVersion}/{OfficeAgentPolicy.Model}")));
         var turns = new List<OfficeAgentTurn> {
-            new(0, "atlas", "orion", "System", "Recorded", $"Snapshot de {detail.Dataset.Symbol}, {detail.Summary.Environment}, moeda USDT. Sinal {decision.Signal}; pausa da conta: {(detail.Summary.Paused ? "sim" : "não")}; razão {(detail.Reconciled ? "conferido" : "divergente")}. As estratégias são independentes. As falas de IA não mudam pausa nem ordens.", "Discuss", clock.Now),
+            new(0, "atlas", "orion", "System", "Recorded", $"Snapshot de {detail.Dataset.Symbol}, {detail.Summary.Environment}, moeda {detail.Dataset.QuoteAsset}. Sinal {decision.Signal}; pausa da conta: {(detail.Summary.Paused ? "sim" : "não")}; razão {(detail.Reconciled ? "conferido" : "divergente")}. As estratégias são independentes. Propostas no mandato paper experimental passam por validação determinística; dinheiro real permanece desabilitado.", "Discuss", clock.Now),
             new(1, "sigma", "orion", "System", "Recorded", "As duas estratégias publicadas reprovaram no protocolo de pesquisa. A reunião não promove regras nem autoriza dinheiro real.", "Blocked", clock.Now) };
         var run = await store.GetOrCreateAsync(new() { UserId = userId, WalletId = walletId, CorrelationId = decision.CorrelationId,
             Fingerprint = fingerprint, ContextJson = context, TurnsJson = JsonSerializer.Serialize(turns), CreatedAt = clock.Now,
-            ExecutionGate = "ResearchRejected" }, ct);
+            ExecutionGate = mandate is null ? "ResearchRejected" : "ExperimentalPaperOnly" }, ct);
         return Dto(run);
     }
     public async Task<bool> ProcessNextAsync(CancellationToken ct)
@@ -121,12 +124,13 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
                     result = result with { Valid = result.Valid && OfficeSpecialists.ValidEvidence(result, context) &&
                         (asks ? validQuestion : OfficeAgentTextPolicy.Valid(result.Text, result.ReasonCode, context, result.Stance) &&
                             (!modern || OfficeSpecialists.ValidRecommendation(agentId, result.Text, context)) &&
-                            (!OfficeLearningPolicy.Enabled(context) || OfficeLearningPolicy.Valid(result.Analysis, context))) };
+                            (!OfficeLearningPolicy.Enabled(context) || OfficeLearningPolicy.Valid(result.Analysis, context)) &&
+                            AiPaperDecisionPolicy.Valid(result.PaperProposal, context, result.Analysis, agentId, recipient)) };
                     await store.SettleAsync(call, result, ct);
                     if (!result.Valid) {
                         rejected = true;
                         turns.Add(new(turns.Count, agentId, recipient, "AnthropicRejected", "Rejected", result.Text, result.Stance, clock.Now,
-                            result.InputTokens, result.OutputTokens, OfficeAgentPolicy.Cost(result.InputTokens, result.OutputTokens) / 1000000m, result.ReasonCode, Analysis: result.Analysis));
+                            result.InputTokens, result.OutputTokens, OfficeAgentPolicy.Cost(result.InputTokens, result.OutputTokens) / 1000000m, result.ReasonCode, Analysis: result.Analysis, PaperProposal: result.PaperProposal));
                         turns.Add(new(turns.Count, "athena", "equipe", "System", "Blocked", "Um parecer não passou pelo filtro de fidelidade. A fala foi preservada para revisão e não será usada como evidência pelas próximas avaliações.", "Blocked", clock.Now));
                         run.TurnsJson = JsonSerializer.Serialize(turns); await store.SaveAsync(run, ct); continue;
                     }
@@ -142,7 +146,7 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
                     } else turns.Add(new(turns.Count, agentId, recipient, "Anthropic", "Recorded", result.Text, result.Stance, clock.Now,
                         result.InputTokens, result.OutputTokens, OfficeAgentPolicy.Cost(result.InputTokens, result.OutputTokens) / 1000000m,
                         result.ReasonCode, result.EvidenceIds ?? [], consultationId,
-                        result.Analysis is null ? null : OfficeLearningPolicy.Enrich(result.Analysis, context)));
+                        result.Analysis is null ? null : OfficeLearningPolicy.Enrich(result.Analysis, context), result.PaperProposal));
                     run.TurnsJson = JsonSerializer.Serialize(turns); await store.SaveAsync(run, ct);
                 } catch {
                     // Never retry a possibly billed POST, including after process restart.
@@ -156,7 +160,7 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
             turns.Add(new(turns.Count, "athena", "orion", "System", "Blocked", "A chamada de IA falhou ou sua resposta foi recusada. Não houve reenvio. Reservas sem confirmação continuam retidas no orçamento.", "Blocked", clock.Now));
         } finally {
             run.ActiveAgentId = null; run.CompletedAt = clock.Now;
-            turns.Add(new(turns.Count, "bolt", "orion", "System", "Blocked", "Nenhuma ordem foi criada por esta reunião. A pesquisa reprovada não foi promovida; paper e Testnet continuam sujeitos aos seus próprios controles.", "Blocked", clock.Now));
+            turns.Add(new(turns.Count, "bolt", "orion", "System", "Blocked", AiPaperDecisionPolicy.Enabled(run.ContextJson) ? "Proposta registrada para validação pelo motor paper; consulte o resultado da aplicação na carteira IA. Pesquisa não validada e dinheiro real desabilitado." : "Nenhuma ordem foi criada por esta reunião. A pesquisa reprovada não foi promovida; paper e Testnet continuam sujeitos aos seus próprios controles.", "Blocked", clock.Now));
             run.TurnsJson = JsonSerializer.Serialize(turns);
             if (ct.IsCancellationRequested) run.State = "Interrupted";
             await store.SaveAsync(run, CancellationToken.None);

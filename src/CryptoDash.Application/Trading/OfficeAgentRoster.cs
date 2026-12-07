@@ -22,10 +22,10 @@ public sealed partial class OfficeAgentService
                 case "atlas": metricLabel = "Candles na fonte"; metric = detail?.Dataset.Candles.Count.ToString(CultureInfo.InvariantCulture) ?? "Sem carteira"; source = detail?.Dataset.Exchange ?? "Nenhuma fonte selecionada"; break;
                 case "sigma": metricLabel = "Regras candidatas"; metric = $"{research.Report.Strategies.Count(s => s.Verdict == "FurtherValidationOnly")} / {research.Report.Strategies.Count}"; source = research.Report.ProtocolVersion; task = "Conferindo os pareceres do estudo publicado, sem retreinar nem promover regras."; break;
                 case "iris": metricLabel = "Idade do evento"; metric = detail?.Paper?.EventAgeSeconds is { } seconds ? $"{seconds:F1} s" : "Sem feed"; source = "Saúde do feed selecionado"; break;
-                case "vault": metricLabel = "Caixa livre virtual"; metric = detail is null ? "Sem carteira" : $"{N(detail.FreeCash)} USDT"; source = "Razão da carteira selecionada"; break;
+                case "vault": metricLabel = "Caixa livre virtual"; metric = detail is null ? "Sem carteira" : $"{N(detail.FreeCash)} {detail.Dataset.QuoteAsset}"; source = "Razão da carteira selecionada"; break;
                 case "echo": metricLabel = "Eventos em replay"; metric = detail?.Summary.Environment == "Replay" ? detail.Decisions.Count.ToString(CultureInfo.InvariantCulture) : "Selecione replay"; source = "Snapshot histórico"; break;
                 case "vera": metricLabel = "Conciliação"; metric = detail is null ? "Sem carteira" : detail.Reconciled ? "Conferido" : "Divergência"; source = "Razão e reservas"; task = detail?.ReconciliationReason ?? "Aguardando uma carteira."; break;
-                case "bolt": metricLabel = "Execuções virtuais visíveis"; metric = detail?.Decisions.SelectMany(d => d.Orders).Sum(o => o.Fills.Count).ToString(CultureInfo.InvariantCulture) ?? "Sem carteira"; source = "Fills do motor nas decisões carregadas; não são ordens criadas pela IA"; task = "Conferindo intenções e fills do motor. Uma conversa não cria ordens, não remove proteção e não libera produção."; break;
+                case "bolt": metricLabel = "Execuções virtuais visíveis"; metric = detail?.Decisions.SelectMany(d => d.Orders).Sum(o => o.Fills.Count).ToString(CultureInfo.InvariantCulture) ?? "Sem carteira"; source = "Fills virtuais validados pelo motor nas decisões carregadas"; task = "Conferindo intenções e fills do motor. Propostas do mandato paper experimental exigem validação; dinheiro real permanece desabilitado."; break;
                 case "nova": case "lyra": metricLabel = "Pareceres hoje"; source = "Consultoria compartilhada; resultado financeiro fica no robô de cada carteira"; break;
                 case "pulse": metricLabel = "Feed paper"; metric = detail?.Paper?.State ?? "Sem paper"; source = "Worker público Binance"; break;
                 case "vega": metricLabel = "Envio real"; metric = "Bloqueado"; source = "Testnet tem sessão separada"; task = "Nenhuma ordem de Testnet é enviada por estes agentes."; break;
@@ -36,15 +36,16 @@ public sealed partial class OfficeAgentService
                 calls.Where(c => c.AgentId == role.Id).Sum(c => c.ActualMicros) / 1000000m, Specialty: OfficeSpecialists.Profiles[role.Id]));
         }
         foreach (var desk in desks) {
+            var ai = desk.StrategyVersion == AiPaperPolicy.Version;
             var trend = desk.StrategyVersion == "trend-sma-v1";
             var id = $"wallet-{desk.WalletId:N}";
-            var name = $"{(trend ? "SMA" : "Reversão")} · {desk.WalletId.ToString("N")[..8]}";
+            var name = $"{(ai ? "IA BRL" : trend ? "SMA" : "Reversão")} · {desk.WalletId.ToString("N")[..8]}";
             var color = new[] { "#79b1db", "#b69ad8", "#7bc4aa", "#d5ad73", "#d798ae", "#8abfc8" }[desk.WalletId.ToByteArray()[0] % 6];
-            robots.Add(new(id, name, $"{desk.Environment} · {desk.StrategyVersion}", trend ? 12 : 11, color, "Strategy", desk.EngineState,
+            robots.Add(new(id, name, $"{desk.Environment} · {desk.StrategyVersion}", ai ? 13 : trend ? 12 : 11, color, "Strategy", desk.EngineState,
                 desk.EngineState == "Paused" ? "Conta pausada; a pausa abrange todas as suas carteiras." :
                     desk.EngineState == "FeedBlocked" ? $"Feed {desk.FeedState}; novas entradas aguardam dados disponíveis e frescos." :
                     desk.EngineState == "RiskBlocked" ? desk.RiskReason : desk.DecisionReason,
-                "Resultado da carteira", $"{N(desk.TotalPnl)} USDT", $"Razão {desk.Environment}; realizado e não realizado, líquidos dos custos registrados pelo motor",
+                "Resultado da carteira", $"{N(desk.TotalPnl)} {(ai ? "BRL" : "USDT")}", $"Razão {desk.Environment}; realizado e não realizado, líquidos dos custos registrados pelo motor",
                 desk.WalletId, 0, 0, desk));
         }
         return robots;

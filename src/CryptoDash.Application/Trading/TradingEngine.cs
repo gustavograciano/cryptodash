@@ -56,13 +56,13 @@ public static partial class TradingEngine
     {
         var orders = w.Decisions.SelectMany(x => x.Orders).ToList();
         var fills = orders.SelectMany(x => x.Fills).ToList();
-        decimal basis = 0, held = 0, realized = 0;
+        decimal basis = w.InitialAssetCost, held = w.InitialQuantity, realized = 0;
         var p = Parameters(w);
         foreach (var pair in orders.SelectMany(o => o.Fills.Select(f => (order: o, fill: f))).OrderBy(x => x.fill.Time))
         {
             var (order, fill) = pair;
             var gross = Money(fill.Price * fill.Quantity);
-            if (fill.Quantity <= 0 || fill.Price <= 0 || fill.CommissionAsset != "USDT" ||
+            if (fill.Quantity <= 0 || fill.Price <= 0 || fill.CommissionAsset != w.QuoteAsset ||
                 fill.Commission != Money(gross * p.FeeRate) || fill.Quantity != order.Quantity) return false;
             if (order.Side == "BUY")
             {
@@ -78,8 +78,8 @@ public static partial class TradingEngine
                 basis = Money(basis - released); held -= fill.Quantity; realized = Money(realized + pnl);
             }
         }
-        return Money(w.Cash + w.LockedCash) == Money(w.InitialCash + fills.Sum(x => x.CashDelta)) &&
-               Money(w.Quantity + w.LockedQuantity) == Money(fills.Sum(x => x.AssetDelta)) &&
+        return Money(w.Cash + w.LockedCash) == Money(w.InitialCash - w.InitialAssetCost + fills.Sum(x => x.CashDelta)) &&
+               Money(w.Quantity + w.LockedQuantity) == Money(w.InitialQuantity + fills.Sum(x => x.AssetDelta)) &&
                w.Fees == Money(fills.Sum(x => x.Commission)) &&
                w.RealizedPnl == Money(fills.Sum(x => x.RealizedPnl)) &&
                w.CostBasis == basis && w.RealizedPnl == realized &&
@@ -216,6 +216,7 @@ public static partial class TradingEngine
         var exposureLimit = account.Wallets.Min(x => Parameters(x).MaxExposureFraction);
         var remainingAccountExposure = Math.Max(0, totalCapital * exposureLimit - totalExposure);
         var budget = Math.Min(Math.Min(w.InitialCash, equity) * p.MaxExposureFraction, remainingAccountExposure);
+        if (AiPaperPolicy.Is(w)) budget = Math.Min(budget, w.InitialCash * .10m);
         budget = Math.Min(budget, w.InitialCash * p.MaxTradeLossFraction / lossPerUnit * c.Close);
         var reserveUnit = c.Close * (1 + p.SlippageRate) * (1 + p.FeeRate) * 1.01m;
         var qty = Floor(Math.Min(budget / reserveUnit, w.Cash / reserveUnit), p.QuantityStep);
@@ -262,7 +263,7 @@ public static partial class TradingEngine
     {
         var notional = Money(o.Quantity * price);
         var fee = Money(notional * p.FeeRate);
-        var f = new TradingFill { OrderId = o.Id, Time = time, Price = price, Quantity = o.Quantity, Commission = fee };
+        var f = new TradingFill { OrderId = o.Id, Time = time, Price = price, Quantity = o.Quantity, Commission = fee, CommissionAsset = w.QuoteAsset };
         if (o.Side == "BUY")
         {
             f.CashDelta = -Money(notional + fee); f.AssetDelta = o.Quantity;

@@ -21,6 +21,7 @@ export interface CrewTurn {
   inputTokens: number; outputTokens: number; costUsd: number; reasonCode: string;
   evidenceIds?: string[]; consultationId?: string;
   analysis?: Analysis | null;
+  paperProposal?: { action: string; evidenceIds: string[]; memoryIds: string[]; riskStance: string } | null;
 }
 export interface Analysis { hypothesis: string; uncertainty: string; nextLesson: string; direction: string;
   evidence: { evidenceId: string; quote: string; url?: string; publishedAt?: number }[]; memoryIds: string[]; }
