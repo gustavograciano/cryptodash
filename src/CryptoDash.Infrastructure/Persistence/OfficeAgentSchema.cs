@@ -29,6 +29,8 @@ public static class OfficeAgentSchema
             check.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='office_news_feeds'";
             check.Transaction = transaction.GetDbTransaction();
             if (Convert.ToInt32(await check.ExecuteScalarAsync(ct)) == 0) await Apply(new AddOfficeKnowledge());
+            check.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='office_learning_notes'";
+            if (Convert.ToInt32(await check.ExecuteScalarAsync(ct)) == 0) await Apply(new AddOfficeLearning());
             await transaction.CommitAsync(ct);
         } finally { await db.Database.CloseConnectionAsync(); }
     }

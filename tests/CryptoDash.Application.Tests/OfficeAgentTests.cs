@@ -144,7 +144,7 @@ public class OfficeAgentTests
     [Fact] public async Task Additive_sqlite_upgrade_preserves_existing_wallets_and_is_repeatable()
     {
         using var db = new TestDb(); var (_, wallet) = await Wallet(db);
-        await db.Db.Database.ExecuteSqlRawAsync("DROP TABLE office_agent_calls; DROP TABLE office_agent_runs; DROP TABLE office_agent_budgets; DROP TABLE office_news_feeds;");
+        await db.Db.Database.ExecuteSqlRawAsync("DROP TABLE office_learning_notes; DROP TABLE office_agent_calls; DROP TABLE office_agent_runs; DROP TABLE office_agent_budgets; DROP TABLE office_news_feeds;");
         await OfficeAgentSchema.UpgradeExistingSqliteAsync(db.Db); await OfficeAgentSchema.UpgradeExistingSqliteAsync(db.Db);
         Assert.True(await db.Db.Set<TradingWallet>().AnyAsync(w => w.Id == wallet));
         db.Db.Add(new OfficeNewsFeed { Id = "fed", CheckedAt = Now }); await db.Db.SaveChangesAsync();

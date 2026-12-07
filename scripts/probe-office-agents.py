@@ -15,6 +15,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--base', default='http://127.0.0.1:5080/api/v1')
     parser.add_argument('--allow-paid', action='store_true')
+    parser.add_argument('--learning', action='store_true')
+    parser.add_argument('--wallet')
     parser.add_argument('--output', default='docs/quant/office-specialists-live-verification.json')
     args = parser.parse_args()
     if not args.allow_paid: parser.error('Explicit --allow-paid required; this probe may consume configured Anthropic credits.')
@@ -31,7 +33,7 @@ def main():
     crew = request('/trading/office/agents', token)
     assert crew['state'] == 'Ready' and crew['dailyBudgetUsd'] == 5
     office = request('/trading/office', token); assert not office['realMoneyEnabled']
-    wallet = next(w for w in request('/trading/wallets', token) if w['environment'] == 'Replay' and w['strategyVersion'] == 'trend-sma-v1')['walletId']
+    wallet = args.wallet or next(w for w in request('/trading/wallets', token) if w['environment'] == 'Replay' and w['strategyVersion'] == 'trend-sma-v1')['walletId']
     path = '/trading/wallets/' + wallet
     before = request(path, token)
     assert before['summary']['environment'] == 'Replay' and len(before['dataset']['candles']) == 744
@@ -57,16 +59,29 @@ def main():
         assert chain[2]['agentId'] == question['agentId'] and chain[0]['sequence'] < chain[1]['sequence'] < chain[2]['sequence']
     news_ids = {i['id'] for i in current['knowledge']['items']}
     assert all(set(t.get('evidenceIds') or []) <= news_ids for t in turns)
+    learning = {}
+    if args.learning:
+        opinions = [t for t in turns if t['source'] == 'Anthropic']
+        assert all(t.get('analysis') for t in opinions)
+        assert len({t['analysis']['hypothesis'] for t in opinions}) >= 4
+        memories = {}
+        for agent in sorted({t['agentId'] for t in opinions}):
+            rows = request('/trading/office/agents/memory?agentId=' + agent, token)
+            assert rows and all(row['agentId'] == agent for row in rows)
+            assert all(row['state'] == 'ReplayNotScored' and row['marketReturnPct'] is None for row in rows if row['walletId'] == wallet)
+            memories[agent] = len(rows)
+        learning = {'ownAnalyses': len(opinions), 'specialistsWithMemory': len(memories), 'memoryCasesCited': sum(len(t['analysis']['memoryIds']) for t in opinions),
+            'replayNotScored': True, 'modelWeightsChanged': False, 'actualProspectiveResultsAvailable': False}
     assert request(path, token) == before
     assert 0 < crew['spentUsd'] <= 5 and crew['reservedUsd'] == 0
-    evidence = {'provider': 'Anthropic first-party API', 'model': crew['model'], 'protocol': 'specialists-v2',
+    evidence = {'provider': 'Anthropic first-party API', 'model': crew['model'], 'protocol': 'analysis-v1' if args.learning else 'specialists-v2',
         'source': 'local-demo-authenticated-HTTP', 'meeting': 'Completed', 'actualGenerations': len(turns), 'specialistConsultations': len(questions),
         'publicNewsSources': [{k: v for k, v in source.items() if k in ['id', 'state', 'checkedAt', 'availableItems']} for source in current['knowledge']['sources']],
         'inputTokens': sum(t['inputTokens'] for t in turns), 'outputTokens': sum(t['outputTokens'] for t in turns),
         'recordedCostUsd': sum(t['costUsd'] for t in turns), 'authorizedDailyCapUsd': 5, 'reservationAfterCompletionUsd': crew['reservedUsd'],
         'duplicateMeetingReused': True, 'questionAnswerContinuation': 'passed', 'newsReferencesValidated': True, 'replayBookUnchanged': True, 'evidenceCodesValidated': True,
         'executionGate': current['executionGate'], 'realMoneyEnabled': False,
-        'transcriptSha256': hashlib.sha256(json.dumps(turns, sort_keys=True).encode()).hexdigest().upper()}
+        **learning, 'transcriptSha256': hashlib.sha256(json.dumps(turns, sort_keys=True).encode()).hexdigest().upper()}
     Path(args.output).write_text(json.dumps(evidence, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(evidence, indent=2))
 

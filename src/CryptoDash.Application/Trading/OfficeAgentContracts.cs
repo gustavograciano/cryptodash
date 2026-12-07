@@ -38,14 +38,14 @@ public record OfficeRobot(string Id, string Name, string Role, int Floor, string
     OfficeWalletDesk? Desk = null, OfficeSpecialty? Specialty = null);
 public record OfficeAgentTurn(int Sequence, string AgentId, string RecipientId, string Source, string State,
     string Text, string Stance, long CreatedAt, int InputTokens = 0, int OutputTokens = 0, decimal CostUsd = 0, string ReasonCode = "",
-    string[]? EvidenceIds = null, string ConsultationId = "");
+    string[]? EvidenceIds = null, string ConsultationId = "", OfficeAnalysis? Analysis = null);
 public record OfficeAgentRunDto(Guid Id, Guid WalletId, Guid? CorrelationId, string State, string? ActiveAgentId,
     long CreatedAt, long? CompletedAt, string ExecutionGate, IReadOnlyList<OfficeAgentTurn> Turns, OfficeKnowledgeSnapshot? Knowledge = null);
 public record OfficeCrewSnapshot(string State, string Reason, bool Enabled, bool CredentialsPresent, string Model,
     decimal DailyBudgetUsd, decimal SpentUsd, decimal ReservedUsd, decimal RemainingUsd, int Calls, long ObservedAt,
     IReadOnlyList<OfficeRobot> Robots, IReadOnlyList<OfficeAgentRunDto> Runs, OfficeKnowledgeSnapshot? Knowledge = null);
 public record OfficeAgentCompletion(bool Valid, string Text, string RecipientId, string Stance, int InputTokens, int OutputTokens, string RequestId, string ReasonCode = "",
-    string ConsultationTarget = "", string[]? EvidenceIds = null);
+    string ConsultationTarget = "", string[]? EvidenceIds = null, OfficeAnalysis? Analysis = null);
 public interface IOfficeAgentModel
 {
     Task<OfficeAgentCompletion> CompleteAsync(string agentId, string role, string recipient, string context,

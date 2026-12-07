@@ -15,7 +15,7 @@ public sealed partial class OfficeAgentService
             var linked = role.Id is "nova" or "lyra" ? null : detail?.Summary;
             var latest = runs.Where(r => !NeedsReview(r)).SelectMany(Turns).Where(t => t.AgentId == role.Id && t.Source == "Anthropic").MaxBy(t => t.CreatedAt);
             var state = role.Ai ? active?.ActiveAgentId == role.Id ? "Thinking" : active is not null ? "Meeting" : crewState == "Ready" ? "WaitingAnalyst" : crewState : "Observing";
-            var task = latest?.Text ?? (role.Ai ? crewState == "Ready" ? "Aguardando o analista convocar uma reunião com evidência da carteira." : "Aguardando configuração e orçamento para conversar pela Anthropic." : "Consultando a evidência registrada desta função.");
+            var task = (latest?.Analysis is { } analysis ? $"Hipótese da IA, não verificada: {analysis.Hypothesis}" : latest?.Text) ?? (role.Ai ? crewState == "Ready" ? "Aguardando o analista convocar uma reunião com evidência da carteira." : "Aguardando configuração e orçamento para conversar pela Anthropic." : "Consultando a evidência registrada desta função.");
             var metricLabel = role.Ai ? "Chamadas hoje" : "Estado"; var metric = calls.Count(c => c.AgentId == role.Id && c.State != "Reserved").ToString(CultureInfo.InvariantCulture);
             var source = "Diário do escritório";
             switch (role.Id) {

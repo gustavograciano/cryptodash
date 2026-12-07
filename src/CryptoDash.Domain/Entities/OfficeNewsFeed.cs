@@ -8,4 +8,6 @@ public sealed class OfficeNewsFeed
     public long? SucceededAt { get; set; }
     public string State { get; set; } = "NeverFetched";
     public string ItemsJson { get; set; } = "[]";
+    public string? ETag { get; set; }
+    public string? LastModified { get; set; }
 }

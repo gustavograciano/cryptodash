@@ -1,0 +1,18 @@
+{
+  "protocol": "analysis-v1",
+  "source": "read-only-authenticated-HTTP; automatic-Paper-meeting",
+  "meeting": "Completed",
+  "actualGenerations": 11,
+  "ownAnalyses": 10,
+  "specialistsWithPaperMemory": 8,
+  "priorCasesCited": 11,
+  "exactSourceQuotesValidated": true,
+  "futureOutcomes": "Pending; no invented live score",
+  "modelWeightsChanged": false,
+  "recordedCostUsd": 0.11201,
+  "spentUsdToday": 0.855843,
+  "authorizedDailyCapUsd": 5,
+  "reservationAfterCompletionUsd": 0,
+  "realMoneyEnabled": false,
+  "transcriptSha256": "17C59B83C9CE144D756A790C3C4D5ABE886293CD0F467F52EF3D9E67F91C5B42"
+}

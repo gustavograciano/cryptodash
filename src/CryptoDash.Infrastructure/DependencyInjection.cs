@@ -68,9 +68,11 @@ public static class DependencyInjection
         config.GetSection("OfficeAgents").Bind(officeAgents); officeAgents.Validate(); services.AddSingleton(officeAgents);
         services.AddSingleton(new CryptoDash.Application.Trading.OfficeAgentClock(TimeProvider.System));
         services.AddScoped<CryptoDash.Application.Trading.IOfficeAgentStore, OfficeAgentStore>();
+        services.AddScoped<CryptoDash.Application.Trading.IOfficeLearning, OfficeLearningStore>();
         services.AddHttpClient<CryptoDash.Application.Trading.IOfficeAgentModel, OfficeAgentModel>(c => c.Timeout = TimeSpan.FromSeconds(50))
             .RemoveAllLoggers().ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
         services.AddHostedService<OfficeAgentWorker>();
+        services.AddHostedService<OfficeLearningWorker>();
         var knowledge = new CryptoDash.Application.Trading.OfficeKnowledgeOptions();
         config.GetSection("OfficeKnowledge").Bind(knowledge); services.AddSingleton(knowledge);
         services.AddHttpClient<CryptoDash.Application.Trading.IOfficeKnowledge, OfficeKnowledge>(c => c.Timeout = TimeSpan.FromSeconds(15))

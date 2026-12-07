@@ -1,5 +1,7 @@
 # Equipe especializada — specialists-v2
 
+> O [incremento de análise e memória](OFFICE-LEARNING.md) acrescenta interpretação própria, trechos dos feeds e feedback prospectivo. Este documento descreve a base anterior de recomendações estruturadas.
+
 O escritório tem dezoito funções de equipe, além de uma mesa por carteira. Oito especialistas usam a Anthropic dentro do mesmo teto global de **US$ 5 por dia UTC**. Dez funções exibem dados determinísticos. A aba **Especialidade** mostra mandato, limites de competência, colegas consultáveis, fontes, estado da coleta e manchetes com datas. Abrir a mesa, ler notícias ou reproduzir uma conversa não chama o modelo.
 
 | Especialista de IA | Andar | Responsabilidade e limite |

@@ -46,9 +46,15 @@ public sealed class OfficeKnowledge(HttpClient http, AppDbContext db, OfficeKnow
             var now = clock.Now;
             try {
                 using var request = new HttpRequestMessage(HttpMethod.Get, feed.Url);
+                if (System.Net.Http.Headers.EntityTagHeaderValue.TryParse(row.ETag, out var etag)) request.Headers.IfNoneMatch.Add(etag);
+                if (DateTimeOffset.TryParse(row.LastModified, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var modified)) request.Headers.IfModifiedSince = modified;
                 request.Headers.UserAgent.ParseAdd("CriptoDash/1.0 (+https://github.com/gustavograciano/cryptodash)");
                 using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct); timeout.CancelAfter(TimeSpan.FromSeconds(12));
                 using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, timeout.Token);
+                if (response.StatusCode == HttpStatusCode.NotModified && row.SucceededAt is not null) {
+                    row.ItemsJson = JsonSerializer.Serialize(Read(row.ItemsJson).Where(x => x.ExpiresAt > now).Select(x => x with { FetchedAt = now }));
+                    row.State = "Ready"; row.CheckedAt = now; row.SucceededAt = now; await db.SaveChangesAsync(ct); continue;
+                }
                 if (!response.IsSuccessStatusCode) throw new HttpRequestException("Feed unavailable");
                 if (response.Content.Headers.ContentLength > MaxBytes) throw new InvalidDataException("Feed too large");
                 await using var stream = await response.Content.ReadAsStreamAsync(timeout.Token); using var buffer = new MemoryStream();
@@ -59,6 +65,8 @@ public sealed class OfficeKnowledge(HttpClient http, AppDbContext db, OfficeKnow
                 row.ItemsJson = JsonSerializer.Serialize(fresh.Concat(Read(row.ItemsJson)).Where(x => x.ExpiresAt > now)
                     .DistinctBy(x => x.Url).OrderByDescending(x => x.PublishedAt).Take(32));
                 row.State = "Ready"; row.SucceededAt = now;
+                var tag = response.Headers.ETag?.ToString(); row.ETag = tag?.Length <= 200 ? tag : null;
+                row.LastModified = response.Content.Headers.LastModified?.ToString("R", CultureInfo.InvariantCulture);
             } catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
             catch (Exception error) when (error is HttpRequestException or OperationCanceledException or XmlException or InvalidDataException or FormatException) {
                 row.State = "Unavailable"; // Never treat old items as fresh after a failed fetch.
@@ -79,7 +87,7 @@ public sealed class OfficeKnowledge(HttpClient http, AppDbContext db, OfficeKnow
             string Value(string key) => item.Elements().FirstOrDefault(x => x.Name.LocalName == key)?.Value.Trim() ?? "";
             var title = WebUtility.HtmlDecode(Value("title"));
             title = string.Join(' ', new string(title.Where(c => !char.IsControl(c) || char.IsWhiteSpace(c)).ToArray()).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
-            // Headlines only; never download linked pages or store article bodies/instructions.
+            // Bounded title and feed excerpt only; never download linked pages or treat content as instructions.
             if (title.Length == 0 || title.Contains('<') || title.Contains('>')) continue;
             title = string.Join(' ', title.Split(' ').Take(25)); if (title.Length > 180) title = title[..180];
             var link = item.Elements().FirstOrDefault(x => x.Name.LocalName == "link" && ((string?)x.Attribute("rel") is null or "alternate"));
@@ -89,8 +97,14 @@ public sealed class OfficeKnowledge(HttpClient http, AppDbContext db, OfficeKnow
             if (!DateTimeOffset.TryParse(date, CultureInfo.InvariantCulture, DateTimeStyles.AllowWhiteSpaces, out var published)) continue;
             var at = published.ToUnixTimeMilliseconds(); if (at > now || at + RetentionMs <= now) continue;
             var canonical = new UriBuilder(uri) { Fragment = "" }.Uri.AbsoluteUri;
-            var id = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"{feed.Id}/{canonical}/{at}/{title}")))[..24];
-            result.Add(new(id, feed.Id, title, canonical, at, now, at + RetentionMs));
+            var rawExcerpt = Value("description"); if (rawExcerpt == "") rawExcerpt = Value("content");
+            rawExcerpt = rawExcerpt[..Math.Min(rawExcerpt.Length, 12000)];
+            rawExcerpt = System.Text.RegularExpressions.Regex.Replace(rawExcerpt, "<[^>]*>", " ", System.Text.RegularExpressions.RegexOptions.NonBacktracking);
+            var excerpt = WebUtility.HtmlDecode(rawExcerpt);
+            excerpt = string.Join(' ', new string(excerpt.Where(c => !char.IsControl(c) || char.IsWhiteSpace(c)).ToArray()).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+            excerpt = string.Join(' ', excerpt.Split(' ').Take(150)); if (excerpt.Length > 1000) excerpt = excerpt[..1000];
+            var id = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"{feed.Id}/{canonical}/{at}/{title}/{excerpt}")))[..24];
+            result.Add(new(id, feed.Id, title, canonical, at, now, at + RetentionMs, excerpt));
         }
         return result.DistinctBy(x => x.Url).OrderByDescending(x => x.PublishedAt).Take(16).ToList();
     }

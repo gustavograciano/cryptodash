@@ -20,7 +20,10 @@ export interface CrewTurn {
   state: string; text: string; stance: string; createdAt: number;
   inputTokens: number; outputTokens: number; costUsd: number; reasonCode: string;
   evidenceIds?: string[]; consultationId?: string;
+  analysis?: Analysis | null;
 }
+export interface Analysis { hypothesis: string; uncertainty: string; nextLesson: string; direction: string;
+  evidence: { evidenceId: string; quote: string; url?: string; publishedAt?: number }[]; memoryIds: string[]; }
 export interface CrewRun {
   id: string; walletId: string; correlationId: string | null; state: string;
   activeAgentId: string | null; createdAt: number; completedAt: number | null;
@@ -30,7 +33,7 @@ export interface CrewRun {
 export interface Knowledge {
   enabled: boolean; observedAt: number; pollSeconds: number; freshnessSeconds: number;
   sources: { id: string; name: string; url: string; state: string; checkedAt: number | null; succeededAt: number | null; availableItems: number }[];
-  items: { id: string; sourceId: string; title: string; url: string; publishedAt: number; fetchedAt: number; expiresAt: number }[];
+  items: { id: string; sourceId: string; title: string; url: string; publishedAt: number; fetchedAt: number; expiresAt: number; excerpt?: string }[];
 }
 export interface CrewSnapshot {
   state: string; reason: string; enabled: boolean; credentialsPresent: boolean;

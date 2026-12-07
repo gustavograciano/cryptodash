@@ -117,3 +117,5 @@ Projeto pessoal / portfólio. Use à vontade como referência.
 A demonstração de replay de Binance Spot, com três telas, livro de execuções e saldo virtual, está documentada em [docs/quant/README.md](docs/quant/README.md). Use `docker compose -f docker-compose.quant.yml up --build -d` para o ambiente isolado. Veja também a auditoria, os limites da evidência e as pendências de paper/Testnet nessa documentação. Produção de trading não está habilitada.
 
 Equipe especializada, fontes de notícias e consultas antes dos pareceres: [incremento 7](docs/quant/OFFICE-SPECIALISTS.md).
+
+Análise própria, memória dos especialistas e revisão prospectiva: [analysis-v1](docs/quant/OFFICE-LEARNING.md).

@@ -4,7 +4,7 @@ using System.Text.Json.Nodes;
 namespace CryptoDash.Application.Trading;
 
 public record OfficeSpecialty(string Mandate, string Boundary, string[] Consults, string[] Sources);
-public record OfficeNewsItem(string Id, string SourceId, string Title, string Url, long PublishedAt, long FetchedAt, long ExpiresAt);
+public record OfficeNewsItem(string Id, string SourceId, string Title, string Url, long PublishedAt, long FetchedAt, long ExpiresAt, string Excerpt = "");
 public record OfficeNewsSource(string Id, string Name, string Url, string State, long? CheckedAt, long? SucceededAt, int AvailableItems);
 public record OfficeKnowledgeSnapshot(bool Enabled, long ObservedAt, int PollSeconds, int FreshnessSeconds,
     IReadOnlyList<OfficeNewsSource> Sources, IReadOnlyList<OfficeNewsItem> Items)
