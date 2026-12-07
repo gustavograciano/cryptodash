@@ -5,6 +5,7 @@ using System.Net;
 using CryptoDash.Application.Trading;
 using CryptoDash.Domain.Entities;
 using CryptoDash.Infrastructure.External;
+using CryptoDash.Infrastructure.External.Anthropic;
 using CryptoDash.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
@@ -74,5 +75,27 @@ public sealed class OfficeCryptoNewsTests
         await service.RefreshAsync(default);var snapshot=await service.GetAsync(default);
         Assert.Equal("Unavailable",snapshot.Sources.Single(s=>s.Id=="coindesk").State);Assert.DoesNotContain(snapshot.Items,i=>i.SourceId=="coindesk");Assert.Contains(snapshot.Items,i=>i.SourceId=="cointelegraph");
         Assert.Equal(OfficeKnowledge.Feeds.Length,handler.Calls);var budget=await fixture.NewContext().Set<OfficeAgentBudget>().SingleAsync();Assert.Equal(123456,budget.SpentMicros);Assert.Equal(403200,budget.ReservedMicros);
+    }
+    sealed class Capture : HttpMessageHandler {
+        public string Body="";
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,CancellationToken ct) {
+            Body=await request.Content!.ReadAsStringAsync(ct);
+            return new(HttpStatusCode.OK){Content=new StringContent("{\"id\":\"fixture\",\"usage\":{\"input_tokens\":10,\"output_tokens\":5},\"stop_reason\":\"end_turn\",\"content\":[]}")};
+        }
+    }
+    [Fact] public async Task Citation_tool_offers_exact_headlines_and_cannot_request_a_quote_when_no_source_is_available() {
+        var capture=new Capture();var model=new OfficeAgentModel(new HttpClient(capture),new(){ApiKey="isolated-fixture"});
+        string ContextWith(OfficeNewsItem[] items)=>JsonSerializer.Serialize(new{paperMandate=new{policy=AiPaperPolicy.Version,paperOnly=true},teamProtocol=OfficeSpecialists.Version,analysisProtocol=OfficeLearningPolicy.Version,newsProtocol=OfficeCryptoNews.Version,
+            knowledge=new OfficeKnowledgeSnapshot(true,Now,120,600,[],items),memory=Array.Empty<OfficeMemory>()});
+        var item=News("btc","coindesk","Bitcoin source literal headline");
+        await model.CompleteAsync("orion","Analista","bolt",ContextWith([item]),[],default);
+        using(var json=JsonDocument.Parse(capture.Body)) {
+            var evidence=json.RootElement.GetProperty("tools")[0].GetProperty("input_schema").GetProperty("properties").GetProperty("analysis").GetProperty("properties").GetProperty("evidence");
+            var properties=evidence.GetProperty("items").GetProperty("properties");
+            Assert.Equal(item.Title,Assert.Single(properties.GetProperty("quote").GetProperty("enum").EnumerateArray()).GetString());
+            Assert.Equal(item.Id,Assert.Single(properties.GetProperty("evidence_id").GetProperty("enum").EnumerateArray()).GetString());
+        }
+        await model.CompleteAsync("orion","Analista","bolt",ContextWith([]),[],default);
+        using(var json=JsonDocument.Parse(capture.Body)) Assert.Equal(0,json.RootElement.GetProperty("tools")[0].GetProperty("input_schema").GetProperty("properties").GetProperty("analysis").GetProperty("properties").GetProperty("evidence").GetProperty("maxItems").GetInt32());
     }
 }

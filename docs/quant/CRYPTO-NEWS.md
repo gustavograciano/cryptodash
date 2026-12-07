@@ -34,3 +34,5 @@ Coleta pública nominal a cada dois minutos, com ETag/Last-Modified e limite de 
 O escritório e as explicações mostram origem institucional ou editorial. As citações continuam restritas ao snapshot do especialista e exigem trecho literal. Fonte disponível ou incluída no contexto não comprova uso: as referências efetivas aparecem na análise registrada.
 
 O teste em andamento é observação operacional de software em evolução. A ampliação de cobertura não valida rentabilidade, aprendizado com resultado ou evita stops. Dinheiro real permanece desabilitado; Testnet e servidor compartilhado não são ativados por esse incremento.
+
+Na chamada de validação inicial, pareceres com citações parafraseadas foram recusados e a reunião permaneceu em revisão. Em novas gerações, a ferramenta oferece os títulos literais do snapshot e seus IDs como opções de citação; o backend continua validando o par. Hipótese, incerteza e lição permanecem texto próprio da IA. Sem notícia disponível, a ferramenta exige uma lista vazia de citações. Não há relaxamento de validação nem repetição automática da chamada paga anterior.

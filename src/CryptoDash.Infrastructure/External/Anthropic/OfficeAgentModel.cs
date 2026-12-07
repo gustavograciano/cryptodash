@@ -80,6 +80,18 @@ public sealed class OfficeAgentModel(HttpClient http, OfficeAgentOptions options
                 },"required":["hypothesis","uncertainty","next_lesson","direction","evidence","memory_ids"],"additionalProperties":false}
                 """);
             tool["input_schema"]!["required"]!.AsArray().Add("analysis"); toolDefinitions[0] = tool;
+            // Citation text is copied data, not generative analysis. Constrain it to
+            // exact supplied headlines; backend still checks the ID/text pair.
+            var quotes = contextDocument.RootElement.TryGetProperty("knowledge", out var news) && news.ValueKind == JsonValueKind.Object
+                ? news.GetProperty("Items").EnumerateArray().Where(x => x.GetProperty("Title").GetString() is { Length: >= 12 and <= 180 })
+                    .Select(x => (Id: x.GetProperty("Id").GetString()!, Quote: x.GetProperty("Title").GetString()!)).ToArray() : [];
+            var citationSchema = tool["input_schema"]!["properties"]!["analysis"]!["properties"]!["evidence"]!;
+            if (quotes.Length == 0) citationSchema["maxItems"] = 0;
+            else {
+                citationSchema["items"]!["properties"]!["evidence_id"]!["enum"] = JsonSerializer.SerializeToNode(quotes.Select(x => x.Id).Distinct().ToArray());
+                citationSchema["items"]!["properties"]!["quote"]!["enum"] = JsonSerializer.SerializeToNode(quotes.Select(x => x.Quote).Distinct().ToArray());
+            }
+            system += " Para evidence.quote, selecione literalmente um dos títulos oferecidos no enum e o evidence_id correspondente. Não parafraseie, traduza, complete ou acrescente pontuação ao trecho citado. A hipótese, a incerteza e a lição continuam sendo sua própria análise, nunca uma seleção de respostas prontas.";
         }
         if (paperProposal) {
             var tool = JsonSerializer.SerializeToNode(toolDefinitions[0])!.AsObject();
