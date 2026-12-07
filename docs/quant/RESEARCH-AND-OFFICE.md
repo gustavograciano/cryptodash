@@ -1,5 +1,7 @@
 # Pesquisa quantitativa e escritório virtual — incremento 4
 
+> A pesquisa abaixo permanece vigente. A interface e a coordenação evoluíram no [incremento 5: escritório 3D e agentes Anthropic](OFFICE-3D-AGENTS.md); descrições de ilustração e ausência de agentes neste documento registram a entrega anterior.
+
 As duas regras foram avaliadas em um protocolo registrado antes do cálculo. **Ambas reprovaram**: o sistema executa os testes, mas as estratégias não passaram nos critérios econômicos. Dinheiro real continua bloqueado. A pesquisa não promove carteiras para paper ou Testnet.
 
 ## Resultado publicado

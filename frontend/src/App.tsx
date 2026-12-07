@@ -5,7 +5,7 @@ import AuthGuard from './features/auth/AuthGuard';
 import PortfolioPage from './features/portfolio/PortfolioPage';
 const TradingPage = lazy(() => import('./features/trading/TradingPage'));
 const SpotTestnetPage = lazy(() => import('./features/trading/SpotTestnetPage'));
-const TradingOfficePage = lazy(() => import('./features/trading/TradingOfficePage'));
+const TradingOfficePage = lazy(() => import('./features/trading/office3d/OfficeExperience'));
 const TradingResearchPage = lazy(() => import('./features/trading/TradingResearchPage'));
 
 export default function App() {

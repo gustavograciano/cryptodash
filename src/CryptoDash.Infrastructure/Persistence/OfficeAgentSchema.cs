@@ -1,0 +1,29 @@
+using CryptoDash.Infrastructure.Persistence.Migrations;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
+
+namespace CryptoDash.Infrastructure.Persistence;
+
+public static class OfficeAgentSchema
+{
+    // Existing engineering demos use EnsureCreated, not Npgsql's migration history.
+    // Apply only this additive migration through SQLite's own SQL generator.
+    public static async Task UpgradeExistingSqliteAsync(AppDbContext db, CancellationToken ct = default)
+    {
+        if (!db.Database.IsSqlite()) return;
+        await db.Database.OpenConnectionAsync(ct);
+        try {
+            await using var check = db.Database.GetDbConnection().CreateCommand();
+            check.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name IN ('office_agent_runs','office_agent_calls','office_agent_budgets')";
+            var count = Convert.ToInt32(await check.ExecuteScalarAsync(ct));
+            if (count == 3) return;
+            if (count != 0) throw new InvalidOperationException("Esquema parcial de agentes; restaure o backup e revise a atualização.");
+            await using var transaction = await db.Database.BeginTransactionAsync(ct);
+            var migration = new AddOfficeAgents { ActiveProvider = db.Database.ProviderName! };
+            var commands = db.GetService<IMigrationsSqlGenerator>().Generate(migration.UpOperations, db.Model);
+            foreach (var command in commands) await db.Database.ExecuteSqlRawAsync(command.CommandText, ct);
+            await transaction.CommitAsync(ct);
+        } finally { await db.Database.CloseConnectionAsync(); }
+    }
+}

@@ -1,6 +1,18 @@
 # Continuidade — 07/12/2026
 
-## Incremento 4 — pesquisa e escritório virtual
+## Incremento 5 — escritório 3D e agentes reais
+
+Base `b23b8b6`. A ilustração foi substituída por cena Three.js com dezesseis andares navegáveis, mesas, quatorze mini robôs e movimentos entre sala de alinhamento, elevador e mesas. Quatro robôs usam Anthropic; dez representam serviços determinísticos. Conversas, tarefas, resultados e custos são inspecionáveis. Valores financeiros são da carteira, sem atribuição fictícia ao modelo.
+
+Gustavo autorizou Anthropic com teto de US$ 5/dia. Chave fornecida em arquivo privado, carregada somente no backend da demonstração. Orçamento/reservas duráveis, deduplicação e nenhuma repetição de POST desconhecido. Migration aditiva com três tabelas; carteiras preservadas. O CI agora inclui PostgreSQL isolado para migração e concorrência. Agentes pagos desativados no CI.
+
+O primeiro teste com API real revelou afirmações incorretas em texto livre. Histórico preservado para revisão, fatos separados das recomendações, códigos de evidência validados e falas recusadas excluídas dos prompts seguintes. Não há autoridade de execução da IA. As duas estratégias continuam reprovadas, dinheiro real desabilitado e aceite autenticado Binance Testnet ainda pendente.
+
+Verificado localmente: 188 testes .NET e 21 frontend aprovados, build e aceite HTTP de pesquisa/isolamento preservados. Reunião v5 com cinco gerações reais custou US$ 0,015993; reinício preservou histórico, orçamento e livro Replay sem novas gerações. O teste PostgreSQL é executado no CI, não no host local.
+
+Documentação e limites: [OFFICE-3D-AGENTS.md](OFFICE-3D-AGENTS.md); evidência sanitizada em `office-agents-live-verification.json`. A configuração de reuniões automáticas é explícita, desativada por padrão. Não há soak de 24 horas ou garantia de rentabilidade. As próximas seções são registros históricos e descrevem o estado de cada entrega na época.
+
+## Incremento 4 — pesquisa e escritório virtual (histórico)
 
 Base `5146071`. Entrega descrita em [RESEARCH-AND-OFFICE.md](RESEARCH-AND-OFFICE.md): estudo `research-v1.1`, fonte oficial com 35.063 candles BTCUSDT/1h de 2022–2025, walk-forward de 12 meses/3 meses, grade de sensibilidade e 5.000 trajetórias para cada bloco de 3/5/10 trades. Custos adversos, baseline contínua, benchmark, manifesto e hashes publicados. A anomalia de março/2023 foi documentada antes de calcular resultados; nenhum candle foi inventado.
 

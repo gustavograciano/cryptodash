@@ -65,7 +65,7 @@ def main():
         with socket.socket() as sock: sock.bind(('127.0.0.1', 0)); port = sock.getsockname()[1]
         base = f'http://127.0.0.1:{port}/api/v1'; password = secrets.token_urlsafe(24)
         env = {**os.environ, 'ASPNETCORE_ENVIRONMENT': 'Development', 'ASPNETCORE_URLS': base.removesuffix('/api/v1'),
-               'Jobs__Enabled': 'false', 'PaperTrading__Enabled': 'false', 'BinanceSpotTestnet__Enabled': 'false',
+               'Jobs__Enabled': 'false', 'OfficeAgents__Enabled': 'false', 'PaperTrading__Enabled': 'false', 'BinanceSpotTestnet__Enabled': 'false',
                'Anthropic__ApiKey': '', 'Jwt__Key': secrets.token_hex(32), 'Seed__UserEmail': 'office-acceptance@quant.local',
                'Seed__UserPassword': password, 'Database__Provider': 'Sqlite', 'ConnectionStrings__Default': f'Data Source={folder}/office.db'}
         with open(folder / 'api.log', 'w', encoding='utf-8') as log:
@@ -77,12 +77,14 @@ def main():
                     try: quant.request(base, '/health'); break
                     except (urllib.error.URLError, OSError): time.sleep(.2)
                 token = quant.request(base, '/auth/login', data={'email': env['Seed__UserEmail'], 'password': password})['token']
-                for route in ['/trading/research', '/trading/office']:
+                for route in ['/trading/research', '/trading/office', '/trading/office/agents']:
                     try: quant.request(base, route); raise AssertionError('Anonymous accepted')
                     except urllib.error.HTTPError as error: assert error.code == 401
                 research = quant.request(base, '/trading/research', token)
                 assert research['protocolVersion'] == 'research-v1.1' and not research['realMoneyEnabled']
                 empty = quant.request(base, '/trading/office', token)
+                crew = quant.request(base, '/trading/office/agents', token)
+                assert len(crew['robots']) == 14 and crew['state'] == 'Disabled' and crew['calls'] == 0
                 assert len(empty['floors']) == 16 and not empty['wallets'] and not empty['trail']
                 assert empty['generativeAiCalls'] == 0 and empty['researchSha256'] == digest
                 created = quant.request(base, '/trading/wallets', token, {})
@@ -98,6 +100,10 @@ def main():
                 signature = base64.urlsafe_b64encode(hmac.new(env['Jwt__Key'].encode(), f'{header}.{payload}'.encode(), hashlib.sha256).digest()).decode().rstrip('=')
                 other = f'{header}.{payload}.{signature}'
                 try: quant.request(base, '/trading/office?walletId=' + wallet, other); raise AssertionError('Cross-user wallet accepted')
+                except urllib.error.HTTPError as error: assert error.code == 404
+                try: quant.request(base, '/trading/office/agents?walletId=' + wallet, other); raise AssertionError('Cross-user agents accepted')
+                except urllib.error.HTTPError as error: assert error.code == 404
+                try: quant.request(base, '/trading/office/agents/meetings', other, {'walletId': wallet}); raise AssertionError('Cross-user meeting accepted')
                 except urllib.error.HTTPError as error: assert error.code == 404
                 private = quant.request(base, '/trading/office', other); assert not private['wallets'] and not private['trail']
                 report = {'source': 'independent-Decimal-and-authenticated-HTTP', 'reportSha256': digest, 'independentTradeLedger': 'passed',

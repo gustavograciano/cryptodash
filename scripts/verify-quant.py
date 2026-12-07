@@ -67,7 +67,7 @@ def main():
         base = f"http://127.0.0.1:{port}/api/v1"
         password = secrets.token_urlsafe(24)
         env = {**os.environ, "ASPNETCORE_ENVIRONMENT": "Development", "ASPNETCORE_URLS": base.removesuffix("/api/v1"),
-               "Jobs__Enabled": "false", "Jwt__Key": secrets.token_hex(32), "Seed__UserEmail": "quant-acceptance@cryptodash.local",
+               "Jobs__Enabled": "false", "OfficeAgents__Enabled": "false", "Jwt__Key": secrets.token_hex(32), "Seed__UserEmail": "quant-acceptance@cryptodash.local",
                "Seed__UserPassword": password, "Database__Provider": "Npgsql" if os.getenv("QUANT_TEST_CONNECTION") else "Sqlite",
                "ConnectionStrings__Default": os.getenv("QUANT_TEST_CONNECTION", f"Data Source={folder}/quant.db")}
         # Even if the caller has paid-provider credentials, none are inherited by the replay.

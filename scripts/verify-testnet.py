@@ -100,7 +100,7 @@ def main():
             folder = pathlib.Path(folder); clock = folder / "clock.txt"; clock.write_text(str(int(time.time() * 1000)))
             with socket.socket() as sock: sock.bind(("127.0.0.1", 0)); port = sock.getsockname()[1]
             base = f"http://127.0.0.1:{port}"; endpoint = f"http://127.0.0.1:{engine.port}"
-            env = {**os.environ, "ASPNETCORE_ENVIRONMENT": "Testing", "ASPNETCORE_URLS": base, "PAPER_TEST_CLOCK_FILE": str(clock), "Jobs__Enabled": "false",
+            env = {**os.environ, "ASPNETCORE_ENVIRONMENT": "Testing", "ASPNETCORE_URLS": base, "PAPER_TEST_CLOCK_FILE": str(clock), "Jobs__Enabled": "false", "OfficeAgents__Enabled": "false",
                    "Database__Provider": "Npgsql" if os.getenv("SPOT_TEST_CONNECTION") else "Sqlite", "ConnectionStrings__Default": os.getenv("SPOT_TEST_CONNECTION", f"Data Source={folder}/spot.db"),
                    "PaperTrading__Enabled": "false", "PaperTrading__RestBaseUrl": endpoint, "PaperTrading__StreamUrl": endpoint.replace("http:", "ws:") + "/ws/btcusdt@kline_1h",
                    "BinanceSpotTestnet__Enabled": "true", "BinanceSpotTestnet__ApiKey": "fixture-testnet-key", "BinanceSpotTestnet__ApiSecret": "fixture-testnet-secret", "SPOT_TEST_FIXTURE_URL": endpoint}

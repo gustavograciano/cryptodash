@@ -15,6 +15,8 @@ public static class DbSeeder
         else
             await db.Database.EnsureCreatedAsync(ct);
 
+        await OfficeAgentSchema.UpgradeExistingSqliteAsync(db, ct);
+
         if (!await db.Coins.AnyAsync(ct))
         {
             db.Coins.AddRange(

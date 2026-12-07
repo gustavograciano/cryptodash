@@ -214,7 +214,7 @@ def main():
             base = f"http://127.0.0.1:{port}"
             env = {**os.environ, "ASPNETCORE_ENVIRONMENT": "Testing", "ASPNETCORE_URLS": base, "PAPER_TEST_CLOCK_FILE": str(clock_file),
                    "Database__Provider": "Npgsql" if os.getenv("PAPER_TEST_CONNECTION") else "Sqlite",
-                   "ConnectionStrings__Default": os.getenv("PAPER_TEST_CONNECTION", f"Data Source={folder}/paper.db"), "Jobs__Enabled": "false",
+                   "ConnectionStrings__Default": os.getenv("PAPER_TEST_CONNECTION", f"Data Source={folder}/paper.db"), "Jobs__Enabled": "false", "OfficeAgents__Enabled": "false",
                    "PaperTrading__Enabled": "true", "PaperTrading__RestBaseUrl": f"http://127.0.0.1:{market.port}",
                    "PaperTrading__StreamUrl": f"ws://127.0.0.1:{market.port}/ws/btcusdt@kline_1h",
                    "PaperTrading__IdlePollSeconds": "1", "PaperTrading__ReceiveTimeoutSeconds": "3", "PaperTrading__RetryMaxSeconds": "2"}

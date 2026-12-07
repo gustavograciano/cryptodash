@@ -30,7 +30,7 @@ def main():
         password = secrets.token_urlsafe(24)
         env = {**os.environ, "ASPNETCORE_ENVIRONMENT": "Development", "ASPNETCORE_URLS": base.removesuffix("/api/v1"),
                "Database__Provider": "Sqlite", "ConnectionStrings__Default": f"Data Source={folder}/public-paper.db",
-               "Jobs__Enabled": "false", "Jwt__Key": secrets.token_hex(32), "Seed__UserEmail": "probe@quant.local",
+               "Jobs__Enabled": "false", "OfficeAgents__Enabled": "false", "Jwt__Key": secrets.token_hex(32), "Seed__UserEmail": "probe@quant.local",
                "Seed__UserPassword": password, "Anthropic__ApiKey": "", "PaperTrading__Enabled": "true",
                "PaperTrading__RestBaseUrl": "https://data-api.binance.vision",
                "PaperTrading__StreamUrl": "wss://data-stream.binance.vision/ws/btcusdt@kline_1h",

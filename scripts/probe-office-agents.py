@@ -1,0 +1,66 @@
+"""Explicit opt-in paid acceptance of a loopback-only virtual demo, never run by CI.
+No provider keys are read here. The backend owns credentials and durable cost limits.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import time
+import urllib.parse
+import urllib.request
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--base', default='http://127.0.0.1:5080/api/v1')
+    parser.add_argument('--allow-paid', action='store_true')
+    parser.add_argument('--output', default='docs/quant/office-agents-live-verification.json')
+    args = parser.parse_args()
+    if not args.allow_paid: parser.error('Explicit --allow-paid required; this probe may consume configured Anthropic credits.')
+    target = urllib.parse.urlsplit(args.base)
+    if target.hostname not in ['127.0.0.1', 'localhost'] or target.scheme != 'http': parser.error('Only the isolated loopback demo is supported.')
+
+    def request(path, token=None, data=None):
+        headers = {'Content-Type': 'application/json'}
+        if token: headers['Authorization'] = 'Bearer ' + token
+        req = urllib.request.Request(args.base + path, headers=headers, data=None if data is None else json.dumps(data).encode())
+        with urllib.request.urlopen(req, timeout=25) as response: return json.load(response)
+
+    token = request('/auth/login', data={'email': os.getenv('OFFICE_DEMO_EMAIL', 'demo@quant.local'), 'password': os.getenv('OFFICE_DEMO_PASSWORD', 'QuantDemo@2026')})['token']
+    crew = request('/trading/office/agents', token)
+    assert crew['state'] == 'Ready' and crew['dailyBudgetUsd'] == 5
+    office = request('/trading/office', token); assert not office['realMoneyEnabled']
+    wallet = next(w for w in request('/trading/wallets', token) if w['environment'] == 'Replay' and w['strategyVersion'] == 'trend-sma-v1')['walletId']
+    path = '/trading/wallets/' + wallet
+    before = request(path, token)
+    assert before['summary']['environment'] == 'Replay' and len(before['dataset']['candles']) == 744
+    run = request('/trading/office/agents/meetings', token, {'walletId': wallet})
+    assert request('/trading/office/agents/meetings', token, {'walletId': wallet})['id'] == run['id']
+    print('Meeting queued; USD 5/day cap confirmed; duplicate reused same run.', flush=True)
+    last = None
+    for _ in range(150):
+        crew = request('/trading/office/agents?walletId=' + wallet, token)
+        current = next(r for r in crew['runs'] if r['id'] == run['id'])
+        status = (current['state'], current['activeAgentId'])
+        if status != last: print('Meeting:', status, flush=True); last = status
+        if current['state'] not in ['Queued', 'Running']: break
+        time.sleep(2)
+    else: raise RuntimeError('Meeting timeout; inspect persisted state. Never repeat generation blindly.')
+    assert current['state'] == 'Completed', current['state']
+    turns = [t for t in current['turns'] if t['source'] == 'Anthropic']
+    assert len(turns) == 5 and all(t.get('reasonCode') and len(t['text']) <= 640 for t in turns)
+    assert request(path, token) == before
+    assert 0 < crew['spentUsd'] <= 5 and crew['reservedUsd'] == 0
+    evidence = {'provider': 'Anthropic first-party API', 'model': crew['model'], 'protocol': 'office-agents-v5',
+        'source': 'local-demo-authenticated-HTTP', 'meeting': 'Completed', 'actualGenerations': len(turns),
+        'inputTokens': sum(t['inputTokens'] for t in turns), 'outputTokens': sum(t['outputTokens'] for t in turns),
+        'recordedCostUsd': sum(t['costUsd'] for t in turns), 'authorizedDailyCapUsd': 5, 'reservationAfterCompletionUsd': crew['reservedUsd'],
+        'duplicateMeetingReused': True, 'replayBookUnchanged': True, 'evidenceCodesValidated': True,
+        'executionGate': current['executionGate'], 'realMoneyEnabled': False,
+        'transcriptSha256': hashlib.sha256(json.dumps(turns, sort_keys=True).encode()).hexdigest().upper()}
+    Path(args.output).write_text(json.dumps(evidence, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps(evidence, indent=2))
+
+
+if __name__ == '__main__': main()

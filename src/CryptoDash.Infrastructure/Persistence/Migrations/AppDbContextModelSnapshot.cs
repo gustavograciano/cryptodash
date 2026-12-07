@@ -372,6 +372,182 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                     b.ToTable("news_cache", (string)null);
                 });
 
+            modelBuilder.Entity("CryptoDash.Domain.Entities.OfficeAgentBudget", b =>
+                {
+                    b.Property<string>("DayUtc")
+                        .HasColumnType("text")
+                        .HasColumnName("day_utc");
+
+                    b.Property<bool>("Halted")
+                        .HasColumnType("boolean")
+                        .HasColumnName("halted");
+
+                    b.Property<long>("ReservedMicros")
+                        .HasColumnType("bigint")
+                        .HasColumnName("reserved_micros");
+
+                    b.Property<long>("SpentMicros")
+                        .HasColumnType("bigint")
+                        .HasColumnName("spent_micros");
+
+                    b.HasKey("DayUtc")
+                        .HasName("pk_office_agent_budgets");
+
+                    b.ToTable("office_agent_budgets", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.OfficeAgentCall", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<long>("ActualMicros")
+                        .HasColumnType("bigint")
+                        .HasColumnName("actual_micros");
+
+                    b.Property<string>("AgentId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("agent_id");
+
+                    b.Property<long>("CreatedAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("DayUtc")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("day_utc");
+
+                    b.Property<int>("InputTokens")
+                        .HasColumnType("integer")
+                        .HasColumnName("input_tokens");
+
+                    b.Property<int>("OutputTokens")
+                        .HasColumnType("integer")
+                        .HasColumnName("output_tokens");
+
+                    b.Property<string>("ProviderRequestId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("provider_request_id");
+
+                    b.Property<long>("ReservedMicros")
+                        .HasColumnType("bigint")
+                        .HasColumnName("reserved_micros");
+
+                    b.Property<Guid>("RunId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("run_id");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("integer")
+                        .HasColumnName("sequence");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("state");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_office_agent_calls");
+
+                    b.HasIndex("DayUtc", "UserId")
+                        .HasDatabaseName("ix_office_agent_calls_day_utc_user_id");
+
+                    b.HasIndex("RunId", "Sequence")
+                        .IsUnique()
+                        .HasDatabaseName("ix_office_agent_calls_run_id_sequence");
+
+                    b.ToTable("office_agent_calls", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.OfficeAgentRun", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("ActiveAgentId")
+                        .HasColumnType("text")
+                        .HasColumnName("active_agent_id");
+
+                    b.Property<long?>("CompletedAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("completed_at");
+
+                    b.Property<string>("ContextJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("context_json");
+
+                    b.Property<Guid?>("CorrelationId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("correlation_id");
+
+                    b.Property<long>("CreatedAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("ExecutionGate")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("execution_gate");
+
+                    b.Property<string>("Fingerprint")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("fingerprint");
+
+                    b.Property<long>("LeaseUntil")
+                        .HasColumnType("bigint")
+                        .HasColumnName("lease_until");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("state");
+
+                    b.Property<string>("TurnsJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("turns_json");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.Property<Guid>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uuid")
+                        .HasColumnName("version");
+
+                    b.Property<Guid>("WalletId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("wallet_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_office_agent_runs");
+
+                    b.HasIndex("State", "CreatedAt")
+                        .HasDatabaseName("ix_office_agent_runs_state_created_at");
+
+                    b.HasIndex("UserId", "Fingerprint")
+                        .IsUnique()
+                        .HasDatabaseName("ix_office_agent_runs_user_id_fingerprint");
+
+                    b.ToTable("office_agent_runs", (string)null);
+                });
+
             modelBuilder.Entity("CryptoDash.Domain.Entities.PriceHistory", b =>
                 {
                     b.Property<long>("Id")
@@ -1488,6 +1664,16 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_holdings_coins_coin_id");
 
                     b.Navigation("Coin");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.OfficeAgentCall", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.OfficeAgentRun", null)
+                        .WithMany()
+                        .HasForeignKey("RunId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_office_agent_calls_office_agent_runs_run_id");
                 });
 
             modelBuilder.Entity("CryptoDash.Domain.Entities.PriceHistory", b =>

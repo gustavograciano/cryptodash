@@ -1,0 +1,40 @@
+using System.Globalization;
+using CryptoDash.Domain.Entities;
+
+namespace CryptoDash.Application.Trading;
+
+public sealed partial class OfficeAgentService
+{
+    private IReadOnlyList<OfficeRobot> Robots(IReadOnlyList<TradingSummaryDto> wallets, TradingDetailDto? detail,
+        IReadOnlyList<OfficeAgentRun> runs, IReadOnlyList<OfficeAgentCall> calls, string crewState, OfficeAgentRun? active)
+    {
+        string N(decimal n) => n.ToString("N2", CultureInfo.GetCultureInfo("pt-BR"));
+        var robots = new List<OfficeRobot>();
+        foreach (var role in Roster) {
+            var linked = role.Id is "nova" or "lyra" ? wallets.Where(w => w.StrategyVersion == (role.Id == "nova" ? "trend-sma-v1" : "mean-reversion-v1"))
+                .OrderByDescending(w => w.Environment == "Paper").FirstOrDefault() : detail?.Summary;
+            var latest = runs.Where(r => !NeedsReview(r)).SelectMany(Turns).Where(t => t.AgentId == role.Id && t.Source == "Anthropic").MaxBy(t => t.CreatedAt);
+            var state = role.Ai ? active?.ActiveAgentId == role.Id ? "Thinking" : active is not null ? "Meeting" : crewState == "Ready" ? "WaitingAnalyst" : crewState : "Observing";
+            var task = latest?.Text ?? (role.Ai ? crewState == "Ready" ? "Aguardando o analista convocar uma reunião com evidência da carteira." : "Aguardando configuração e orçamento para conversar pela Anthropic." : "Consultando a evidência registrada desta função.");
+            var metricLabel = role.Ai ? "Chamadas hoje" : "Estado"; var metric = calls.Count(c => c.AgentId == role.Id && c.State != "Reserved").ToString(CultureInfo.InvariantCulture);
+            var source = "Diário do escritório";
+            switch (role.Id) {
+                case "atlas": metricLabel = "Candles na fonte"; metric = detail?.Dataset.Candles.Count.ToString(CultureInfo.InvariantCulture) ?? "Sem carteira"; source = detail?.Dataset.Exchange ?? "Nenhuma fonte selecionada"; break;
+                case "sigma": metricLabel = "Regras candidatas"; metric = $"{research.Report.Strategies.Count(s => s.Verdict == "FurtherValidationOnly")} / {research.Report.Strategies.Count}"; source = research.Report.ProtocolVersion; task = "Conferindo os pareceres do estudo publicado, sem retreinar nem promover regras."; break;
+                case "iris": metricLabel = "Idade do evento"; metric = detail?.Paper?.EventAgeSeconds is { } seconds ? $"{seconds:F1} s" : "Sem feed"; source = "Saúde do feed selecionado"; break;
+                case "vault": metricLabel = "Caixa livre virtual"; metric = detail is null ? "Sem carteira" : $"{N(detail.FreeCash)} USDT"; source = "Razão da carteira selecionada"; break;
+                case "echo": metricLabel = "Eventos em replay"; metric = detail?.Summary.Environment == "Replay" ? detail.Decisions.Count.ToString(CultureInfo.InvariantCulture) : "Selecione replay"; source = "Snapshot histórico"; break;
+                case "vera": metricLabel = "Conciliação"; metric = detail is null ? "Sem carteira" : detail.Reconciled ? "Conferido" : "Divergência"; source = "Razão e reservas"; task = detail?.ReconciliationReason ?? "Aguardando uma carteira."; break;
+                case "bolt": metricLabel = "Execuções virtuais visíveis"; metric = detail?.Decisions.SelectMany(d => d.Orders).Sum(o => o.Fills.Count).ToString(CultureInfo.InvariantCulture) ?? "Sem carteira"; source = "Fills do motor nas decisões carregadas; não são ordens criadas pela IA"; task = "Conferindo intenções e fills do motor. Uma conversa não cria ordens, não remove proteção e não libera produção."; break;
+                case "nova": case "lyra": metricLabel = "P&L da carteira vinculada"; metric = linked is null ? "Sem carteira" : $"{N(linked.Equity - linked.InitialCash)} USDT"; source = linked is null ? "Nenhuma estratégia cadastrada" : $"Carteira {linked.Environment}; resultado inclui todo o motor, não lucro atribuível à IA"; break;
+                case "pulse": metricLabel = "Feed paper"; metric = detail?.Paper?.State ?? "Sem paper"; source = "Worker público Binance"; break;
+                case "vega": metricLabel = "Envio real"; metric = "Bloqueado"; source = "Testnet tem sessão separada"; task = "Nenhuma ordem de Testnet é enviada por estes agentes."; break;
+                case "athena": metricLabel = "Teto diário IA"; metric = $"US$ {N(options.DailyBudgetUsd)}"; source = "Orçamento UTC do backend"; break;
+            }
+            robots.Add(new(role.Id, role.Name, role.Role, role.Floor, role.Color, role.Ai ? "Anthropic" : "System", state, task,
+                metricLabel, metric, source, linked?.WalletId, calls.Count(c => c.AgentId == role.Id && c.State != "Reserved"),
+                calls.Where(c => c.AgentId == role.Id).Sum(c => c.ActualMicros) / 1000000m));
+        }
+        return robots;
+    }
+}

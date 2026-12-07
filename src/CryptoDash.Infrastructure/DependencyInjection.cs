@@ -64,6 +64,14 @@ public static class DependencyInjection
         services.AddScoped<CryptoDash.Application.Trading.ISpotTestnetRepository, SpotTestnetRepository>();
         services.AddHostedService<BinanceSpotTestnetWorker>();
 
+        var officeAgents = new CryptoDash.Application.Trading.OfficeAgentOptions();
+        config.GetSection("OfficeAgents").Bind(officeAgents); officeAgents.Validate(); services.AddSingleton(officeAgents);
+        services.AddSingleton(new CryptoDash.Application.Trading.OfficeAgentClock(TimeProvider.System));
+        services.AddScoped<CryptoDash.Application.Trading.IOfficeAgentStore, OfficeAgentStore>();
+        services.AddHttpClient<CryptoDash.Application.Trading.IOfficeAgentModel, OfficeAgentModel>(c => c.Timeout = TimeSpan.FromSeconds(50))
+            .RemoveAllLoggers().ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
+        services.AddHostedService<OfficeAgentWorker>();
+
         services.AddMemoryCache();
         services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
 

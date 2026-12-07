@@ -7,7 +7,7 @@ public record OfficeSnapshot(DateTimeOffset ObservedAt, bool RealMoneyEnabled, i
     Guid? SelectedWalletId, IReadOnlyList<TradingSummaryDto> Wallets, IReadOnlyList<OfficeFloor> Floors,
     Guid? CorrelationId, IReadOnlyList<OfficeTrail> Trail, string ResearchProtocol, string ResearchSha256);
 
-public sealed class TradingOfficeService(TradingService trading, SpotTestnetService testnet, IResearchStudy research)
+public sealed class TradingOfficeService(TradingService trading, SpotTestnetService testnet, IResearchStudy research, OfficeAgentService? agents = null)
 {
     public async Task<OfficeSnapshot> GetAsync(int userId, Guid? walletId, CancellationToken ct)
     {
@@ -18,6 +18,7 @@ public sealed class TradingOfficeService(TradingService trading, SpotTestnetServ
         SpotTestnetStatus? external;
         try { external = await testnet.StatusAsync(userId, ct); } catch (KeyNotFoundException) { external = null; }
         var report = research.Report;
+        var crew = agents is null ? null : await agents.GetAsync(userId, selected?.WalletId, ct);
         var evaluated = report.Strategies.Count;
         var candidates = report.Strategies.Count(s => s.Verdict == "FurtherValidationOnly");
         var paperCount = wallets.Count(w => w.Environment == "Paper");
@@ -53,10 +54,11 @@ public sealed class TradingOfficeService(TradingService trading, SpotTestnetServ
         Floor(7, "Sala de replay", "Reprodução histórica", replayCount > 0 ? "Available" : "Empty", $"{replayCount} carteiras de replay", "O cenário de janeiro de 2024 continua disponível para rastrear sinais e reproduzir o mesmo livro. Sua pesquisa de robustez está no laboratório separado.", "/trading/lab" + suffix, "Abrir replay");
         Floor(6, "Reserva", "Caixa e exposição", detail is null ? "Empty" : "Recorded", detail is null ? "Nenhuma carteira selecionada" : $"Caixa livre: {detail.FreeCash:G29} USDT", detail is null ? "Nenhum saldo é inventado para preencher o prédio." : $"Caixa bloqueado {detail.LockedCash:G29} USDT; exposição restante {detail.RemainingExposure:G29} USDT. Conta {selected!.Environment}.", "/trading" + suffix, "Consultar saldo");
         Floor(5, "Observatório", "Qualidade e disponibilidade", detail?.Paper?.State ?? "Waiting", detail?.Paper is null ? "Feed corrente não selecionado" : $"Feed: {detail.Paper.State}", "Preço atrasado, lacuna ou divergência bloqueiam novas entradas. Notícias, sentimento e dados on-chain ainda não participam dessas duas regras.", "/trading" + suffix, "Ver fontes e atraso");
-        Floor(4, "Analistas", "Regras e justificativas", "Deterministic", "Análise por regras; LLM não conectado", "Médias e bandas são calculadas por código. Não há agentes generativos conversando, custo de IA ou aprovação subjetiva invisível. A trilha abaixo mostra uma decisão realmente registrada.", "/trading" + suffix, "Ver justificativas", "Análise determinística; sem LLM");
+        Floor(4, "Analistas", "Reuniões e justificativas", crew?.State ?? "Deterministic", crew is null ? "Análise por regras; LLM não conectado" : crew.Reason,
+            "Orion coordena Nova, Lyra e Aegis com contexto da carteira e respostas registradas. Pareceres não criam ordens nem removem os controles de risco.", "/trading/office" + suffix, "Entrar na sala do analista", crew is null ? "Análise determinística; sem LLM" : "Agentes Anthropic e funções do motor");
         Floor(3, "Laboratório", "Walk-forward, sensibilidade e bootstrap", candidates > 0 ? "FurtherValidationOnly" : "Rejected", $"{evaluated} regras avaliadas; {candidates} candidatas", "Estudo versionado, com período final separado, custos adversos e 5.000 trajetórias por bloco. Reprovação ou amostra insuficiente permanecem visíveis.", "/trading/research", "Examinar os três testes", "Pesquisa histórica reproduzível");
         Floor(2, "Central de dados", "Histórico com procedência", "Verified", $"{report.Dataset.Count:N0} candles oficiais", $"BTCUSDT 1h, 2022–2025. SHA-256 {report.Dataset.Sha256}. Uma hora ausente e um fechamento antecipado documentados; nenhum candle foi inventado.", "/trading/research", "Consultar procedência", "Snapshot Binance Vision");
         Floor(1, "Térreo", "Acesso e orientação", "Available", "Bem-vindo ao CriptoDash Quant", "Cada andar abre uma função real do produto. Este é um escritório virtual de pesquisa e operação virtual; corretoras não integradas não aparecem como conectadas.", "/portfolio", "Abrir carteira pessoal");
-        return new(DateTimeOffset.UtcNow, false, 0, selected?.WalletId, wallets, floors, d?.CorrelationId, trail, report.ProtocolVersion, research.ReportSha256);
+        return new(DateTimeOffset.UtcNow, false, crew?.Calls ?? 0, selected?.WalletId, wallets, floors, d?.CorrelationId, trail, report.ProtocolVersion, research.ReportSha256);
     }
 }

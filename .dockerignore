@@ -13,6 +13,7 @@ frontend/.vite
 # acabar numa camada de imagem.
 .env
 .env.*
+*agents*.env
 !.env*.example
 **/*.db
 **/*.db-shm
