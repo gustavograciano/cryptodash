@@ -14,5 +14,10 @@
   "authorizedDailyCapUsd": 5,
   "reservationAfterCompletionUsd": 0,
   "realMoneyEnabled": false,
-  "transcriptSha256": "17C59B83C9CE144D756A790C3C4D5ABE886293CD0F467F52EF3D9E67F91C5B42"
+  "transcriptSha256": "17C59B83C9CE144D756A790C3C4D5ABE886293CD0F467F52EF3D9E67F91C5B42",
+  "restartExistingTranscriptsAndMemoryPreserved": true,
+  "restartNoRepeatOfExistingGenerations": true,
+  "newEventCallsAfterRestart": 0,
+  "browserDesktopAnd390px": "passed",
+  "browserConsoleErrors": 0
 }
