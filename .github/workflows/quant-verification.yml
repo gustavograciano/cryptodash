@@ -43,6 +43,7 @@ jobs:
       - run: python scripts/verify-testnet.py
       - run: dotnet run --project tests/CryptoDash.ResearchRunner -- --verify docs/quant/research-report.json
       - run: python scripts/verify-research-office.py
+      - run: python scripts/verify-wallet-desks.py
       - run: npm ci
         working-directory: frontend
       - run: npm test

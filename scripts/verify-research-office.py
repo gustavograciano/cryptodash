@@ -89,6 +89,9 @@ def main():
                 assert empty['generativeAiCalls'] == 0 and empty['researchSha256'] == digest
                 created = quant.request(base, '/trading/wallets', token, {})
                 wallet = created['summary']['walletId']; route = '/trading/wallets/' + wallet
+                crew = quant.request(base, '/trading/office/agents', token)
+                assert len(crew['robots']) == 15
+                assert next(r for r in crew['robots'] if r.get('desk'))['desk']['walletId'] == wallet
                 replay = quant.request(base, route + '/replay', token, {'events': 60})
                 quant.request(base, route + '/pause', token, {'paused': True})
                 office = quant.request(base, '/trading/office?walletId=' + wallet, token)

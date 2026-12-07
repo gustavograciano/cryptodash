@@ -113,7 +113,7 @@ export default function OfficeWorld({ floors, crew, focus, actingAgent, onSelect
       } else visibleFloor = selected.floor;
       controls.update();
       for (const floor of floors) project(`floor-${floor.number}`, new T.Vector3(14, floorY(floor.number) + 1.7, 5), selected.floor === null);
-      for (const [id, bot] of world.bots) project(`bot-${id}`, bot.group.position.clone().add(new T.Vector3(0, 2.7, 0)), selected.floor !== null && bot.group.visible);
+      for (const [id, bot] of world.bots) project(`bot-${id}`, bot.group.position.clone().add(new T.Vector3(0, 2.7, 0)), selected.floor !== null && bot.group.visible && (!selected.agentId || selected.agentId === id));
       composer.render();
     }
     world.update(crew, actingAgent); raf = requestAnimationFrame(animate);
@@ -121,7 +121,7 @@ export default function OfficeWorld({ floors, crew, focus, actingAgent, onSelect
     return () => {
       disposed = true; cancelAnimationFrame(raf); observer.disconnect(); controls.dispose(); bloom.dispose(); composer.dispose();
       renderer.domElement.removeEventListener('pointerdown', pointerDown); renderer.domElement.removeEventListener('pointerup', pointerUp); renderer.domElement.removeEventListener('webglcontextlost', lost);
-      renderer.dispose(); p.dispose(); scene.clear(); renderer.domElement.remove(); engine.current = null;
+      p.dispose(); renderer.dispose(); renderer.forceContextLoss(); scene.clear(); renderer.domElement.remove(); engine.current = null;
     };
   // The scene topology changes only when its roster changes, never on each price poll.
   // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -39,7 +39,7 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
         var active = runs.FirstOrDefault(r => r.State is "Queued" or "Running");
         return new(state, reason, options.Enabled && own, own && options.CredentialsPresent, OfficeAgentPolicy.Model,
             own ? options.DailyBudgetUsd : 0, budget.SpentMicros / 1000000m, budget.ReservedMicros / 1000000m, own ? remaining / 1000000m : 0,
-            calls.Count(c => c.State != "Reserved"), clock.Now, Robots(wallets, detail, runs, calls, state, active), runs.Select(Dto).ToList());
+            calls.Count(c => c.State != "Reserved"), clock.Now, Robots(wallets, detail, runs, calls, state, active, await trading.OfficeDesksAsync(userId, ct)), runs.Select(Dto).ToList());
     }
     public async Task<OfficeAgentRunDto> RequestAsync(int userId, Guid walletId, CancellationToken ct)
     {
@@ -53,11 +53,12 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
         foreach (var wallet in (await trading.ListAsync(userId, ct)).Where(w => w.AccountId == detail.Summary.AccountId).Take(4)) {
             var desk = wallet.WalletId == walletId ? detail : await trading.GetAsync(userId, wallet.WalletId, ct);
             var last = desk.Decisions.LastOrDefault();
-            desks.Add(new { wallet.StrategyVersion, wallet.Environment, wallet.Equity, wallet.RealizedPnl, wallet.Fees, wallet.Paused,
+            desks.Add(new { wallet.WalletId, wallet.StrategyVersion, wallet.Environment, wallet.Equity, wallet.RealizedPnl, wallet.Fees, wallet.Paused,
+                desk.ParameterVersion, desk.Parameters,
                 decision = last is null ? null : new { last.Signal, last.Fast, last.Slow, last.Reason, last.RiskAllowed, last.RiskReason, last.CloseTime } });
         }
         var context = JsonSerializer.Serialize(new { observedAt = clock.Now, environment = detail.Summary.Environment,
-            wallet = new { walletId, detail.Summary.StrategyVersion, detail.Summary.InitialCash, detail.Summary.Equity, detail.Summary.RealizedPnl, detail.Summary.Fees, detail.Summary.Paused },
+            wallet = new { walletId, detail.Summary.StrategyVersion, detail.Summary.InitialCash, detail.Summary.Equity, detail.Summary.RealizedPnl, detail.Summary.Fees, detail.Summary.Paused, detail.ParameterVersion, detail.Parameters },
             decision = new { decision.CorrelationId, decision.CloseTime, decision.Signal, decision.Reason, decision.RiskAllowed, decision.RiskReason },
             audit = new { detail.Reconciled, detail.ReconciliationReason }, feed = detail.Paper,
             strategyDesks = desks,

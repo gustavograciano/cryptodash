@@ -38,6 +38,7 @@ export function createWorld(scene: T.Scene, p: Palette, floors: OfficeFloor[], c
 
   for (const floor of floors) {
     const n = floor.number; const room = new T.Group(); room.position.y = floorY(n); floorGroups.set(n, room); tower.add(room);
+    const members = crew.filter(a => a.floor === n); const crowded = members.length > 1;
     box(room, p, [25, .24, 13], [0, 0, 0], p.floor, true);
     box(room, p, [25.3, .16, .3], [0, -.05, 6.5], p.brass); box(room, p, [25.2, .045, .08], [0, .06, 6.67], p.light);
     for (const x of [-12.45, 12.45]) {
@@ -64,18 +65,20 @@ export function createWorld(scene: T.Scene, p: Palette, floors: OfficeFloor[], c
           for (let i = 0; i < 9; i++) { box(room, p, [1.55, .12, .04], [x, .45 + i * .26, -3.98], p.silver); box(room, p, [.08, .05, .05], [x + .5, .45 + i * .26, -3.94], p.cyan); }
         }
       } else if ([3, 8, 10, 15].includes(n)) bookcase(room, p, 8);
-      else {
+      else if (!crowded) {
         chair(room, p, 7, -4); chair(room, p, 9.5, -4);
         box(room, p, [3.6, .1, 1.4], [8.2, .72, -2.5], p.wood);
       }
-      box(room, p, [11.5, .025, 5], [-4, .14, .2], p.carpet);
-      const agent = crew.find(a => a.floor === n);
-      if (agent) {
-        const workstation = desk(room, p, -5.5, .6, agent.name, agent.role, agent.id); workstation.hit.userData.floor = n; monitors.set(agent.id, workstation); deskTargets.push(workstation.hit);
-        const model = robot(p, agent); model.group.scale.setScalar(1.15); model.home.set(-4.95, floorY(n) + .16, -.65); model.group.position.copy(model.home); scene.add(model.group);
+      box(room, p, [crowded ? 23 : 11.5, .025, crowded ? 10 : 5], [crowded ? 0 : -4, .14, .2], p.carpet);
+      for (const agent of members) {
+        const x = agent.seat === undefined ? -5.5 : [-8, 0, 8][agent.seat % 3];
+        const z = agent.seat === undefined ? .6 : agent.seat < 3 ? -2.8 : 2.8;
+        const scale = crowded ? .88 : 1;
+        const workstation = desk(room, p, x, z, agent.name, agent.role, agent.id); workstation.group.scale.setScalar(scale);
+        workstation.hit.userData.floor = n; monitors.set(agent.id, workstation); deskTargets.push(workstation.hit);
+        const model = robot(p, agent); model.group.scale.setScalar(crowded ? 1 : 1.15); model.home.set(x + .55 * scale, floorY(n) + .16, z - 1.25 * scale); model.group.position.copy(model.home); scene.add(model.group);
         bots.set(agent.id, { ...model, path: [], screenKey: '' });
       }
-      if (![2, 4].includes(n)) desk(room, p, 2.6, .6, 'Posto de apoio', 'Sem agente atribuído');
       plant(room, p, 11, 4.4, 1.4); plant(room, p, -11, -4.8, 1.25);
     }
     const hit = box(room, p, [25, 3.3, .2], [0, 1.6, 6.8], p.own(new T.MeshBasicMaterial({ visible: false }))); hit.userData.floor = n; floorTargets.push(hit);
@@ -93,7 +96,7 @@ export function createWorld(scene: T.Scene, p: Palette, floors: OfficeFloor[], c
       const key = `${definition.metricLabel}/${definition.metricValue}/${definition.state}`;
       if (key !== bot.screenKey) {
         if (monitor.screenMaterial.map) p.release(monitor.screenMaterial.map);
-        monitor.screenMaterial.map = labelTexture(p, [{ text: definition.metricLabel, size: 25 }, { text: definition.metricValue, color: definition.metricValue.startsWith('-') ? '#ff8d8a' : '#70edbc', size: 49 }, { text: definition.state === 'Thinking' ? 'Analisando…' : definition.kind === 'Anthropic' ? 'Anthropic / agente IA' : 'Motor do CriptoDash', size: 20, color: '#b6c3c3' }]);
+        monitor.screenMaterial.map = labelTexture(p, [{ text: definition.metricLabel, size: 25 }, { text: definition.metricValue, color: definition.metricValue.startsWith('-') ? '#ff8d8a' : '#70edbc', size: 49 }, { text: definition.state === 'Thinking' ? 'Analisando…' : definition.kind === 'Anthropic' ? 'Consultoria Anthropic' : definition.desk ? `${definition.desk.environment} / ${definition.desk.strategyVersion}` : 'Motor do CriptoDash', size: 20, color: '#b6c3c3' }]);
         monitor.screenMaterial.needsUpdate = true; bot.screenKey = key;
       }
       const running = data.runs.find(r => r.state === 'Running' || r.state === 'Queued');

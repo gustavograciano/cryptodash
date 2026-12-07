@@ -34,7 +34,8 @@ public sealed class OfficeAgentClock(TimeProvider time)
     public long Now => time.GetUtcNow().ToUnixTimeMilliseconds();
 }
 public record OfficeRobot(string Id, string Name, string Role, int Floor, string Color, string Kind, string State,
-    string Task, string MetricLabel, string MetricValue, string MetricSource, Guid? WalletId, int Calls, decimal CostUsd);
+    string Task, string MetricLabel, string MetricValue, string MetricSource, Guid? WalletId, int Calls, decimal CostUsd,
+    OfficeWalletDesk? Desk = null);
 public record OfficeAgentTurn(int Sequence, string AgentId, string RecipientId, string Source, string State,
     string Text, string Stance, long CreatedAt, int InputTokens = 0, int OutputTokens = 0, decimal CostUsd = 0, string ReasonCode = "");
 public record OfficeAgentRunDto(Guid Id, Guid WalletId, Guid? CorrelationId, string State, string? ActiveAgentId,

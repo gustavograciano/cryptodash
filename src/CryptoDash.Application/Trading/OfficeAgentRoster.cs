@@ -6,13 +6,13 @@ namespace CryptoDash.Application.Trading;
 public sealed partial class OfficeAgentService
 {
     private IReadOnlyList<OfficeRobot> Robots(IReadOnlyList<TradingSummaryDto> wallets, TradingDetailDto? detail,
-        IReadOnlyList<OfficeAgentRun> runs, IReadOnlyList<OfficeAgentCall> calls, string crewState, OfficeAgentRun? active)
+        IReadOnlyList<OfficeAgentRun> runs, IReadOnlyList<OfficeAgentCall> calls, string crewState, OfficeAgentRun? active,
+        IReadOnlyList<OfficeWalletDesk> desks)
     {
         string N(decimal n) => n.ToString("N2", CultureInfo.GetCultureInfo("pt-BR"));
         var robots = new List<OfficeRobot>();
         foreach (var role in Roster) {
-            var linked = role.Id is "nova" or "lyra" ? wallets.Where(w => w.StrategyVersion == (role.Id == "nova" ? "trend-sma-v1" : "mean-reversion-v1"))
-                .OrderByDescending(w => w.Environment == "Paper").FirstOrDefault() : detail?.Summary;
+            var linked = role.Id is "nova" or "lyra" ? null : detail?.Summary;
             var latest = runs.Where(r => !NeedsReview(r)).SelectMany(Turns).Where(t => t.AgentId == role.Id && t.Source == "Anthropic").MaxBy(t => t.CreatedAt);
             var state = role.Ai ? active?.ActiveAgentId == role.Id ? "Thinking" : active is not null ? "Meeting" : crewState == "Ready" ? "WaitingAnalyst" : crewState : "Observing";
             var task = latest?.Text ?? (role.Ai ? crewState == "Ready" ? "Aguardando o analista convocar uma reunião com evidência da carteira." : "Aguardando configuração e orçamento para conversar pela Anthropic." : "Consultando a evidência registrada desta função.");
@@ -26,7 +26,7 @@ public sealed partial class OfficeAgentService
                 case "echo": metricLabel = "Eventos em replay"; metric = detail?.Summary.Environment == "Replay" ? detail.Decisions.Count.ToString(CultureInfo.InvariantCulture) : "Selecione replay"; source = "Snapshot histórico"; break;
                 case "vera": metricLabel = "Conciliação"; metric = detail is null ? "Sem carteira" : detail.Reconciled ? "Conferido" : "Divergência"; source = "Razão e reservas"; task = detail?.ReconciliationReason ?? "Aguardando uma carteira."; break;
                 case "bolt": metricLabel = "Execuções virtuais visíveis"; metric = detail?.Decisions.SelectMany(d => d.Orders).Sum(o => o.Fills.Count).ToString(CultureInfo.InvariantCulture) ?? "Sem carteira"; source = "Fills do motor nas decisões carregadas; não são ordens criadas pela IA"; task = "Conferindo intenções e fills do motor. Uma conversa não cria ordens, não remove proteção e não libera produção."; break;
-                case "nova": case "lyra": metricLabel = "P&L da carteira vinculada"; metric = linked is null ? "Sem carteira" : $"{N(linked.Equity - linked.InitialCash)} USDT"; source = linked is null ? "Nenhuma estratégia cadastrada" : $"Carteira {linked.Environment}; resultado inclui todo o motor, não lucro atribuível à IA"; break;
+                case "nova": case "lyra": metricLabel = "Pareceres hoje"; source = "Consultoria compartilhada; resultado financeiro fica no robô de cada carteira"; break;
                 case "pulse": metricLabel = "Feed paper"; metric = detail?.Paper?.State ?? "Sem paper"; source = "Worker público Binance"; break;
                 case "vega": metricLabel = "Envio real"; metric = "Bloqueado"; source = "Testnet tem sessão separada"; task = "Nenhuma ordem de Testnet é enviada por estes agentes."; break;
                 case "athena": metricLabel = "Teto diário IA"; metric = $"US$ {N(options.DailyBudgetUsd)}"; source = "Orçamento UTC do backend"; break;
@@ -34,6 +34,18 @@ public sealed partial class OfficeAgentService
             robots.Add(new(role.Id, role.Name, role.Role, role.Floor, role.Color, role.Ai ? "Anthropic" : "System", state, task,
                 metricLabel, metric, source, linked?.WalletId, calls.Count(c => c.AgentId == role.Id && c.State != "Reserved"),
                 calls.Where(c => c.AgentId == role.Id).Sum(c => c.ActualMicros) / 1000000m));
+        }
+        foreach (var desk in desks) {
+            var trend = desk.StrategyVersion == "trend-sma-v1";
+            var id = $"wallet-{desk.WalletId:N}";
+            var name = $"{(trend ? "SMA" : "Reversão")} · {desk.WalletId.ToString("N")[..8]}";
+            var color = new[] { "#79b1db", "#b69ad8", "#7bc4aa", "#d5ad73", "#d798ae", "#8abfc8" }[desk.WalletId.ToByteArray()[0] % 6];
+            robots.Add(new(id, name, $"{desk.Environment} · {desk.StrategyVersion}", trend ? 12 : 11, color, "Strategy", desk.EngineState,
+                desk.EngineState == "Paused" ? "Conta pausada; a pausa abrange todas as suas carteiras." :
+                    desk.EngineState == "FeedBlocked" ? $"Feed {desk.FeedState}; novas entradas aguardam dados disponíveis e frescos." :
+                    desk.EngineState == "RiskBlocked" ? desk.RiskReason : desk.DecisionReason,
+                "Resultado da carteira", $"{N(desk.TotalPnl)} USDT", $"Razão {desk.Environment}; realizado e não realizado, líquidos dos custos registrados pelo motor",
+                desk.WalletId, 0, 0, desk));
         }
         return robots;
     }

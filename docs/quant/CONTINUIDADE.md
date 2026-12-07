@@ -1,5 +1,13 @@
 # Continuidade — 07/12/2026
 
+## Incremento 6 — mesas e robôs por carteira
+
+Base `bddeeda`. Identidade derivada do UUID completo de cada carteira Replay/Paper, com estratégia, parâmetros/versão, estado, caixa, posição, custos e resultado próprios. Nova/Lyra permanecem consultores compartilhados; o P&L fica no robô da carteira. Pausa e limites agregados continuam no escopo real da conta e aparecem explicitamente. Nenhuma nova estratégia, migration, mutação econômica ou chamada paga ao abrir mesas.
+
+Andares 11/12 com páginas de até seis mesas, troca automática de carteira/página ao selecionar um robô, abas Atividade/Conversas/Resultado/Limites e acesso ao laboratório. Consultas compactas e isoladas por proprietário; histórico completo não é buscado para cada avatar. IA mantém quatro consultores e teto US$ 5/dia; dinheiro real continua desabilitado.
+
+Aceite HTTP isolado com nove carteiras (oito da mesma regra), parâmetros/livros, pausa compartilhada, contas independentes, usuário alheio e reinício. Navegador: duas páginas, troca de carteira, limites, resultado, criação de outra carteira com resultado negativo e surgimento automático do robô; desktop/390 px, console sem erros. Detalhes em [WALLET-DESKS.md](WALLET-DESKS.md).
+
 ## Ajuste visual — cidade ao redor do escritório
 
 Base `19b935c`. A fotografia de rua foi removida, incluindo JPEG e HDR, e substituída por um distrito 3D procedural de edifícios com janelas iluminadas, coberturas, calçadas e avenidas. O escritório e a cidade compartilham chão, perspectiva, iluminação e movimento da câmera; não há pessoas no entorno. Os arquivos fotográficos removidos somavam aproximadamente 6,4 MB. A cidade é ocultada ao entrar nos andares, preservando a inspeção das mesas.

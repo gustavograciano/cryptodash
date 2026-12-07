@@ -11,6 +11,48 @@ public sealed class TradingService(ITradingRepository repository, ITradingDatase
     public async Task<IReadOnlyList<TradingSummaryDto>> ListAsync(int userId, CancellationToken ct)
         => (await repository.ListAsync(userId, ct)).SelectMany(a => a.Wallets.Select(w => Summary(a, w))).ToList();
 
+    // Compact, owner-scoped view: the repository loads only the latest decision per
+    // wallet. Do not fetch historical candles/ledgers separately for every robot.
+    public async Task<IReadOnlyList<OfficeWalletDesk>> OfficeDesksAsync(int userId, CancellationToken ct)
+    {
+        var desks = new List<OfficeWalletDesk>();
+        foreach (var account in await repository.ListAsync(userId, ct)) {
+            if (account.Wallets.Count == 0) continue;
+            var summaries = account.Wallets.ToDictionary(w => w.Id, w => Summary(account, w));
+            var capital = account.Wallets.Sum(w => w.InitialCash);
+            var accountLimit = capital * account.Wallets.Min(w => TradingEngine.Parameters(w).MaxExposureFraction);
+            var exposure = account.Wallets.Sum(w => summaries[w.Id].Equity - w.Cash);
+            var dailyLimit = capital * account.Wallets.Min(w => TradingEngine.Parameters(w).MaxDailyLossFraction);
+            var ordersLimit = account.Wallets.Min(w => TradingEngine.Parameters(w).MaxOrdersPerDay);
+            foreach (var wallet in account.Wallets.OrderBy(w => w.Id)) {
+                var summary = summaries[wallet.Id]; var p = TradingEngine.Parameters(wallet);
+                var decision = wallet.Decisions.MaxBy(d => d.OpenTime);
+                var feed = wallet.FeedState;
+                if (account.Environment == "Paper" && account.Paper is { } session && feed == "Ready") {
+                    var options = paperOptions ?? new();
+                    feed = !options.Enabled || !session.Enabled ? "Disabled" : session.State;
+                    if (feed == "Ready" && (session.LastEventTime is null ||
+                        (clock ?? TimeProvider.System).GetUtcNow().ToUnixTimeMilliseconds() - session.LastEventTime > options.MaxEventAgeSeconds * 1000L ||
+                        clock is IPaperClockCalibration { IsSynchronized: false })) feed = "Stale";
+                }
+                var state = account.Paused ? "Paused" : feed is not ("Replay" or "Ready") ? "FeedBlocked" :
+                    decision is null ? "WaitingData" : decision.Signal == "AGUARDAR" ? "WaitingSignal" :
+                    decision.Signal == "COMPRAR" && !decision.RiskAllowed ? "RiskBlocked" : "Monitoring";
+                var ownExposure = summary.Equity - wallet.Cash;
+                var remaining = Math.Max(0, Math.Min(Math.Min(wallet.InitialCash, summary.Equity) * p.MaxExposureFraction - ownExposure, accountLimit - exposure));
+                desks.Add(new(wallet.Id, account.Id, account.Environment, wallet.StrategyVersion, summary.Symbol, summary.Interval,
+                    Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(wallet.ParametersJson))), p,
+                    wallet.InitialCash, summary.Equity, TradingEngine.Money(summary.Equity - wallet.InitialCash), wallet.RealizedPnl,
+                    TradingEngine.Money(summary.Equity - wallet.Cash - wallet.LockedCash - wallet.CostBasis), wallet.Fees,
+                    wallet.Cash, wallet.LockedCash, wallet.Quantity, wallet.LockedQuantity, TradingEngine.Money(remaining),
+                    TradingEngine.Money(accountLimit), TradingEngine.Money(exposure), TradingEngine.Money(dailyLimit), ordersLimit,
+                    account.Paused, feed, state, decision?.Signal ?? "SEM_DECISAO", decision?.Reason ?? "Aguardando a primeira decisão da carteira.",
+                    decision?.RiskReason ?? "Nenhuma avaliação de entrada registrada.", decision?.CloseTime, wallet.UpdatedAt));
+            }
+        }
+        return desks.OrderBy(d => d.WalletId).ToList();
+    }
+
     public async Task<TradingDetailDto> CreateAsync(int userId, CreateTradingWalletRequest req, CancellationToken ct)
     {
         TradingEngine.Validate(req.Parameters);

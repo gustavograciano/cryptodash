@@ -11,7 +11,9 @@ public sealed class TradingRepository(AppDbContext db, TimeProvider? clock = nul
         .AsSplitQuery();
     public async Task<IReadOnlyList<TradingAccount>> ListAsync(int userId, CancellationToken ct)
         => await db.Set<TradingAccount>().AsNoTracking().Include(x => x.Paper).Include(x => x.Wallets)
-            .ThenInclude(w => w.Decisions.OrderByDescending(d => d.OpenTime).Take(1)).AsSplitQuery()
+            // Only one decision per wallet, so a single bounded query avoids reading
+            // balances and their latest decision on opposite sides of a worker commit.
+            .ThenInclude(w => w.Decisions.OrderByDescending(d => d.OpenTime).Take(1)).AsSingleQuery()
             .Where(x => x.UserId == userId).OrderBy(x => x.Id).Take(20).ToListAsync(ct);
     public async Task<TradingAccount?> GetAsync(int userId, Guid accountId, CancellationToken ct)
     {

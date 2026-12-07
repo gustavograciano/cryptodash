@@ -4,9 +4,11 @@ Em `/trading/office`, o prédio passa a ser uma cena Three.js navegável: visão
 
 Clique no andar, depois no robô ou na mesa. Também existem seletores e botões acessíveis por teclado. Arraste para girar, use a roda ou os controles para aproximar. No celular, abra **Equipe e atividades**. As abas **Atividade**, **Conversas** e **Resultado** apresentam tarefas, destinatários, origem das falas, consumo e evidência financeira. A reprodução de movimentação usa uma conversa registrada e não gera novas chamadas.
 
+> O [incremento 6](WALLET-DESKS.md) acrescenta robôs de carteira, páginas de mesas e limites/resultados individuais. Os quatro consultores de IA permanecem compartilhados.
+
 ## Quem faz o quê
 
-Há quatorze robôs: quatro agentes Anthropic (Orion, analista; Nova, tendência; Lyra, reversão; Aegis, risco) e dez representações de serviços determinísticos. A distinção aparece em cada mesa. Atlas, Sigma, Íris, Vault, Echo, Vera, Bolt, Pulse, Vega e Athena exibem fatos dos serviços, sem fingir outra inteligência generativa.
+Há quatorze robôs de função, além de [um robô e uma mesa por carteira](WALLET-DESKS.md): quatro agentes Anthropic (Orion, analista; Nova, tendência; Lyra, reversão; Aegis, risco) e dez representações de serviços determinísticos. A distinção aparece em cada mesa. Atlas, Sigma, Íris, Vault, Echo, Vera, Bolt, Pulse, Vega e Athena exibem fatos dos serviços, sem fingir outra inteligência generativa.
 
 Uma reunião contém cinco gerações reais: Orion → equipe, Nova → Orion, Lyra → Orion, Aegis → Orion, Orion → Bolt. Cada geração recebe um snapshot imutável e as falas anteriores aceitas. Os agentes independem dos sinais um do outro; um consenso fictício não é requisito do motor. Robôs se deslocam entre a sala de alinhamento e suas mesas conforme o ciclo registrado. Não há chat social livre ou chamadas contínuas a cada quadro da animação.
 

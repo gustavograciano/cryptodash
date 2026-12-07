@@ -94,7 +94,7 @@ public class OfficeAgentTests
         Assert.Equal(5, model.Calls); Assert.Equal(new[] { 2, 3, 4, 5, 6 }, model.ConversationSizes);
         var snapshot = await service.GetAsync(1, wallet, default); var result = Assert.Single(snapshot.Runs);
         Assert.Equal("Completed", result.State); Assert.Equal(5, result.Turns.Count(t => t.Source == "Anthropic")); Assert.Equal("ResearchRejected", result.ExecutionGate);
-        Assert.Equal(.0075m, snapshot.SpentUsd); Assert.Equal(0m, snapshot.ReservedUsd); Assert.Equal(14, snapshot.Robots.Count);
+        Assert.Equal(.0075m, snapshot.SpentUsd); Assert.Equal(0m, snapshot.ReservedUsd); Assert.Equal(15, snapshot.Robots.Count);
         var after = await trading.GetAsync(1, wallet, default);
         Assert.Equal(before.Summary, after.Summary); Assert.Equal(JsonSerializer.Serialize(before.Decisions), JsonSerializer.Serialize(after.Decisions));
         Assert.Equal(run.Id, (await Service(db, trading, new Model()).RequestAsync(1, wallet, default)).Id);
