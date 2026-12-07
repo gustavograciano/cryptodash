@@ -56,7 +56,7 @@ export default function OfficeExperience() {
       setPages(previous => ({ ...previous, [target.floor]: agentPage(data!.robots, target) }));
       if (target.desk && target.walletId !== selectedWallet) setSearch({ wallet: target.walletId! });
     }
-    setFocus(value); setDrawer(true); if (value.agentId) setTab('activity');
+    setFocus(value); setDrawer(true); if (value.agentId || tab === 'limits') setTab('activity');
   }
   function changeWallet(id: string) {
     const target = data?.robots.find(a => a.desk && a.walletId === id);
