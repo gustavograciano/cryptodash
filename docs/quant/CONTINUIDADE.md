@@ -1,5 +1,19 @@
 # Continuidade — 07/12/2026
 
+## Incremento 4 — pesquisa e escritório virtual
+
+Base `5146071`. Entrega descrita em [RESEARCH-AND-OFFICE.md](RESEARCH-AND-OFFICE.md): estudo `research-v1.1`, fonte oficial com 35.063 candles BTCUSDT/1h de 2022–2025, walk-forward de 12 meses/3 meses, grade de sensibilidade e 5.000 trajetórias para cada bloco de 3/5/10 trades. Custos adversos, baseline contínua, benchmark, manifesto e hashes publicados. A anomalia de março/2023 foi documentada antes de calcular resultados; nenhum candle foi inventado.
+
+**Ambas as estratégias reprovaram**: tendência −13,00% e reversão −14,25% no desenvolvimento fora da amostra. Ambas têm 0/8 vizinhas positivas. Período final sem trades por bloqueio persistente de drawdown; não demonstra rentabilidade. Os critérios não foram relaxados e nenhuma carteira é promovida para execução externa.
+
+Rotas novas `/trading/office` e `/trading/research`; prédio interativo de 16 andares inspirado na referência, inspeção por clique/teclado/seletor e trilha real dado/regra/risco/ordem/auditoria. Estados de carteiras e Testnet são do proprietário autenticado; ausência de dados é explícita. Salas ilustram funções determinísticas: não há orquestração de agentes generativos nem corretoras extras conectadas. Zero chamadas de LLM na mesa e dinheiro real bloqueado.
+
+Verificado localmente: 172 testes .NET, 18 frontend, builds, reprodução byte a byte, razão recalculado independentemente com Python Decimal, 401/404 e isolamento de carteiras, andares/pausa/correlação, regressões replay/paper/Testnet controlada, interface desktop/390 px. Npgsql sem alterações pendentes no modelo; nenhuma nova migration. `quant-verification.yml` também recalcula o estudo e executa `verify-research-office.py`. Consulte o resultado do commit no GitHub antes de afirmar CI verde.
+
+O relatório é um estudo publicado, não uma otimização disparada pela tela. Para reproduzir: `dotnet run --project tests/CryptoDash.ResearchRunner -- --verify docs/quant/research-report.json`. SHA final `A2EFCD3C1AAA83D837FC1B54F07EFB26A7424446B7DEBD7B3A1F3325C1AEB7E9`; a seed do bootstrap foi alinhada ao protocolo durante revisão, sem mudar critérios ou parâmetros econômicos. Dados/derivados têm licença específica de pesquisa não comercial.
+
+Permanecem pendentes: credenciais e aceite autenticado na Binance Testnet, soak prolongado em host continuamente ativo, alertas/relatório diário, arquivamento, contrato Maestri e oito alertas npm herdados. Não houve deploy ou ativação real. As notas seguintes preservam o histórico dos incrementos anteriores.
+
 ## Incremento 3 — adaptador Spot Testnet
 
 Base `3566f8d`. Adaptador com host Testnet fixo, HMAC, metadados atuais, intenções duráveis, Unknown sem reenvio, consulta/cancelamento, fills parciais e deduplicação REST/stream, comissões por ativo, conciliação externa e pausa. Tabelas e sessão independentes de paper/replay. UI `/trading/testnet`, perfil Docker isolado e runner público/autenticado preparado. Produção não pode ser habilitada.

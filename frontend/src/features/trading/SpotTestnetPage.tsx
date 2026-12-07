@@ -25,7 +25,7 @@ export default function SpotTestnetPage() {
   const available = !!d?.enabled && !!d.credentialsPresent;
   const canOrder = available && d?.state === 'Ready' && !(side === 'BUY' && d.paused) && !mutation.isPending;
   return <div className="quant-shell"><aside className="quant-sidebar"><Link className="quant-brand" to="/trading">CriptoDash <span>Quant</span></Link><p>Mesa quantitativa</p>
-    <nav aria-label="Navegação da mesa"><Link to="/trading">Mesa de operações</Link><Link to="/trading/lab">Laboratório de estratégias</Link><Link to="/trading/performance">Desempenho</Link><Link to="/trading/testnet" aria-current="page">Binance Spot Testnet</Link><Link to="/portfolio">Carteira pessoal</Link></nav></aside>
+    <nav aria-label="Navegação da mesa"><Link to="/trading/office">Escritório virtual</Link><Link to="/trading">Mesa de operações</Link><Link to="/trading/lab">Laboratório de estratégias</Link><Link to="/trading/research">Validação quantitativa</Link><Link to="/trading/performance">Desempenho</Link><Link to="/trading/testnet" aria-current="page">Binance Spot Testnet</Link><Link to="/portfolio">Carteira pessoal</Link></nav></aside>
     <main className="quant-main"><header className="quant-top"><div><span className="quant-badge">Testnet · Ativos de teste</span><h1>Binance Spot Testnet</h1><p>BTC/USDT · Ordens explícitas de aceite · UTC</p></div></header>
       {query.isLoading && <p role="status">Consultando configuração da Testnet…</p>}
       {error && <p role="alert" className="quant-error">{isAxiosError(error) ? error.response?.data?.error ?? 'API indisponível. Consulte o estado antes de repetir.' : error.message}</p>}

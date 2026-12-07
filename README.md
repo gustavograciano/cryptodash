@@ -6,6 +6,8 @@ Dashboard pessoal de portfolio de criptomoedas. Reúne em uma única tela: estad
 
 Mesa: [replay](docs/quant/README.md), [paper contínuo](docs/quant/PAPER-TRADING.md) e [adaptador Spot Testnet, testes e credenciais pendentes](docs/quant/SPOT-TESTNET.md).
 
+Novo: [escritório virtual de 16 andares e pesquisa quantitativa](docs/quant/RESEARCH-AND-OFFICE.md), nas rotas `/trading/office` e `/trading/research`. Walk-forward, sensibilidade e bootstrap de 5.000 trajetórias por bloco foram implementados e reproduzidos. **As duas estratégias reprovaram** neste protocolo; não há promoção automática nem agentes generativos operando a mesa.
+
 ## Stack
 
 - **Backend:** .NET 8 Web API · EF Core 8 · PostgreSQL 16 · Quartz.NET · Refit · Serilog · BCrypt + JWT

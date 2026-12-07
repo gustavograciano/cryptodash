@@ -33,6 +33,7 @@ public static class DependencyInjection
         services.AddScoped<IAppDbContext>(sp => sp.GetRequiredService<AppDbContext>());
         services.AddScoped<CryptoDash.Application.Trading.ITradingRepository, TradingRepository>();
         services.AddSingleton<CryptoDash.Application.Trading.ITradingDatasetSource, CryptoDash.Infrastructure.External.Binance.BinanceDatasetSource>();
+        services.AddSingleton<CryptoDash.Application.Trading.IResearchStudy, CryptoDash.Infrastructure.External.Binance.PublishedResearchStudy>();
         services.AddSingleton<TimeProvider>(new CryptoDash.Infrastructure.External.Binance.PaperMarketClock(TimeProvider.System));
         var paperOptions = new CryptoDash.Application.Trading.PaperOptions();
         config.GetSection("PaperTrading").Bind(paperOptions);

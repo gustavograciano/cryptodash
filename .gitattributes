@@ -1,0 +1,4 @@
+docs/quant/data/*.gz binary
+docs/quant/research-report.json text eol=lf
+docs/quant/research-report.sha256 text eol=lf
+docs/quant/RESEARCH-PROTOCOL-v1.md text eol=lf

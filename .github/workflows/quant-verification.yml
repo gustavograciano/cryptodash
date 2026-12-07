@@ -26,6 +26,8 @@ jobs:
       - run: dotnet build tests/CryptoDash.SpotProbe/CryptoDash.SpotProbe.csproj
       - run: python scripts/verify-paper.py
       - run: python scripts/verify-testnet.py
+      - run: dotnet run --project tests/CryptoDash.ResearchRunner -- --verify docs/quant/research-report.json
+      - run: python scripts/verify-research-office.py
       - run: npm ci
         working-directory: frontend
       - run: npm test

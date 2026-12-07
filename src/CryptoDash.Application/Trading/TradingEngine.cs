@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
+using System.Runtime.CompilerServices;
 using CryptoDash.Domain.Entities;
 
 namespace CryptoDash.Application.Trading;
@@ -9,7 +10,16 @@ public static partial class TradingEngine
 {
     public const long Hour = 3_600_000;
     public static decimal Money(decimal value) => decimal.Round(value, 12, MidpointRounding.ToEven);
-    public static TradingParameters Parameters(TradingWallet w) => JsonSerializer.Deserialize<TradingParameters>(w.ParametersJson)!;
+    private sealed record ParameterSnapshot(string Json, TradingParameters Value);
+    private static readonly ConditionalWeakTable<TradingWallet, ParameterSnapshot> ParameterCache = new();
+    public static TradingParameters Parameters(TradingWallet w)
+    {
+        var json = w.ParametersJson;
+        var cached = ParameterCache.GetValue(w, _ => new(json, JsonSerializer.Deserialize<TradingParameters>(json)!));
+        if (cached.Json == json) return cached.Value;
+        ParameterCache.Remove(w);
+        return ParameterCache.GetValue(w, _ => new(json, JsonSerializer.Deserialize<TradingParameters>(json)!)).Value;
+    }
 
     public static void Validate(TradingParameters p)
     {
@@ -88,6 +98,14 @@ public static partial class TradingEngine
     }
 
     public static bool Process(TradingAccount account, TradingWallet w, IReadOnlyList<Candle> history, int index)
+        => ProcessCore(account, w, history, index, account.Wallets.All(Reconciles));
+
+    // Research keeps a bounded working graph and reconciles against its complete ledger.
+    // Execution, decision and risk are exactly the same code path as the replay.
+    public static bool ProcessResearch(TradingAccount account, TradingWallet w, IReadOnlyList<Candle> history, int index, WalletLedgerTotals totals)
+        => ProcessCore(account, w, history, index, Reconciles(w, totals));
+
+    private static bool ProcessCore(TradingAccount account, TradingWallet w, IReadOnlyList<Candle> history, int index, bool reconciled)
     {
         var c = history[index];
         if (w.LastOpenTime >= c.OpenTime) return false;
@@ -98,7 +116,6 @@ public static partial class TradingEngine
             w.FeedState = "Gap";
             w.FeedReason = "Lacuna detectada. Reimporte e recomponha o histórico antes de novas entradas.";
         }
-        var reconciled = account.Wallets.All(Reconciles);
         // Fill only at the NEXT opening. A price gap never receives the old signal price.
         foreach (var o in w.Decisions.SelectMany(d => d.Orders).Where(o => o.Status == "Pending").ToList())
         {
@@ -142,7 +159,7 @@ public static partial class TradingEngine
         if (protection is not null) { protection.DecisionId = d.Id; d.Orders.Add(protection); }
         // Warmup restarts after every gap; only the prefix available at this close is inspected.
         var start = index;
-        while (start > 0 && history[start - 1].OpenTime + Hour == history[start].OpenTime) start--;
+        while (start > 0 && index - start + 1 < p.SlowPeriod && history[start - 1].OpenTime + Hour == history[start].OpenTime) start--;
         var enough = index - start + 1 >= p.SlowPeriod;
         if (enough)
         {

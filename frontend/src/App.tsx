@@ -5,6 +5,8 @@ import AuthGuard from './features/auth/AuthGuard';
 import PortfolioPage from './features/portfolio/PortfolioPage';
 const TradingPage = lazy(() => import('./features/trading/TradingPage'));
 const SpotTestnetPage = lazy(() => import('./features/trading/SpotTestnetPage'));
+const TradingOfficePage = lazy(() => import('./features/trading/TradingOfficePage'));
+const TradingResearchPage = lazy(() => import('./features/trading/TradingResearchPage'));
 
 export default function App() {
   return (
@@ -14,6 +16,8 @@ export default function App() {
       <Route path="/trading/lab" element={<AuthGuard><TradingPage view="lab" /></AuthGuard>} />
       <Route path="/trading/performance" element={<AuthGuard><TradingPage view="performance" /></AuthGuard>} />
       <Route path="/trading/testnet" element={<AuthGuard><SpotTestnetPage /></AuthGuard>} />
+      <Route path="/trading/office" element={<AuthGuard><TradingOfficePage /></AuthGuard>} />
+      <Route path="/trading/research" element={<AuthGuard><TradingResearchPage /></AuthGuard>} />
       <Route
         path="/portfolio"
         element={

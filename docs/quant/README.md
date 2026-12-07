@@ -4,6 +4,8 @@ O incremento 2 adiciona [stream público e paper contínuo](PAPER-TRADING.md), c
 
 O incremento 3 adiciona [adaptador exclusivo da Spot Testnet](SPOT-TESTNET.md), com aceite controlado e integração pública verificados; ordens autenticadas no fornecedor dependem de credenciais de teste. Dinheiro real permanece bloqueado.
 
+O incremento 4 adiciona [pesquisa quantitativa e escritório virtual de 16 andares](RESEARCH-AND-OFFICE.md). Walk-forward, sensibilidade e bootstrap foram executados em anos de dados. **As duas regras reprovaram**. A pesquisa publicada é separada do replay original descrito abaixo; o escritório mostra funções e evidências reais, sem simular agentes generativos conectados.
+
 A primeira fatia é uma demonstração rastreável de replay histórico, com saldo virtual e sem chaves de negociação ou chamadas pagas de IA. A carteira pessoal, seus serviços e seu digest continuam separados.
 
 Leia a [auditoria por fluxo](AUDITORIA.md), a [análise da Day Trader Skill](DAY-TRADER-REVIEW.md) e o [estado de continuidade](CONTINUIDADE.md).
@@ -103,16 +105,17 @@ Para gerar migrations, force `Database__Provider=Npgsql`; `appsettings.Developme
 | Replay SQLite novo | Verificado por testes e aceite HTTP com reinício; três telas exercitadas com API |
 | Replay PostgreSQL 16 | Migração e aceite HTTP verificados; numeric(28,12), livro e saldo conferidos |
 | Feeds correntes / paper contínuo | Implementados no incremento 2; veja `PAPER-TRADING.md` para testes, operação e limites da evidência |
-| Spot Testnet | Pendente adaptador, credenciais próprias e aceite externo; nenhum cenário de corretagem confirmado |
+| Spot Testnet | Adaptador e aceite controlado no incremento 3; aceite autenticado no fornecedor pendente de credenciais |
+| Pesquisa / escritório | Incremento 4, protocolo e relatório reproduzível; duas regras reprovadas e dinheiro real bloqueado |
 | Produção real | Sem caminho de envio/ativação. Depende de mandato explícito e toda a validação de execução e conciliação externa |
 | Maestri | Contrato ausente no checkout; integração pendente |
 
 ### Próximos incrementos, sem alegação de prontidão
 
 1. Stream público, backfill paginado e paper contínuo foram tratados no incremento 2 (`PAPER-TRADING.md`). Permanecem soak prolongado, arquivamento e escala de pesquisa histórica.
-2. Backtests de anos, testes cronológicos treino/validação/final intocado, walk-forward, custos adversos, benchmark e incerteza. Catalogar candidatas e fontes antes da seleção.
-3. Máquina de estados de ordens da Testnet com intenção durável antes do envio, estado Unknown, consulta após timeout/reinício, partial fill, cancelamento, rejeição de proteção, fills REST/stream idempotentes e comissão em moeda efetiva. Metadados atuais do símbolo e reconciliação externa.
+2. Pesquisa de anos, walk-forward, sensibilidade, bootstrap, custos adversos e benchmark foram tratados no incremento 4. Ambas as regras reprovaram. Uma nova hipótese exige novo protocolo e nova validação; o período final já foi examinado.
+3. Máquina de estados, intenção durável, Unknown, consulta/reinício, partial fills, comissões e conciliação Testnet foram tratados no incremento 3. Aceite autenticado no fornecedor continua pendente; limites e credenciais em `SPOT-TESTNET.md`.
 4. Saúde de workers/feeds, relatório diário idempotente, contrato/outbox Maestri, custos de IA/infra observados e projeções com premissas. Nenhum LLM no caminho de envio.
 5. Dados de notícia com disponibilidade point-in-time, teto/cache de IA, whale tracker com cobertura explícita, métricas agregadas por períodos cobertos e trilhas de cada indicador.
 
-Pendências não dependentes de credenciais também continuam trabalho futuro: tamanho de snapshot, pesquisa estatística, feed público e contrato local Maestri. A falta de chaves não é apresentada como causa dessas lacunas.
+Pendências não dependentes de credenciais continuam: escala/arquivamento do replay interativo, soak prolongado, alertas e contrato Maestri. A falta de chaves não é apresentada como causa dessas lacunas. Feed público e estudo estatístico têm evidências próprias nos incrementos 2 e 4.

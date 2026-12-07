@@ -1,0 +1,15 @@
+{
+  "source": "independent-Decimal-and-authenticated-HTTP",
+  "reportSha256": "A2EFCD3C1AAA83D837FC1B54F07EFB26A7424446B7DEBD7B3A1F3325C1AEB7E9",
+  "independentTradeLedger": "passed",
+  "windowSeparation": "passed",
+  "bootstrapPaths": "passed",
+  "publishedRejections": "preserved",
+  "officeFloors": 16,
+  "actualDecisionTrail": "passed",
+  "pauseReflected": "passed",
+  "ownerIsolation": "passed",
+  "anonymous": 401,
+  "generativeAiCalls": 0,
+  "realMoneyEnabled": false
+}

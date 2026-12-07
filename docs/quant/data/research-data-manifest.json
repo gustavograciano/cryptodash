@@ -1,0 +1,371 @@
+{
+  "id": "BINANCE-BTCUSDT-1h-2022-2025-research-v1",
+  "exchange": "Binance Spot",
+  "symbol": "BTCUSDT",
+  "interval": "1h",
+  "timezone": "UTC",
+  "volumeUnit": "BTC",
+  "count": 35063,
+  "columns": [
+    "OpenTime",
+    "CloseTime",
+    "Open",
+    "High",
+    "Low",
+    "Close",
+    "Volume"
+  ],
+  "sha256": "F2DD0D40857AB03C9ED67F72B8C78E55CF9CB9AFCFBF9200A6EE2B41AA8563A9",
+  "gzipSha256": "7D32299A25E1ACB3D4CE0E1081CAA0AE9886E46F2B18CA2715BCEB54752B9016",
+  "source": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/",
+  "license": "CC BY-NC-SA 4.0 and Binance Vision Dataset Terms",
+  "licenseUrl": "https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md",
+  "files": [
+    {
+      "month": "2022-01",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-01.zip",
+      "sha256": "E04068D0AEE5E3571DC7E9A1D220475047F544E1CF1BAD800B7CBBF190281C40",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2022-02",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-02.zip",
+      "sha256": "4E479B38278726CCCB9257F5564C5C78477144D3FFE69DF6AFAF3B55ACE617BE",
+      "rows": 672,
+      "earlyCloses": []
+    },
+    {
+      "month": "2022-03",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-03.zip",
+      "sha256": "1CFB082F6BC9A2937B5B846073DDF65F71B18F2502778AC667AAB3421EF80085",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2022-04",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-04.zip",
+      "sha256": "7157A267E70BCD9AE04A8898527FAD00D7733E941DF9B95A1D5E0AE6DCD61C3E",
+      "rows": 720,
+      "earlyCloses": []
+    },
+    {
+      "month": "2022-05",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-05.zip",
+      "sha256": "FF0744ECEBA5E6D2F7145ECFDC9D3FAC84F4576C15221DBEB71C6D6E59484300",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2022-06",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-06.zip",
+      "sha256": "B18F6F8EDBB41960F81AEC100C7836FDC0DE6D640EE4309A3D0FAD999AE0A2C8",
+      "rows": 720,
+      "earlyCloses": []
+    },
+    {
+      "month": "2022-07",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-07.zip",
+      "sha256": "9F0BA9663F9FADA7692B3CFE645DF3832599F9E785056DDD77BD464475553E9E",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2022-08",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-08.zip",
+      "sha256": "3CC22044F94CB303D12013293BA6DB6D44ABDF1490D38D00F1389E98717A3891",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2022-09",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-09.zip",
+      "sha256": "A65DCD73017D92EA8D86E82EA1AEE3DAC55881F8672594D2E85D1CF392E1E78A",
+      "rows": 720,
+      "earlyCloses": []
+    },
+    {
+      "month": "2022-10",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-10.zip",
+      "sha256": "2591CBBE022CE9D4559AEE1FA41EA0033324C2C4DEBC776CFEDC9588167D413B",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2022-11",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-11.zip",
+      "sha256": "5608ADF8602A8AC616EE03C2C4461A37F4646631D67EDF3D2F1A94E82E5C5065",
+      "rows": 720,
+      "earlyCloses": []
+    },
+    {
+      "month": "2022-12",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-12.zip",
+      "sha256": "69C5E5F01DF947BFEA48AB3C8E2F462B7358EFFA9E2700489A4AD0DBD29B24AA",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2023-01",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-01.zip",
+      "sha256": "EA8CAF7FD56C7F7143723F56F8D12A2FC0B643BADBCDAE5C660DB2D11454A11D",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2023-02",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-02.zip",
+      "sha256": "53525B700548A19488FCB8754778ACDF7941C9BA0B6E7EB548A51A376EF8D86B",
+      "rows": 672,
+      "earlyCloses": []
+    },
+    {
+      "month": "2023-03",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-03.zip",
+      "sha256": "7F2AFB8E0179A57AC31EAB5205660298BA5EB77039AC2E21AEF9B715FF3D06CE",
+      "rows": 743,
+      "earlyCloses": [
+        {
+          "openTime": 1679659200000,
+          "sourceCloseTime": 1679661581646,
+          "scheduledCloseTime": 1679662799999
+        }
+      ]
+    },
+    {
+      "month": "2023-04",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-04.zip",
+      "sha256": "1787DC83836DEAFAA77D4276CBE3B3CA1FE0083B3017079E3560605FF4F7A4BA",
+      "rows": 720,
+      "earlyCloses": []
+    },
+    {
+      "month": "2023-05",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-05.zip",
+      "sha256": "16B33557A4A4040FC56C711F4B1A750EBAFB5A7F8DD46C060D9FC8C66CDC1982",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2023-06",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-06.zip",
+      "sha256": "05F87FB5F004EE0AFF019ADB7015AFAB8DF0BAAAF2B77154D75AE53E18D59B11",
+      "rows": 720,
+      "earlyCloses": []
+    },
+    {
+      "month": "2023-07",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-07.zip",
+      "sha256": "F49A738A793055A583784E78A54840A43861FD110118CBE1ADD14EF1AFB63032",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2023-08",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-08.zip",
+      "sha256": "E983243D44536A06FF4707CF35DF29F636FE788E6FB69C3B3FEED2EF43D343D4",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2023-09",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-09.zip",
+      "sha256": "28E12CCAF15745BFE11F570B9079793750047FDE3D340FE0231858B26BC0F9D9",
+      "rows": 720,
+      "earlyCloses": []
+    },
+    {
+      "month": "2023-10",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-10.zip",
+      "sha256": "165EC50601F914D6C41B776414096BC73974BF45FCD41AADDFEDD1CF66CB6C6E",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2023-11",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-11.zip",
+      "sha256": "4F550D182D529839DD9CFC28EF0ECCA8CD8003E991067E92A2AF5B9E92762F49",
+      "rows": 720,
+      "earlyCloses": []
+    },
+    {
+      "month": "2023-12",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-12.zip",
+      "sha256": "6117D93E3EB6574DF6B0087A45CF12E171AFE91789B523B0BFCCE00D8F1B6E37",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2024-01",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-01.zip",
+      "sha256": "CF873A185BD5B24B8E00034E49583FCB49928E0C3A45C6FC27A632A683655417",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2024-02",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-02.zip",
+      "sha256": "B83AA7319EF1D4BAA7B923C0FE802B88DFAF241C7456AF295F1F656A24379B33",
+      "rows": 696,
+      "earlyCloses": []
+    },
+    {
+      "month": "2024-03",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-03.zip",
+      "sha256": "B0851DAF609D6AB82FDF8F1D1C4FBD974BC1B4E6530A832067516AC1C2BE63A6",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2024-04",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-04.zip",
+      "sha256": "E266707AD2EA3CD4680BF1AC5025F0C1BFEB38E703374A91F8DC193D1EC8D48F",
+      "rows": 720,
+      "earlyCloses": []
+    },
+    {
+      "month": "2024-05",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-05.zip",
+      "sha256": "077C71EEC71A8ECF2EDB6E3A3927B600B8F358FD37066CE120C19FB5302A9AB8",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2024-06",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-06.zip",
+      "sha256": "2E1F968FA34B9FEABFB19CC6EEC47A146E20D64A706F4B17D0BABF4D2F475C39",
+      "rows": 720,
+      "earlyCloses": []
+    },
+    {
+      "month": "2024-07",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-07.zip",
+      "sha256": "41FD58A70AE40BEBB74682555CC5054709F8DDE0F5C8193AE2103DAC95274E5F",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2024-08",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-08.zip",
+      "sha256": "88521A975EE7BFDD21F891D81F4243A01B90B977CF525D11747E27C66E3BAD60",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2024-09",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-09.zip",
+      "sha256": "123F402C6DBF19B9B72B4AF7AD4D5325C73BA4833148CC398B803D7A34AC5C5F",
+      "rows": 720,
+      "earlyCloses": []
+    },
+    {
+      "month": "2024-10",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-10.zip",
+      "sha256": "393B18AD2634F0CD3B2FD54321C8286EA143419CF3129B4CC44E089681912B03",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2024-11",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-11.zip",
+      "sha256": "7A51FE8811C754FF43A2BE0BA10E53A6D4218521E27AC765FBC9A1CA0FC15BAC",
+      "rows": 720,
+      "earlyCloses": []
+    },
+    {
+      "month": "2024-12",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-12.zip",
+      "sha256": "DFEC812F73A84257B195CBDAED34D020FA77E845625C061C13BD6A60E7EF9372",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2025-01",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2025-01.zip",
+      "sha256": "E7F2AAA5396A8062A57AB29CE9FAB2D76B2C84EC58815D4AB7B3FE16F78C7118",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2025-02",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2025-02.zip",
+      "sha256": "7420F55C93F61D7E734FC9D2507C7F2FCB5EAF48112277CECD241D4E1DBF3BD5",
+      "rows": 672,
+      "earlyCloses": []
+    },
+    {
+      "month": "2025-03",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2025-03.zip",
+      "sha256": "B5AE8BB57E5E526C2050C9F8229B723871A5AF47D80C53453ABF61847A5F3AA6",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2025-04",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2025-04.zip",
+      "sha256": "BBEC48ED5F7B603BBCEFF943AD0DCCD3C29CAE6D14161BCD2EABC9F762FF0A35",
+      "rows": 720,
+      "earlyCloses": []
+    },
+    {
+      "month": "2025-05",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2025-05.zip",
+      "sha256": "DA6213BF4C57EA60FAED3EF1F6A0ECB87F22CA7A3A67614604CF44D2D6B265FE",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2025-06",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2025-06.zip",
+      "sha256": "D0760943538F48032DD066401E53F46BBF4868E6545929678E23BCDEE032A5E8",
+      "rows": 720,
+      "earlyCloses": []
+    },
+    {
+      "month": "2025-07",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2025-07.zip",
+      "sha256": "487738EE596380EAAD32A2A93C75D17E1EBDD165A9B544C0E44BE36079F5C02E",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2025-08",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2025-08.zip",
+      "sha256": "A99EC5BAC64333FB521B2AB1BAC5E8387EEDE6413CC7841656A02BE95613C64F",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2025-09",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2025-09.zip",
+      "sha256": "B0AD5B54097F6ADB440D07204FD215DAE9B224FB73569FD4309A55C9234D46B3",
+      "rows": 720,
+      "earlyCloses": []
+    },
+    {
+      "month": "2025-10",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2025-10.zip",
+      "sha256": "5426B1B48905963D50E11D1243910B5FA05A89C9A2003BCD5082561D352A2123",
+      "rows": 744,
+      "earlyCloses": []
+    },
+    {
+      "month": "2025-11",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2025-11.zip",
+      "sha256": "1F28F02E33E1F19E5163CD45B67C07B3B75870E78DBBF9F861D1348CA372D942",
+      "rows": 720,
+      "earlyCloses": []
+    },
+    {
+      "month": "2025-12",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2025-12.zip",
+      "sha256": "D546C6E44B443E34CEF5122043C5CDD3B9C76980E23CC408DAFD9F6F76D65C05",
+      "rows": 744,
+      "earlyCloses": []
+    }
+  ],
+  "missingOpenTimes": [
+    1679662800000
+  ],
+  "closeTimePolicy": "Scheduled hour close; any earlier source close is preserved under files.earlyCloses; no missing bar synthesized"
+}

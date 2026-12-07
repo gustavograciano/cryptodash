@@ -16,6 +16,7 @@ public static class DependencyInjection
         services.AddScoped<Trading.TradingService>();
         services.AddScoped<Trading.PaperService>();
         services.AddScoped<Trading.SpotTestnetService>();
+        services.AddScoped<Trading.TradingOfficeService>();
         return services;
     }
 }

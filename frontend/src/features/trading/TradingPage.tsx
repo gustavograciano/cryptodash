@@ -49,8 +49,10 @@ export default function TradingPage({ view = 'desk' }: { view?: 'desk' | 'lab' |
   return <div className="quant-shell">
     <aside className="quant-sidebar"><Link className="quant-brand" to="/portfolio">CriptoDash <span>Quant</span></Link>
       <p>Mesa quantitativa</p><nav aria-label="Navegação da mesa">
+        <NavLink to="/trading/office">Escritório virtual</NavLink>
         <NavLink end to={`/trading${suffix}`}>Mesa de operações</NavLink>
         <NavLink to={`/trading/lab${suffix}`}>Laboratório de estratégias</NavLink>
+        <NavLink to="/trading/research">Validação quantitativa</NavLink>
         <NavLink to={`/trading/performance${suffix}`}>Desempenho</NavLink>
         <NavLink to="/trading/testnet">Binance Spot Testnet</NavLink>
         <Link to="/portfolio">Carteira pessoal</Link>

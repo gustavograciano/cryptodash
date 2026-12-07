@@ -2,6 +2,8 @@
 
 Registro histórico do incremento 1. A evidência posterior de feed corrente, paper, reconexão e reinício está em `PAPER-TRADING.md`.
 
+Atualizações: [Spot Testnet](SPOT-TESTNET.md) no incremento 3 e [pesquisa quantitativa/escritório](RESEARCH-AND-OFFICE.md) no incremento 4. As lacunas abaixo descrevem o checkout inicial, não o estado atual. No estudo publicado, ambas as regras reprovaram; dinheiro real permanece bloqueado.
+
 Referência e checkout inicial: `8d96c845b7dde2ba240eb9f960740e1d3a67d6b1`.
 Única alteração inicial: `docs/produto/prompt-mestre-criptodash-ai.md` não versionado; conteúdo preservado.
 Nenhum commit local sem push foi encontrado no início. Não havia `AGENTS.md` adicional no checkout.

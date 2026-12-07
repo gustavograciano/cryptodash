@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { money, utc } from './CandleChart';
 import type { Detail, Parameters } from './types';
@@ -32,6 +33,7 @@ export default function TradingLab({ data, busy, onCreate }: { data: Detail; bus
   </section><section className="quant-panel quant-inset"><h2>Resultado e limites da amostra</h2><EquityChart data={data} />
     <p>Retorno líquido marcado a mercado: {money(data.summary.equity - data.summary.initialCash)} USDT. Taxas: {money(data.summary.fees, 8)} USDT.</p>
     <p>Amostra: {data.decisions.length} candles de {data.dataset.count}. Janela fora da amostra: não definida. Estratégia experimental, sem aprovação para live.</p>
+    <p><Link to="/trading/research">Abrir a pesquisa separada de 2022–2025: walk-forward, sensibilidade e bootstrap</Link>. Este replay exploratório não substitui o protocolo de validação.</p>
     <p>{data.paper ? 'Paper executa somente em observação fresca posterior ao sinal. Candles recompostos não geram operações antigas. A proteção é virtual e depende do feed.' : 'Execução na próxima abertura; slippage adverso, sem liquidez parcial ou spread observado. Stop tem prioridade sobre alvo no mesmo candle e gaps usam a abertura pior.'}</p>
     <p>{data.paper ? 'Benchmark inicia na primeira observação fresca após recomposição, com saldo e custos iguais. Não há liquidação final presumida.' : 'Benchmark investe na primeira abertura após o aquecimento, com o mesmo saldo, taxas, lote e slippage. Ambos são marcados ao fechamento, sem liquidação final presumida.'}</p>
     <details><summary>Identidade dos dados e parâmetros</summary><p>Snapshot SHA-256: {data.dataset.id}</p><p>Versão da regra: {data.summary.strategyVersion}</p><p>Versão dos parâmetros: {data.parameterVersion}</p><pre>{JSON.stringify(data.parameters, null, 2)}</pre></details>
