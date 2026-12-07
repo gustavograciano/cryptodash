@@ -1,5 +1,7 @@
 # Mesa virtual — incremento 1
 
+O incremento 2 adiciona [stream público e paper contínuo](PAPER-TRADING.md), com reconexão e reinício verificados. Este documento preserva os comandos e a evidência do replay original.
+
 A primeira fatia é uma demonstração rastreável de replay histórico, com saldo virtual e sem chaves de negociação ou chamadas pagas de IA. A carteira pessoal, seus serviços e seu digest continuam separados.
 
 Leia a [auditoria por fluxo](AUDITORIA.md), a [análise da Day Trader Skill](DAY-TRADER-REVIEW.md) e o [estado de continuidade](CONTINUIDADE.md).
@@ -98,14 +100,14 @@ Para gerar migrations, force `Database__Provider=Npgsql`; `appsettings.Developme
 |---|---|
 | Replay SQLite novo | Verificado por testes e aceite HTTP com reinício; três telas exercitadas com API |
 | Replay PostgreSQL 16 | Migração e aceite HTTP verificados; numeric(28,12), livro e saldo conferidos |
-| Feeds correntes / paper 24/7 | Ainda não implementados. Estado Replay é explícito; não há stream conectado |
+| Feeds correntes / paper contínuo | Implementados no incremento 2; veja `PAPER-TRADING.md` para testes, operação e limites da evidência |
 | Spot Testnet | Pendente adaptador, credenciais próprias e aceite externo; nenhum cenário de corretagem confirmado |
 | Produção real | Sem caminho de envio/ativação. Depende de mandato explícito e toda a validação de execução e conciliação externa |
 | Maestri | Contrato ausente no checkout; integração pendente |
 
 ### Próximos incrementos, sem alegação de prontidão
 
-1. Importação paginada e snapshots maiores, stream público com fechamento confirmado, latência, lacunas/reconexões e recomposição automática; então paper contínuo com as duas estratégias.
+1. Stream público, backfill paginado e paper contínuo foram tratados no incremento 2 (`PAPER-TRADING.md`). Permanecem soak prolongado, arquivamento e escala de pesquisa histórica.
 2. Backtests de anos, testes cronológicos treino/validação/final intocado, walk-forward, custos adversos, benchmark e incerteza. Catalogar candidatas e fontes antes da seleção.
 3. Máquina de estados de ordens da Testnet com intenção durável antes do envio, estado Unknown, consulta após timeout/reinício, partial fill, cancelamento, rejeição de proteção, fills REST/stream idempotentes e comissão em moeda efetiva. Metadados atuais do símbolo e reconciliação externa.
 4. Saúde de workers/feeds, relatório diário idempotente, contrato/outbox Maestri, custos de IA/infra observados e projeções com premissas. Nenhum LLM no caminho de envio.

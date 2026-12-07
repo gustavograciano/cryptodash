@@ -33,6 +33,20 @@ public static class DependencyInjection
         services.AddScoped<IAppDbContext>(sp => sp.GetRequiredService<AppDbContext>());
         services.AddScoped<CryptoDash.Application.Trading.ITradingRepository, TradingRepository>();
         services.AddSingleton<CryptoDash.Application.Trading.ITradingDatasetSource, CryptoDash.Infrastructure.External.Binance.BinanceDatasetSource>();
+        services.AddSingleton<TimeProvider>(new CryptoDash.Infrastructure.External.Binance.PaperMarketClock(TimeProvider.System));
+        var paperOptions = new CryptoDash.Application.Trading.PaperOptions();
+        config.GetSection("PaperTrading").Bind(paperOptions);
+        CryptoDash.Infrastructure.External.Binance.BinancePublicFeed.ValidateOptions(paperOptions,
+            Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Testing");
+        services.AddSingleton(paperOptions);
+        services.AddScoped<CryptoDash.Application.Trading.IPaperRepository, PaperRepository>();
+        ResilienciaHttp.Aplicar(services.AddHttpClient<CryptoDash.Application.Trading.IPublicBinanceFeed, CryptoDash.Infrastructure.External.Binance.BinancePublicFeed>(c =>
+        {
+            c.BaseAddress = new Uri(paperOptions.RestBaseUrl);
+            c.Timeout = TimeSpan.FromSeconds(15);
+        }).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(5) }),
+            tentativas: 2, atrasoBase: TimeSpan.FromSeconds(2), timeoutTotal: TimeSpan.FromSeconds(45));
+        services.AddHostedService<BinancePaperWorker>();
 
         services.AddMemoryCache();
         services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();

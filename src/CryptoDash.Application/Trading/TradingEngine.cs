@@ -5,7 +5,7 @@ using CryptoDash.Domain.Entities;
 namespace CryptoDash.Application.Trading;
 
 /// <summary>Pure deterministic replay engine. No network, AI, clock or exchange credentials.</summary>
-public static class TradingEngine
+public static partial class TradingEngine
 {
     public const long Hour = 3_600_000;
     public static decimal Money(decimal value) => decimal.Round(value, 12, MidpointRounding.ToEven);
@@ -28,13 +28,18 @@ public static class TradingEngine
         long? previous = null;
         foreach (var c in candles)
         {
-            if (c.OpenTime % Hour != 0 || c.CloseTime != c.OpenTime + Hour - 1 ||
-                c.Open <= 0 || c.Close <= 0 || c.Low <= 0 || c.Volume < 0 ||
-                c.High < Math.Max(c.Open, c.Close) || c.Low > Math.Min(c.Open, c.Close) || c.Low > c.High ||
-                previous >= c.OpenTime)
-                throw new TradingValidationException("Candle inválido, fora de ordem ou repetido.");
+            ValidateCandle(c);
+            if (previous >= c.OpenTime) throw new TradingValidationException("Candle fora de ordem ou repetido.");
             previous = c.OpenTime;
         }
+    }
+
+    public static void ValidateCandle(Candle c)
+    {
+            if (c.OpenTime < 0 || c.OpenTime % Hour != 0 || c.CloseTime != c.OpenTime + Hour - 1 ||
+                c.Open <= 0 || c.Close <= 0 || c.Low <= 0 || c.Volume < 0 ||
+                c.High < Math.Max(c.Open, c.Close) || c.Low > Math.Min(c.Open, c.Close) || c.Low > c.High)
+                throw new TradingValidationException("Candle inválido.");
     }
 
     public static bool Reconciles(TradingWallet w)
@@ -123,7 +128,17 @@ public static class TradingEngine
             Fill(w, protection, Price(stop ? Math.Min(c.Open, entry.StopPrice) : entry.TargetPrice, "SELL", p), c.CloseTime, p);
         }
 
-        var d = new TradingDecision { WalletId = w.Id, OpenTime = c.OpenTime, CloseTime = c.CloseTime };
+        return RecordClosed(account, w, history, index, reconciled, protection);
+    }
+
+    // Shared signal/risk code for replay and paper; execution belongs to their event models.
+    public static bool RecordClosed(TradingAccount account, TradingWallet w, IReadOnlyList<Candle> history, int index,
+        bool reconciled, TradingOrder? protection = null, bool allowOrders = true, string? observationId = null)
+    {
+        var c = history[index];
+        if (w.LastOpenTime >= c.OpenTime) return false;
+        var p = Parameters(w);
+        var d = new TradingDecision { WalletId = w.Id, OpenTime = c.OpenTime, CloseTime = c.CloseTime, ObservationId = observationId };
         if (protection is not null) { protection.DecisionId = d.Id; d.Orders.Add(protection); }
         // Warmup restarts after every gap; only the prefix available at this close is inspected.
         var start = index;
@@ -147,7 +162,8 @@ public static class TradingEngine
         w.HighWater = Math.Max(w.HighWater, d.Equity);
         d.DrawdownPct = Money((w.HighWater - d.Equity) / w.HighWater * 100);
         // Benchmark has the same first eligible opening, commission and adverse slippage.
-        if (index >= p.SlowPeriod && history.Count > p.SlowPeriod)
+        if (account.Environment == "Paper") d.Benchmark = Money(w.BenchmarkCash + w.BenchmarkQuantity * c.Close);
+        else if (index >= p.SlowPeriod && history.Count > p.SlowPeriod)
         {
             var benchmarkQty = Floor(w.InitialCash / (Price(history[p.SlowPeriod].Open, "BUY", p) * (1 + p.FeeRate)), p.QuantityStep);
             var invested = Money(benchmarkQty * Price(history[p.SlowPeriod].Open, "BUY", p));
@@ -155,7 +171,8 @@ public static class TradingEngine
         }
         else d.Benchmark = w.InitialCash;
         d.Cash = w.Cash + w.LockedCash; d.Quantity = w.Quantity + w.LockedQuantity;
-        if (d.Signal == "AGUARDAR") d.RiskReason = "Sem intenção de ordem.";
+        if (!allowOrders) d.RiskReason = "Candle recomposto: cálculo histórico sem criar ou executar ordens antigas.";
+        else if (d.Signal == "AGUARDAR") d.RiskReason = "Sem intenção de ordem.";
         else if (w.Decisions.SelectMany(x => x.Orders).Any(x => x.Status == "Pending"))
             d.RiskReason = "Já existe ordem pendente nesta carteira.";
         else if (d.Signal == "VENDER")
@@ -187,7 +204,9 @@ public static class TradingEngine
         var qty = Floor(Math.Min(budget / reserveUnit, w.Cash / reserveUnit), p.QuantityStep);
         d.PlannedLoss = Money(qty * lossPerUnit);
         var dayStart = c.OpenTime / 86_400_000 * 86_400_000;
-        var dayOrders = account.Wallets.SelectMany(x => x.Decisions).Where(x => x.OpenTime >= dayStart).SelectMany(x => x.Orders).ToList();
+        var dayOrders = account.Environment == "Paper"
+            ? account.Wallets.SelectMany(x => x.Decisions).SelectMany(x => x.Orders).Where(o => o.EligibleOpenTime >= dayStart && o.EligibleOpenTime < dayStart + 86_400_000).ToList()
+            : account.Wallets.SelectMany(x => x.Decisions).Where(x => x.OpenTime >= dayStart).SelectMany(x => x.Orders).ToList();
         var dayLoss = account.Wallets.Sum(x => x.Decisions.SelectMany(y => y.Orders).SelectMany(y => y.Fills)
             .Where(f => f.Time >= dayStart && f.RealizedPnl < 0).Sum(f => -f.RealizedPnl));
         var reservedRisk = account.Wallets.Sum(x => (x.Quantity + x.LockedQuantity) * c.Close * Parameters(x).StopFraction +
@@ -195,7 +214,7 @@ public static class TradingEngine
         var dailyLimit = account.Wallets.Min(x => Parameters(x).MaxDailyLossFraction);
         var maxOrders = account.Wallets.Min(x => Parameters(x).MaxOrdersPerDay);
         var reason = account.Paused ? "Conta pausada pelo operador." :
-            w.FeedState != "Replay" ? w.FeedReason : !reconciled ? "Divergência material no razão da conta." :
+            w.FeedState is not ("Replay" or "Ready") ? w.FeedReason : !reconciled ? "Divergência material no razão da conta." :
             d.DrawdownPct >= p.MaxDrawdownFraction * 100 ? "Limite de drawdown atingido." :
             dayOrders.Count >= maxOrders ? "Limite diário de ordens da conta atingido." :
             dayLoss + reservedRisk + d.PlannedLoss > totalCapital * dailyLimit ? "Limite diário de perda e risco reservado atingido." :
@@ -235,6 +254,7 @@ public static class TradingEngine
             w.Quantity += o.Quantity; w.CostBasis = Money(w.CostBasis + notional + fee);
             o.StopPrice = Floor(price * (1 - p.StopFraction), p.PriceTick);
             o.TargetPrice = Floor(price * (1 + p.TargetFraction), p.PriceTick);
+            w.PositionDecisionId = o.DecisionId; w.PositionStop = o.StopPrice; w.PositionTarget = o.TargetPrice;
         }
         else
         {
@@ -243,6 +263,7 @@ public static class TradingEngine
             f.RealizedPnl = Money(f.CashDelta - basis);
             w.CostBasis = Money(w.CostBasis - basis); w.LockedQuantity -= o.Quantity;
             w.Cash = Money(w.Cash + f.CashDelta); w.RealizedPnl = Money(w.RealizedPnl + f.RealizedPnl);
+            if (w.Quantity + w.LockedQuantity == 0) { w.PositionDecisionId = null; w.PositionStop = 0; w.PositionTarget = 0; }
         }
         o.Fills.Add(f); o.Status = "Filled"; w.Fees = Money(w.Fees + fee);
     }

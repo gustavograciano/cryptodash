@@ -11,6 +11,7 @@ public class TradingAccount
     public string PauseReason { get; set; } = "";
     public Guid Version { get; set; } = Guid.NewGuid();
     public List<TradingWallet> Wallets { get; set; } = new();
+    public TradingPaperSession? Paper { get; set; }
 }
 
 public class TradingDataset
@@ -48,6 +49,12 @@ public class TradingWallet
     public string FeedState { get; set; } = "Replay";
     public string FeedReason { get; set; } = "Histórico fixo; sem conexão de mercado corrente.";
     public DateTimeOffset UpdatedAt { get; set; }
+    public Guid? PositionDecisionId { get; set; }
+    public decimal PositionStop { get; set; }
+    public decimal PositionTarget { get; set; }
+    public decimal BenchmarkQuantity { get; set; }
+    public decimal BenchmarkCash { get; set; }
+    public string? BenchmarkObservationId { get; set; }
     public List<TradingDecision> Decisions { get; set; } = new();
 }
 
@@ -70,6 +77,7 @@ public class TradingDecision
     public decimal Cash { get; set; }
     public decimal Quantity { get; set; }
     public List<TradingOrder> Orders { get; set; } = new();
+    public string? ObservationId { get; set; }
 }
 
 public class TradingOrder
@@ -100,4 +108,49 @@ public class TradingFill
     public decimal CashDelta { get; set; }
     public decimal AssetDelta { get; set; }
     public decimal RealizedPnl { get; set; }
+    public string? ObservationId { get; set; }
+    public decimal? ReferencePrice { get; set; }
+}
+
+public class TradingPaperSession
+{
+    public Guid AccountId { get; set; }
+    public bool Enabled { get; set; } = true;
+    public string State { get; set; } = "Recovering";
+    public string Reason { get; set; } = "Aguardando conexão e recomposição do histórico público.";
+    public DateTimeOffset ActivatedAt { get; set; }
+    public DateTimeOffset? LastRecoveryAt { get; set; }
+    public DateTimeOffset? LastReceivedAt { get; set; }
+    public long? LastEventTime { get; set; }
+    public long? LastClosedOpenTime { get; set; }
+    public decimal LastPrice { get; set; }
+    public int Reconnections { get; set; }
+    public long DuplicateEvents { get; set; }
+    public long RejectedEvents { get; set; }
+}
+
+// Append-only, indexed candles replace the finite JSON snapshot for continuous paper.
+public class TradingCandle
+{
+    public string DatasetId { get; set; } = "";
+    public long OpenTime { get; set; }
+    public long CloseTime { get; set; }
+    public decimal Open { get; set; }
+    public decimal High { get; set; }
+    public decimal Low { get; set; }
+    public decimal Close { get; set; }
+    public decimal Volume { get; set; }
+    public string Source { get; set; } = "";
+    public DateTimeOffset RecordedAt { get; set; }
+}
+
+// Only observations used by a decision, fill or benchmark are retained, not every heartbeat.
+public class TradingObservation
+{
+    public string Id { get; set; } = "";
+    public long EventTime { get; set; }
+    public long OpenTime { get; set; }
+    public DateTimeOffset ReceivedAt { get; set; }
+    public decimal Price { get; set; }
+    public string RawPayload { get; set; } = "";
 }

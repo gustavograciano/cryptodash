@@ -1,5 +1,17 @@
 # Continuidade — 07/12/2026
 
+## Incremento 2 — stream e paper contínuo
+
+Base `12982ca`; agora há worker público REST/WebSocket, relógio paper calibrado, backfill paginado e candles indexados, duas carteiras iniciadas juntas, execução em preço observado, evidência bruta por decisão/fill, UI de saúde e perfil Docker persistente. Dinheiro real continua desabilitado: não foi implementado adaptador de ordens.
+
+Novos comandos: `python scripts/verify-paper.py` (fixture com socket/processo reais) e `python scripts/probe-paper-public.py` (Binance pública, limitado no tempo). Aceite controlado passou em SQLite/PostgreSQL; probe público passou com 201 candles, reconexão e reinício. O host local estava cerca de 47 s atrasado; a calibração isolada resolveu a classificação incorreta de eventos futuros mantendo frescor de 15 s.
+
+Veja `PAPER-TRADING.md` e relatórios `paper-*.json`. Não foi realizado soak de 24 h nem deploy externo. O perfil `docker-compose.paper.yml` mantém o worker no servidor e aplica restart; é preciso um host continuamente ativo. O host de teste fica só em `tests/`, com guard Testing/loopback, não na API publicada.
+
+Pendências: soak em host escolhido, alertas/relatório diário, arquivamento e métricas históricas completas; pesquisa fora da amostra; Testnet, exchangeInfo e conciliação externa; contrato Maestri. Alertas npm herdados permanecem 8. Não habilitar dinheiro real.
+
+## Registro anterior — incremento 1
+
 Primeiro incremento vertical implementado sobre `8d96c84`: demo offline de BTCUSDT/1h, sinal/risco/ordem/reserva/fill/razão, PostgreSQL e SQLite novos, três telas, duas regras experimentais, pausa persistente e falha de conexão injetada.
 
 Verificações: 113 testes antigos após corrigir SDK; 121 na suíte ampliada; frontend 18 testes; build React; aceite HTTP com reinício real nos dois bancos; migração PostgreSQL do esquema anterior preservando sentinela; 315 testes da skill externa. Veja resultados e limites nos documentos deste diretório.

@@ -14,6 +14,7 @@ public static class DependencyInjection
         services.AddScoped<NewsService>();
         services.AddScoped<ReconciliationService>();
         services.AddScoped<Trading.TradingService>();
+        services.AddScoped<Trading.PaperService>();
         return services;
     }
 }

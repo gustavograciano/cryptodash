@@ -12,6 +12,7 @@ public static class TradingMapping
             e.Property(x => x.Version).IsConcurrencyToken(); e.HasIndex(x => x.UserId);
             e.HasOne<User>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Restrict);
             e.HasMany(x => x.Wallets).WithOne().HasForeignKey(x => x.AccountId);
+            e.HasOne(x => x.Paper).WithOne().HasForeignKey<TradingPaperSession>(x => x.AccountId);
         });
         b.Entity<TradingDataset>(e => {
             e.ToTable("trading_datasets"); e.HasKey(x => x.Id); e.Property(x => x.Id).HasMaxLength(64);
@@ -36,7 +37,15 @@ public static class TradingMapping
             // This first simulator only permits one full fill per order. Partial external
             // fills require a separate exchange-trade key before a broker can be enabled.
             e.HasIndex(x => x.OrderId).IsUnique();
+            e.HasOne<TradingObservation>().WithMany().HasForeignKey(x => x.ObservationId).OnDelete(DeleteBehavior.Restrict);
         });
+        b.Entity<TradingDecision>().HasOne<TradingObservation>().WithMany().HasForeignKey(x => x.ObservationId).OnDelete(DeleteBehavior.Restrict);
+        b.Entity<TradingPaperSession>(e => { e.ToTable("trading_paper_sessions"); e.HasKey(x => x.AccountId); });
+        b.Entity<TradingCandle>(e => {
+            e.ToTable("trading_candles"); e.HasKey(x => new { x.DatasetId, x.OpenTime });
+            e.HasOne<TradingDataset>().WithMany().HasForeignKey(x => x.DatasetId).OnDelete(DeleteBehavior.Restrict);
+        });
+        b.Entity<TradingObservation>(e => { e.ToTable("trading_observations"); e.HasKey(x => x.Id); e.Property(x => x.Id).HasMaxLength(64); });
         foreach (var entity in b.Model.GetEntityTypes().Where(x => x.ClrType.Name.StartsWith("Trading")))
         foreach (var property in entity.GetProperties().Where(x => x.ClrType == typeof(decimal) || x.ClrType == typeof(decimal?)))
         { property.SetPrecision(28); property.SetScale(12); }

@@ -6,11 +6,17 @@ using Microsoft.AspNetCore.Mvc;
 namespace CryptoDash.Api.Controllers;
 
 [ApiController, Authorize, Route("api/v1/trading")]
-public sealed class TradingController(TradingService trading) : ControllerBase
+public sealed class TradingController(TradingService trading, PaperService paper) : ControllerBase
 {
     private int UserId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
     [HttpGet("wallets")]
     public async Task<IActionResult> List(CancellationToken ct) => Ok(await trading.ListAsync(UserId, ct));
+    [HttpPost("paper")]
+    public Task<IActionResult> CreatePaper(CreatePaperRequest request, CancellationToken ct)
+        => Execute(async () => { var a = await paper.CreateAsync(UserId, request, ct); var id = a.Wallets[0].Id; return CreatedAtAction(nameof(Get), new { id }, await trading.GetAsync(UserId, id, ct)); });
+    [HttpGet("wallets/{id:guid}/observations/{observationId}")]
+    public Task<IActionResult> Observation(Guid id, string observationId, CancellationToken ct)
+        => Execute(async () => Ok(await trading.ObservationAsync(UserId, id, observationId, ct)));
     [HttpPost("wallets")]
     public Task<IActionResult> Create(CreateTradingWalletRequest request, CancellationToken ct)
         => Execute(async () => { var d = await trading.CreateAsync(UserId, request, ct); return CreatedAtAction(nameof(Get), new { id = d.Summary.WalletId }, d); });

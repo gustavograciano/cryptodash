@@ -22,6 +22,7 @@ jobs:
           python-version: '3.13'
       - run: dotnet test CryptoDash.sln
       - run: python scripts/verify-quant.py
+      - run: python scripts/verify-paper.py
       - run: npm ci
         working-directory: frontend
       - run: npm test

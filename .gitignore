@@ -5,6 +5,7 @@ obj/
 .idea/
 .vscode/
 node_modules/
+__pycache__/
 docs/package-lock.json
 dist/
 .env

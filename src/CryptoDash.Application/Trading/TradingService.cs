@@ -5,7 +5,8 @@ using CryptoDash.Domain.Entities;
 
 namespace CryptoDash.Application.Trading;
 
-public sealed class TradingService(ITradingRepository repository, ITradingDatasetSource source)
+public sealed class TradingService(ITradingRepository repository, ITradingDatasetSource source,
+    IPaperRepository? paper = null, TimeProvider? clock = null, PaperOptions? paperOptions = null)
 {
     public async Task<IReadOnlyList<TradingSummaryDto>> ListAsync(int userId, CancellationToken ct)
         => (await repository.ListAsync(userId, ct)).SelectMany(a => a.Wallets.Select(w => Summary(a, w))).ToList();
@@ -21,6 +22,7 @@ public sealed class TradingService(ITradingRepository repository, ITradingDatase
         if (await repository.DatasetAsync(dataset.Id, ct) is null) await repository.AddDatasetAsync(dataset, ct);
         var account = req.AccountId is { } id ? await repository.GetAsync(userId, id, ct) ?? throw new KeyNotFoundException() :
             new TradingAccount { UserId = userId };
+        if (account.Environment != "Replay") throw new TradingValidationException("Carteiras paper são criadas juntas em uma conta própria.");
         if (account.Wallets.Count >= 4) throw new TradingValidationException("Máximo de quatro carteiras neste incremento.");
         if (account.Wallets.Any(w => w.LastOpenTime is not null))
             throw new TradingValidationException("Crie as estratégias da mesma conta antes de iniciar o replay. Para outro início, use uma nova conta.");
@@ -37,13 +39,14 @@ public sealed class TradingService(ITradingRepository repository, ITradingDatase
     public async Task<TradingDetailDto> GetAsync(int userId, Guid walletId, CancellationToken ct)
     {
         var (a, w, d) = await Load(userId, walletId, ct);
-        return Detail(a, w, d);
+        return a.Environment == "Paper" ? await PaperDetail(a, w, d, ct) : Detail(a, w, d);
     }
 
     public async Task<TradingDetailDto> ReplayAsync(int userId, Guid walletId, int events, CancellationToken ct)
     {
         if (events is < 1 or > 2000) throw new TradingValidationException("Quantidade de eventos deve estar entre 1 e 2000.");
         var (a, w, d) = await Load(userId, walletId, ct);
+        RequireReplay(a);
         var candles = Candles(d);
         var next = 0;
         while (next < candles.Count && candles[next].OpenTime <= w.LastOpenTime) next++;
@@ -66,6 +69,7 @@ public sealed class TradingService(ITradingRepository repository, ITradingDatase
     public async Task<TradingDetailDto> RepeatAsync(int userId, Guid walletId, CancellationToken ct)
     {
         var (a, w, d) = await Load(userId, walletId, ct);
+        RequireReplay(a);
         var candles = Candles(d);
         var i = candles.ToList().FindIndex(x => x.OpenTime == w.LastOpenTime);
         if (i >= 0 && TradingEngine.Process(a, w, candles, i)) await repository.SaveAsync(a, ct);
@@ -75,7 +79,9 @@ public sealed class TradingService(ITradingRepository repository, ITradingDatase
     public async Task<TradingDetailDto> PauseAsync(int userId, Guid walletId, bool paused, CancellationToken ct)
     {
         var (a, w, d) = await Load(userId, walletId, ct);
-        if (!paused && (!a.Wallets.All(TradingEngine.Reconciles) || a.Wallets.Any(x => x.FeedState != "Replay")))
+        var reconciled = a.Environment == "Paper" ? await PaperReconciles(a, ct) : a.Wallets.All(TradingEngine.Reconciles);
+        var freshPaper = (paperOptions ?? new()).Enabled && clock is not IPaperClockCalibration { IsSynchronized: false } && a.Paper?.LastEventTime is { } time && (clock ?? TimeProvider.System).GetUtcNow().ToUnixTimeMilliseconds() - time <= (paperOptions ?? new()).MaxEventAgeSeconds * 1000L;
+        if (!paused && (!reconciled || a.Wallets.Any(x => x.FeedState is not ("Replay" or "Ready")) || (a.Environment == "Paper" && !freshPaper)))
             throw new TradingValidationException("Retomada exige conciliação e recomposição do feed de todas as carteiras.");
         a.Paused = paused; a.PauseReason = paused ? "Pausa de emergência solicitada pelo operador autenticado." : "";
         foreach (var wallet in a.Wallets)
@@ -84,12 +90,13 @@ public sealed class TradingService(ITradingRepository repository, ITradingDatase
             if (paused) TradingEngine.CancelEntries(wallet, a.PauseReason);
         }
         await repository.SaveAsync(a, ct);
-        return Detail(a, w, d);
+        return a.Environment == "Paper" ? await PaperDetail(a, w, d, ct) : Detail(a, w, d);
     }
 
     public async Task<TradingDetailDto> FeedTestAsync(int userId, Guid walletId, bool disconnected, CancellationToken ct)
     {
         var (a, w, d) = await Load(userId, walletId, ct);
+        RequireReplay(a);
         var candles = Candles(d);
         if (!disconnected && candles.Zip(candles.Skip(1)).Any(x => x.First.OpenTime + TradingEngine.Hour != x.Second.OpenTime))
             throw new TradingValidationException("Snapshot contém lacunas; recomposição indisponível.");
@@ -117,14 +124,14 @@ public sealed class TradingService(ITradingRepository repository, ITradingDatase
     }
     public static IReadOnlyList<Candle> Candles(TradingDataset d) => JsonSerializer.Deserialize<List<Candle>>(d.CandlesJson)!;
     private static TradingSummaryDto Summary(TradingAccount a, TradingWallet w) => new(a.Id, w.Id, a.Environment,
-        w.StrategyVersion, "BTCUSDT", "1h", w.InitialCash, w.Decisions.MaxBy(x => x.OpenTime)?.Equity ?? w.InitialCash,
+        w.StrategyVersion, "BTCUSDT", "1h", w.InitialCash, a.Paper is { LastPrice: > 0 } p ? TradingEngine.Equity(w, p.LastPrice) : w.Decisions.MaxBy(x => x.OpenTime)?.Equity ?? w.InitialCash,
         w.RealizedPnl, w.Fees, a.Paused, w.FeedState, w.LastOpenTime, w.UpdatedAt);
-    private static TradingDetailDto Detail(TradingAccount a, TradingWallet w, TradingDataset d)
+    private static TradingDetailDto Detail(TradingAccount a, TradingWallet w, TradingDataset d, bool? reconciledOverride = null, PaperStatusDto? status = null)
     {
         var candles = Candles(d);
-        var price = candles.FirstOrDefault(x => x.OpenTime == w.LastOpenTime)?.Close ?? 0m;
+        var price = a.Paper is { LastPrice: > 0 } session ? session.LastPrice : candles.FirstOrDefault(x => x.OpenTime == w.LastOpenTime)?.Close ?? 0m;
         var p = TradingEngine.Parameters(w);
-        var reconciled = a.Wallets.All(TradingEngine.Reconciles);
+        var reconciled = reconciledOverride ?? a.Wallets.All(TradingEngine.Reconciles);
         var walletExposure = (w.Quantity + w.LockedQuantity) * price + w.LockedCash;
         var accountExposure = a.Wallets.Sum(x => (x.Quantity + x.LockedQuantity) * price + x.LockedCash);
         var accountLimit = a.Wallets.Sum(x => x.InitialCash) * a.Wallets.Min(x => TradingEngine.Parameters(x).MaxExposureFraction);
@@ -140,6 +147,38 @@ public sealed class TradingService(ITradingRepository repository, ITradingDatase
                 x.RiskAllowed, x.RiskReason, x.PlannedLoss, x.Equity, x.Benchmark, x.DrawdownPct, x.Cash, x.Quantity,
                 x.Orders.OrderBy(o => o.EligibleOpenTime).Select(o => new OrderDto(o.Id, o.Side, o.Kind, o.Status, o.Reason, o.Quantity, o.ReservedCash, o.StopPrice,
                     o.TargetPrice, o.EligibleOpenTime, o.Fills.Select(f => new FillDto(f.Id, f.Time, f.Price, f.Quantity, f.Commission,
-                        f.CommissionAsset, f.CashDelta, f.AssetDelta, f.RealizedPnl)).ToList())).ToList())).ToList());
+                        f.CommissionAsset, f.CashDelta, f.AssetDelta, f.RealizedPnl, f.ObservationId, f.ReferencePrice)).ToList())).ToList(), x.ObservationId)).ToList(), status);
+    }
+
+    private static void RequireReplay(TradingAccount a)
+    { if (a.Environment != "Replay") throw new TradingValidationException("Reprodução e falha injetada são exclusivas de Replay. O paper é dirigido pelo feed público."); }
+
+    private async Task<bool> PaperReconciles(TradingAccount a, CancellationToken ct)
+    {
+        var totals = await paper!.LedgerAsync(a.Id, ct);
+        return a.Wallets.All(w => TradingEngine.Reconciles(w, totals.Single(t => t.WalletId == w.Id)));
+    }
+    private async Task<TradingDetailDto> PaperDetail(TradingAccount a, TradingWallet w, TradingDataset d, CancellationToken ct)
+    {
+        var s = a.Paper!; var now = (clock ?? TimeProvider.System).GetUtcNow(); var options = paperOptions ?? new();
+        var age = s.LastEventTime is { } time ? (now.ToUnixTimeMilliseconds() - time) / 1000d : (double?)null;
+        var calibration = clock as IPaperClockCalibration;
+        var state = !options.Enabled ? "Disabled" : s.State == "Ready" && (age is null || age > options.MaxEventAgeSeconds || calibration?.IsSynchronized == false) ? "Stale" : s.State;
+        var reason = state == "Stale" ? "Sem evento fresco; novas entradas exigem feed e janela completos." : s.Reason;
+        var candles = await paper!.WindowAsync(d.Id, PaperData.HourFloor(now), 300, ct);
+        var view = new TradingDataset { Id = d.Id, Exchange = d.Exchange, Symbol = d.Symbol, Interval = d.Interval,
+            BaseAsset = d.BaseAsset, QuoteAsset = d.QuoteAsset, VolumeUnit = d.VolumeUnit, Source = d.Source,
+            SourceChecksum = d.SourceChecksum, CandlesJson = JsonSerializer.Serialize(candles), ImportedAt = d.ImportedAt };
+        return Detail(a, w, view, await PaperReconciles(a, ct), new(state, reason, s.ActivatedAt, s.LastReceivedAt,
+            s.LastEventTime, s.LastRecoveryAt, s.LastPrice, age, s.Reconnections, s.DuplicateEvents, s.RejectedEvents, options.Enabled,
+            calibration?.OffsetMilliseconds, calibration?.IsSynchronized ?? true));
+    }
+
+    public async Task<TradingObservation> ObservationAsync(int userId, Guid walletId, string observationId, CancellationToken ct)
+    {
+        var (_, w, _) = await Load(userId, walletId, ct);
+        if (w.BenchmarkObservationId != observationId && !w.Decisions.Any(d => d.ObservationId == observationId || d.Orders.Any(o => o.Fills.Any(f => f.ObservationId == observationId))))
+            throw new KeyNotFoundException();
+        return await paper!.ObservationAsync(observationId, ct) ?? throw new KeyNotFoundException();
     }
 }

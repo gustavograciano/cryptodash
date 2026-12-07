@@ -5,6 +5,7 @@ export const utc = (time: number) => new Date(time).toLocaleString('pt-BR', { ti
 
 export default function CandleChart({ candles, decisions, selected }: { candles: Candle[]; decisions: Decision[]; selected?: Decision }) {
   const selectedIndex = selected ? candles.findIndex(c => c.openTime === selected.openTime) : candles.length - 1;
+  if (selected && selectedIndex < 0) return <p className="quant-inset">O candle de {utc(selected.openTime)} está fora da janela recente. A trilha preserva a regra e as observações públicas da operação.</p>;
   const end = Math.min(candles.length, Math.max(80, selectedIndex + 15));
   const window = candles.slice(Math.max(0, end - 80), end);
   if (!window.length) return <p>Histórico insuficiente para o gráfico.</p>;

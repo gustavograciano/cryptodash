@@ -1,0 +1,16 @@
+{
+  "source": "controlled-loopback-fixture",
+  "provider": "Sqlite",
+  "strategies": 2,
+  "fills": 2,
+  "observedBuyReference": "106.2",
+  "restCatchup": "passed",
+  "socketReconnect": "passed",
+  "processRestartWithPosition": "passed",
+  "pauseSurvivesRestart": "passed",
+  "duplicates": "passed",
+  "fragmentedWebSocket": "passed",
+  "pong": "passed",
+  "independentLedger": "passed",
+  "realMoneyEnabled": false
+}

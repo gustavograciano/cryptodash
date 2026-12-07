@@ -1,5 +1,7 @@
 # Auditoria do CriptoDash — 07/12/2026
 
+Registro histórico do incremento 1. A evidência posterior de feed corrente, paper, reconexão e reinício está em `PAPER-TRADING.md`.
+
 Referência e checkout inicial: `8d96c845b7dde2ba240eb9f960740e1d3a67d6b1`.
 Única alteração inicial: `docs/produto/prompt-mestre-criptodash-ai.md` não versionado; conteúdo preservado.
 Nenhum commit local sem push foi encontrado no início. Não havia `AGENTS.md` adicional no checkout.

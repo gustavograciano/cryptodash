@@ -43,16 +43,16 @@ public record TradingSummaryDto(Guid AccountId, Guid WalletId, string Environmen
 public record DatasetDto(string Id, string Exchange, string Symbol, string Interval, string BaseAsset,
     string QuoteAsset, string VolumeUnit, string Source, string SourceChecksum, int Count, IReadOnlyList<Candle> Candles);
 public record FillDto(Guid Id, long Time, decimal Price, decimal Quantity, decimal Commission, string CommissionAsset,
-    decimal CashDelta, decimal AssetDelta, decimal RealizedPnl);
+    decimal CashDelta, decimal AssetDelta, decimal RealizedPnl, string? ObservationId = null, decimal? ReferencePrice = null);
 public record OrderDto(Guid Id, string Side, string Kind, string Status, string Reason, decimal Quantity,
     decimal ReservedCash, decimal StopPrice, decimal TargetPrice, long EligibleOpenTime, IReadOnlyList<FillDto> Fills);
 public record DecisionDto(Guid CorrelationId, long OpenTime, long CloseTime, string Signal, string Reason,
     decimal? Fast, decimal? Slow, bool RiskAllowed, string RiskReason, decimal PlannedLoss, decimal Equity,
-    decimal Benchmark, decimal DrawdownPct, decimal Cash, decimal Quantity, IReadOnlyList<OrderDto> Orders);
+    decimal Benchmark, decimal DrawdownPct, decimal Cash, decimal Quantity, IReadOnlyList<OrderDto> Orders, string? ObservationId = null);
 public record TradingDetailDto(TradingSummaryDto Summary, string FeedReason, TradingParameters Parameters,
     string ParameterVersion, decimal FreeCash, decimal LockedCash, decimal FreeQuantity, decimal LockedQuantity,
     decimal UnrealizedPnl, decimal RemainingExposure, bool Reconciled, string ReconciliationReason,
-    string ProtectionState, decimal AiCost, DatasetDto Dataset, IReadOnlyList<DecisionDto> Decisions);
+    string ProtectionState, decimal AiCost, DatasetDto Dataset, IReadOnlyList<DecisionDto> Decisions, PaperStatusDto? Paper = null);
 
 public interface ITradingRepository
 {
