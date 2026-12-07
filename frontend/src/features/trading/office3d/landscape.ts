@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { box, type Palette } from './materials';
+import { cityscape } from './cityscape';
 
 export function palm(parent: T.Object3D, p: Palette, x: number, z: number, size = 1) {
   const root = new T.Group(); root.position.set(x, 0, z); root.scale.setScalar(size); parent.add(root);
@@ -13,6 +14,7 @@ export function palm(parent: T.Object3D, p: Palette, x: number, z: number, size 
   for (let i = 0; i < 10; i++) { const leaf = new T.Mesh(leafGeometry, leaves); leaf.position.set(.4, 4.1, .16); leaf.rotation.y = i * Math.PI / 5; leaf.rotation.z = i % 3 * .15; root.add(leaf); }
 }
 export function landscape(parent: T.Group, p: Palette) {
+  cityscape(parent, p);
   box(parent, p, [80, .5, 38], [0, -.6, 3], p.road);
   box(parent, p, [38, .32, 20], [0, -.2, 0], p.floor);
   for (const side of [-1, 1]) {

@@ -1,5 +1,11 @@
 # Continuidade — 07/12/2026
 
+## Ajuste visual — cidade ao redor do escritório
+
+Base `19b935c`. A fotografia de rua foi removida, incluindo JPEG e HDR, e substituída por um distrito 3D procedural de edifícios com janelas iluminadas, coberturas, calçadas e avenidas. O escritório e a cidade compartilham chão, perspectiva, iluminação e movimento da câmera; não há pessoas no entorno. Os arquivos fotográficos removidos somavam aproximadamente 6,4 MB. A cidade é ocultada ao entrar nos andares, preservando a inspeção das mesas.
+
+Verificados: 21 testes frontend, build, cenário desktop/390 px, entrada em andar/mesa e console sem erros. O comando de voltar à visão do prédio também restaura a câmera após órbita. Nenhuma alteração no backend, orçamento de IA, carteiras ou regras econômicas; dinheiro real continua desabilitado.
+
 ## Incremento 5 — escritório 3D e agentes reais
 
 Base `b23b8b6`. A ilustração foi substituída por cena Three.js com dezesseis andares navegáveis, mesas, quatorze mini robôs e movimentos entre sala de alinhamento, elevador e mesas. Quatro robôs usam Anthropic; dez representam serviços determinísticos. Conversas, tarefas, resultados e custos são inspecionáveis. Valores financeiros são da carteira, sem atribuição fictícia ao modelo.

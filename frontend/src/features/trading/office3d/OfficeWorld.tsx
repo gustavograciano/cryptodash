@@ -5,7 +5,6 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { createPalette } from './materials';
 import { createWorld, floorY } from './world';
 import type { CrewSnapshot, OfficeFocus } from './crewTypes';
@@ -49,26 +48,9 @@ export default function OfficeWorld({ floors, crew, focus, actingAgent, onSelect
     const composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, camera));
     const bloom = new UnrealBloomPass(new T.Vector2(400, 400), .13, .28, 2.2); composer.addPass(bloom); composer.addPass(new OutputPass());
     let selected: OfficeFocus = focus; let visibleFloor = focus.floor; let nextCamera = new T.Vector3(); let nextTarget = new T.Vector3(); let transitioning = true;
-    let width = 1, height = 1, last = 0, disposed = false, raf = 0; let backgroundImage: ImageBitmap | null = null;
-    let panorama: T.Texture | null = null; const roomBackground = new T.Color('#07152f');
-    new HDRLoader().load('/office/shanghai_bund_1k.hdr', texture => {
-      if (disposed) { texture.dispose(); return; }
-      texture.mapping = T.EquirectangularReflectionMapping; p.own(texture);
-      const generator = new T.PMREMGenerator(renderer); const environment = p.own(generator.fromEquirectangular(texture)); generator.dispose();
-      scene.environment = environment.texture; scene.environmentIntensity = .65; scene.environmentRotation.y = .59;
-    }, undefined, () => { /* The local procedural environment remains usable offline. */ });
-    const panoramaWidth = window.innerWidth > 900 ? 4096 : 2048;
-    new T.ImageBitmapLoader().setOptions({ imageOrientation: 'flipY', resizeWidth: panoramaWidth, resizeHeight: panoramaWidth / 2 }).load('/office/shanghai_bund.jpg', bitmap => {
-      if (disposed) { bitmap.close(); return; }
-      backgroundImage = bitmap; const texture = p.own(new T.Texture(bitmap)); texture.needsUpdate = true;
-      texture.colorSpace = T.SRGBColorSpace; texture.mapping = T.EquirectangularReflectionMapping; texture.flipY = false;
-      panorama = texture; scene.background = selected.floor === null ? texture : roomBackground;
-      scene.backgroundIntensity = .6; scene.backgroundBlurriness = 0;
-      scene.backgroundRotation.set(-.22, 2.35, 0);
-    }, undefined, () => { /* Keep the blue night background if the bundled photo cannot load. */ });
+    let width = 1, height = 1, last = 0, disposed = false, raf = 0;
     function frameFor(value: OfficeFocus) {
       selected = value; world.setFocus(value); transitioning = true;
-      scene.background = value.floor === null ? panorama ?? roomBackground : roomBackground;
       if (value.floor === null) {
         nextTarget.set(0, 32, 0); const distance = Math.max(109, 66 / (2 * Math.tan(T.MathUtils.degToRad(camera.fov / 2))));
         nextCamera.copy(nextTarget).add(new T.Vector3(.33, .17, 1).normalize().multiplyScalar(distance));
@@ -139,12 +121,12 @@ export default function OfficeWorld({ floors, crew, focus, actingAgent, onSelect
     return () => {
       disposed = true; cancelAnimationFrame(raf); observer.disconnect(); controls.dispose(); bloom.dispose(); composer.dispose();
       renderer.domElement.removeEventListener('pointerdown', pointerDown); renderer.domElement.removeEventListener('pointerup', pointerUp); renderer.domElement.removeEventListener('webglcontextlost', lost);
-      renderer.dispose(); p.dispose(); backgroundImage?.close(); scene.clear(); renderer.domElement.remove(); engine.current = null;
+      renderer.dispose(); p.dispose(); scene.clear(); renderer.domElement.remove(); engine.current = null;
     };
   // The scene topology changes only when its roster changes, never on each price poll.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [crewIds]);
-  useEffect(() => { engine.current?.focus(focus); }, [focus.floor, focus.agentId]);
+  useEffect(() => { engine.current?.focus(focus); }, [focus]);
   useEffect(() => { engine.current?.update(crew, actingAgent); }, [crew, actingAgent]);
   return <div className="world-canvas" ref={host}>
     {error && <div className="world-render-error" role="alert">{error}</div>}
