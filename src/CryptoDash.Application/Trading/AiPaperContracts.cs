@@ -36,4 +36,4 @@ public interface IAiPaperRepository
 public interface IAiPaperMandateReader { Task<AiPaperScenario?> FindAsync(int userId, Guid walletId, CancellationToken ct); }
 public interface IAiPaperApplier { Task ApplyPendingAsync(CancellationToken ct); }
 public record AiPaperReport(AiPaperScenario Scenario, TradingDetailDto Wallet, decimal ResultBrl, decimal HoldBenchmarkBrl,
-    decimal DifferenceFromHoldBrl, bool Ended, string MarkState, IReadOnlyList<AiPaperIntent> Decisions, bool RealMoneyEnabled = false);
+    decimal DifferenceFromHoldBrl, bool Ended, string MarkState, IReadOnlyList<AiPaperIntent> Decisions, bool RealMoneyEnabled = false, decimal DailyBudgetUsd = 0);

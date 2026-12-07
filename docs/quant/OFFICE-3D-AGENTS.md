@@ -35,7 +35,7 @@ Não cole chaves no chat. Arquivos de configuração local devem ficar no diret�
 
 ## Orçamento durável
 
-Teto validado entre zero e US$ 5 por dia UTC, compartilhado entre instâncias que usam o mesmo banco. O relógio é UTC de sistema, separado da calibração Binance do paper. Tabelas novas `office_agent_runs`, `office_agent_calls`, `office_agent_budgets` persistem reuniões, chamadas e reservas.
+Teto validado entre zero e US$ 10 por dia UTC, compartilhado entre instâncias que usam o mesmo banco. O relógio é UTC de sistema, separado da calibração Binance do paper. Tabelas novas `office_agent_runs`, `office_agent_calls`, `office_agent_budgets` persistem reuniões, chamadas e reservas.
 
 Modelo fixado em Claude Haiku 4.5, contexto de entrada de 200.000 tokens e saída limitada a 640 tokens. Preços padrão verificados em 07/12/2026: US$ 1/milhão de entrada e US$ 5/milhão de saída ([preços oficiais](https://platform.claude.com/docs/en/about-claude/pricing), [modelos](https://platform.claude.com/docs/en/models/overview)). Por chamada, reserva-se **US$ 0,4032**, cobrindo conservadoramente duas vezes todo o contexto de entrada mais a saída máxima. Não se estima custo apenas pelo tamanho do prompt.
 

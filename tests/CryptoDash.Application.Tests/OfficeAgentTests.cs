@@ -128,7 +128,9 @@ public class OfficeAgentTests
         await Assert.ThrowsAsync<TradingValidationException>(() => Service(db, trading, model, .01m).RequestAsync(1, wallet, default));
         await Assert.ThrowsAsync<TradingValidationException>(() => Service(db, trading, model, 5, false).RequestAsync(1, wallet, default));
         Assert.Equal(0, model.Calls); Assert.Equal("2026-12-07", OfficeAgentPolicy.Day(Now));
-        Assert.Throws<InvalidOperationException>(() => new OfficeAgentOptions { DailyBudgetUsd = 5.01m }.Validate());
+        new OfficeAgentOptions { DailyBudgetUsd = 10m }.Validate();
+        Assert.Equal(10000000, OfficeAgentPolicy.Limit(new() { DailyBudgetUsd = 10m }));
+        Assert.Throws<InvalidOperationException>(() => new OfficeAgentOptions { DailyBudgetUsd = 10.01m }.Validate());
         Assert.Throws<InvalidOperationException>(() => new OfficeAgentOptions { Model = "unpriced-model" }.Validate());
     }
     private sealed class Handler : HttpMessageHandler

@@ -5,7 +5,7 @@ namespace CryptoDash.Application.Trading;
 
 public static partial class OfficeAgentTextPolicy
 {
-    public const string Version = "office-agents-v6";
+    public const string Version = "office-agents-v7";
     public const int MaxLength = 640;
     public static IReadOnlyList<string> Reasons(string context)
     {

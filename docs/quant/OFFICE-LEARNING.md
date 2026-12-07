@@ -35,7 +35,7 @@ Um worker sem chamadas pagas verifica revisões a cada 30 segundos, independente
 
 Fontes públicas iniciais permanecem Fed, SEC, Bitcoin Core e Coinbase Status. Verificação nominal a cada dois minutos; validade da coleta de dez minutos, itens por até sete dias. ETag/Last-Modified permitem revalidar conteúdos não modificados por HTTP 304, evitando downloads completos repetidos. Datas, indisponibilidade e trechos são visíveis na aba Especialidade.
 
-Uma publicação nova ou revisão de conteúdo pode provocar nova avaliação **sem esperar outro candle fechado**. Recoletar o mesmo conteúdo não cria reunião paga. Deduplicação inclui o conteúdo das fontes e o protocolo de análise. Permanece o limite de 48 reuniões por dia e o teto global de **US$ 5/dia UTC**. Se faltar orçamento, a coleta pública continua, mas novos pareceres aguardam. O teto não compra cobertura completa de notícias ou chamadas ilimitadas.
+Uma publicação nova ou revisão de conteúdo pode provocar nova avaliação **sem esperar outro candle fechado**. Recoletar o mesmo conteúdo não cria reunião paga. Deduplicação inclui o conteúdo das fontes e o protocolo de análise. Permanece o limite de 48 reuniões por dia e o teto global de **US$ 10/dia UTC**. Se faltar orçamento, a coleta pública continua, mas novos pareceres aguardam. O teto não compra cobertura completa de notícias ou chamadas ilimitadas.
 
 Notícias não são push instantâneo; dependem da cadência e disponibilidade dos fornecedores. Não há rede social, busca web irrestrita ou cobertura on-chain neste incremento. A escolha do usuário foi continuar com fontes públicas e manter o serviço local. Coleta, reuniões e revisão funcionam enquanto computador e processos estiverem ligados; não foi implantado ou alterado serviço na VPS compartilhada.
 

@@ -56,10 +56,16 @@ public static class OfficeSpecialists
         "aegis" => "Que controles de risco devo revisar antes do meu parecer?",
         _ => ""
     };
-    public static OfficeSpecialty Profile(string agent, bool paperExperiment, bool expandedNews = false) {
+    public static OfficeSpecialty Profile(string agent, bool paperExperiment, bool expandedNews = false, bool technicalAvailable = false) {
         var profile = Profiles[agent];
         if (expandedNews) profile = OfficeCryptoNews.ExpandProfile(agent, profile);
         if (!paperExperiment) return profile;
+        if (technicalAvailable) return agent switch {
+            "nova" => profile with { Mandate = "Interpretar SMA rápida/lenta, relação e cruzamento calculados no snapshot horário de BTCBRL, junto às notícias e à memória.", Boundary = "Use somente technical.Sma Ready e cite seu Id em analysis.technical_ids. Diferencie relação atual de cruzamento recente; não promove a estratégia clássica nem cria ordens." },
+            "lyra" => profile with { Mandate = "Interpretar a posição do fechamento nas bandas percentuais em torno da SMA lenta e a distância da média, junto às notícias e à memória.", Boundary = "Use somente technical.Bands Ready e cite seu Id em analysis.technical_ids. Envelope percentual não é Bollinger. Posição na banda não prevê reversão nem autoriza ordem." },
+            "orion" => profile with { Boundary = "Pode propor HOLD/BUY/SELL no mandato paper, combinando notícias, memória própria e evidência técnica disponível; revisão Aegis e limites permanecem no motor." },
+            _ => profile
+        };
         return agent switch {
             "nova" => profile with { Mandate = "Questionar, de forma condicional, se as notícias e lições históricas sustentam uma hipótese de persistência ou tendência para BTC.",
                 Boundary = "Neste mandato experimental não há indicadores SMA calculados. Não afirme cruzamentos, ausência de sinal ou estado atual de uma regra clássica; explicite a lacuna e a hipótese." },
@@ -107,7 +113,9 @@ public static class OfficeSpecialists
     {
         var root = JsonNode.Parse(context)!.AsObject();
         var expanded = root["newsProtocol"]?.GetValue<string>() == OfficeCryptoNews.Version;
-        var p = Profile(agent, AiPaperDecisionPolicy.Enabled(context), expanded);
+        var technical = OfficeTechnicals.Read(context);
+        var p = Profile(agent, AiPaperDecisionPolicy.Enabled(context), expanded, technical?.State == "Ready");
+        if (technical is not null) { root["technical"] = JsonSerializer.SerializeToNode(OfficeTechnicals.Scope(technical, agent)); root["technicalRole"] = agent; }
         root["specialty"] = JsonSerializer.SerializeToNode(p);
         root["consultationTargets"] = JsonSerializer.SerializeToNode(allowConsultation ? p.Consults.Except(consulted ?? []).ToArray() : []);
         root["callObservedAt"] = now;

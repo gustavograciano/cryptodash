@@ -6,7 +6,7 @@ Dashboard pessoal de portfolio de criptomoedas. Reúne em uma única tela: estad
 
 Mesa: [replay](docs/quant/README.md), [paper contínuo](docs/quant/PAPER-TRADING.md) e [adaptador Spot Testnet, testes e credenciais pendentes](docs/quant/SPOT-TESTNET.md).
 
-Novo: [escritório virtual de 16 andares e pesquisa quantitativa](docs/quant/RESEARCH-AND-OFFICE.md), nas rotas `/trading/office` e `/trading/research`. Walk-forward, sensibilidade e bootstrap de 5.000 trajetórias por bloco foram implementados e reproduzidos. **As duas estratégias reprovaram** neste protocolo; não há promoção automática. O [escritório 3D com mini robôs e agentes Anthropic](docs/quant/OFFICE-3D-AGENTS.md) permite visitar andares e mesas, acompanhar conversas reais e consultar resultados do motor. O [incremento de mesas por carteira](docs/quant/WALLET-DESKS.md) gera um robô para cada instância, com parâmetros, limites e resultados próprios e navegação por páginas. Pareceres consultivos, teto de US$ 5/dia UTC e dinheiro real bloqueado; agentes desativados por padrão.
+Novo: [escritório virtual de 16 andares e pesquisa quantitativa](docs/quant/RESEARCH-AND-OFFICE.md), nas rotas `/trading/office` e `/trading/research`. Walk-forward, sensibilidade e bootstrap de 5.000 trajetórias por bloco foram implementados e reproduzidos. **As duas estratégias reprovaram** neste protocolo; não há promoção automática. O [escritório 3D com mini robôs e agentes Anthropic](docs/quant/OFFICE-3D-AGENTS.md) permite visitar andares e mesas, acompanhar conversas reais e consultar resultados do motor. O [incremento de mesas por carteira](docs/quant/WALLET-DESKS.md) gera um robô para cada instância, com parâmetros, limites e resultados próprios e navegação por páginas. Pareceres consultivos, teto de US$ 10/dia UTC e dinheiro real bloqueado; agentes desativados por padrão.
 
 ## Stack
 
@@ -123,3 +123,5 @@ Análise própria, memória dos especialistas e revisão prospectiva: [analysis-
 Paper IA com notícias, memória e cenário BTC/BRL de R$ 1.500: [contrato do experimento](docs/quant/ai-paper.md). Dinheiro real continua desabilitado.
 
 Fontes públicas de Bitcoin e cripto, seleção e atribuição: [cobertura do escritório](docs/quant/CRYPTO-NEWS.md).
+
+Novo incremento: [SMA e bandas para Nova/Lyra, citações técnicas e teto autorizado de US$ 10/dia UTC](docs/quant/TECHNICAL-SNAPSHOT.md). O prazo e a abertura do teste de 24h permanecem preservados.

@@ -17,7 +17,7 @@ public static class AiPaperDecisionPolicy
             return "A fala descreve o feed como indisponível ou em recuperação, mas o snapshot do motor estava Ready.";
         if (root.TryGetProperty("strategyDesks", out var desks) && desks.GetArrayLength() == 1 && Regex.IsMatch(text, @"\b(?:ambas as|duas) carteiras\s+(?:mant[eê]m|est[aã]o|possuem)", flags))
             return "A fala descreve duas carteiras, mas o snapshot desta conta contém uma.";
-        if (Regex.IsMatch(analysis.Hypothesis, @"\ba regra de (?:tend[eê]ncia|revers[aã]o.{0,15}m[eé]dia).{0,30}(?:permanece|mant[eé]m|est[aá])|m[eé]dia m[oó]vel r[aá]pida n[aã]o cruza", flags))
+        if (OfficeTechnicals.Read(context)?.State != "Ready" && Regex.IsMatch(analysis.Hypothesis, @"\ba regra de (?:tend[eê]ncia|revers[aã]o.{0,15}m[eé]dia).{0,30}(?:permanece|mant[eé]m|est[aá])|m[eé]dia m[oó]vel r[aá]pida n[aã]o cruza", flags))
             return "A fala afirma estado técnico de outra estratégia sem indicadores calculados no mandato IA. Isso não comprova ausência de cruzamento ou sinal.";
         return "";
     }

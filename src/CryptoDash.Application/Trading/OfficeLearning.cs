@@ -7,7 +7,7 @@ namespace CryptoDash.Application.Trading;
 public record OfficeEvidenceQuote(string EvidenceId, string Quote, string Url = "", long PublishedAt = 0);
 // These are model interpretations, never verified facts or execution instructions.
 public record OfficeAnalysis(string Hypothesis, string Uncertainty, string NextLesson, string Direction,
-    OfficeEvidenceQuote[] Evidence, string[] MemoryIds);
+    OfficeEvidenceQuote[] Evidence, string[] MemoryIds, string[]? TechnicalIds = null);
 public record OfficeMemory(Guid Id, Guid WalletId, string AgentId, long CreatedAt, string Environment, string Symbol,
     string StrategyVersion, OfficeAnalysis Analysis, string State, decimal? MarketReturnPct, bool? DirectionMatched,
     long? AnchorCloseTime, long? ReviewedAt, string ReviewNote);
@@ -24,11 +24,13 @@ public static partial class OfficeLearningPolicy
         try { return new(input.GetProperty("hypothesis").GetString()!, input.GetProperty("uncertainty").GetString()!,
             input.GetProperty("next_lesson").GetString()!, input.GetProperty("direction").GetString()!,
             input.GetProperty("evidence").EnumerateArray().Select(x => new OfficeEvidenceQuote(x.GetProperty("evidence_id").GetString()!, x.GetProperty("quote").GetString()!)).ToArray(),
-            input.GetProperty("memory_ids").EnumerateArray().Select(x => x.GetString()!).ToArray()); }
+            input.GetProperty("memory_ids").EnumerateArray().Select(x => x.GetString()!).ToArray(),
+            input.TryGetProperty("technical_ids", out var technical) ? technical.EnumerateArray().Select(x => x.GetString()!).ToArray() : []); }
         catch (Exception e) when (e is InvalidOperationException or KeyNotFoundException or JsonException) { return null; }
     }
     public static bool Valid(OfficeAnalysis? analysis, string context) {
         if (analysis is null) return false;
+        if (!OfficeTechnicals.ValidCitations(analysis.TechnicalIds ?? [], context)) return false;
         if (AiPaperDecisionPolicy.AnalysisIssue(analysis, context) != "") return false;
         if (!Safe(analysis.Hypothesis, 600) || !Safe(analysis.Uncertainty, 600) || !Safe(analysis.NextLesson, 600) ||
             analysis.Hypothesis.Length + analysis.Uncertainty.Length + analysis.NextLesson.Length > 1400 ||
@@ -57,6 +59,7 @@ public static partial class OfficeLearningPolicy
         if (root["memory"] is JsonArray scoped) foreach (var record in scoped.OfType<JsonObject>()) {
             if (record["Analysis"] is JsonObject analysis) {
                 analysis["MemoryIds"] = new JsonArray();
+                analysis["TechnicalIds"] = new JsonArray();
                 if (AiPaperDecisionPolicy.Enabled(context)) {
                     record["HistoricalAnalysis"] = analysis.DeepClone(); record.Remove("Analysis");
                     record["Scope"] = "Relato histórico não verificado; nunca descreve o estado atual do feed, carteiras ou sinais. Pending não tem resultado validado.";

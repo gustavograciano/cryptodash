@@ -29,7 +29,7 @@ Os perfis e a seleção ampliados são ativados pelo protocolo de notícia da no
 
 ## Custo, operação e evidências
 
-Coleta pública nominal a cada dois minutos, com ETag/Last-Modified e limite de retenção por fonte. Uma fonte indisponível não impede a atualização das demais. Mais fontes não criam chamadas pagas por manchete: o intervalo automático de rotina permanece uma hora, e o teto durável global continua US$ 5/dia UTC, incluindo reservas. O limite de tokens de saída e a regra de não repetir POST de uso desconhecido continuam iguais. Contexto maior pode custar mais por reunião; o orçamento pode suspender novas chamadas.
+Coleta pública nominal a cada dois minutos, com ETag/Last-Modified e limite de retenção por fonte. Uma fonte indisponível não impede a atualização das demais. Mais fontes não criam chamadas pagas por manchete: o intervalo automático de rotina permanece uma hora, e o teto durável global continua US$ 10/dia UTC, incluindo reservas. O limite de tokens de saída e a regra de não repetir POST de uso desconhecido continuam iguais. Contexto maior pode custar mais por reunião; o orçamento pode suspender novas chamadas.
 
 O escritório e as explicações mostram origem institucional ou editorial. As citações continuam restritas ao snapshot do especialista e exigem trecho literal. Fonte disponível ou incluída no contexto não comprova uso: as referências efetivas aparecem na análise registrada.
 

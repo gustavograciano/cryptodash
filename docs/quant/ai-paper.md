@@ -28,7 +28,7 @@ Custos assumidos: comissão de 0,10% e slippage adverso de 0,05% por fill. Não 
 
 ## Operação local e orçamento
 
-O teto Anthropic existente continua global, durável e de até US$ 5 por dia UTC, incluindo reservas de uso desconhecido. O worker prioriza a carteira IA ativa; no máximo uma nova reunião automática a cada hora por padrão (configurável entre quinze minutos e seis horas), com deduplicação e teto de reuniões do diário. A coleta pública ocorre independentemente das chamadas pagas. Teto esgotado impede novas reuniões; proteções do motor seguem funcionando. O computador deve permanecer ligado e conectado. Não houve implantação no servidor compartilhado.
+O teto Anthropic existente continua global, durável e de até US$ 10 por dia UTC, incluindo reservas de uso desconhecido. O worker prioriza a carteira IA ativa; no máximo uma nova reunião automática a cada hora por padrão (configurável entre quinze minutos e seis horas), com deduplicação e teto de reuniões do diário. A coleta pública ocorre independentemente das chamadas pagas. Teto esgotado impede novas reuniões; proteções do motor seguem funcionando. O computador deve permanecer ligado e conectado. Não houve implantação no servidor compartilhado.
 
 `scripts/verify-ai-paper-live.py` lê o cenário local e gera evidência parcial, sem ativar carteira, chamar modelo ou enviar intenção. Os testes isolados cobrem abertura, taxas, lote/poeira, cotação posterior, isolamento de moedas, idempotência, concorrência, reinício por novo contexto e fim do dia. A suíte de CI também mantém os testes existentes de reconexão/reinício do transporte e o checksum do estudo publicado.
 
@@ -45,3 +45,7 @@ No contexto pago do mandato IA, o conteúdo dos casos fica em HistoricalAnalysis
 A janela foi estendida durante o acompanhamento e os filtros/prompt foram corrigidos no decorrer dele. O resultado é observação operacional de uma versão em evolução, não comparação controlada de estratégia imutável. Vinte e quatro horas não bastam para validar rentabilidade. A primeira revisão de memória exige o fechamento futuro de referência e mais vinte e quatro candles; pode ocorrer depois do fim da carteira.
 
 Cobertura pública ampliada, roteamento e limites de contexto: [Bitcoin e cripto](CRYPTO-NEWS.md). A ampliação mantém a janela e o teto financeiro existentes.
+
+## Indicadores e novo teto autorizado
+
+Nova recebe SMA 5/20 e Lyra o envelope percentual de ±1%, calculados de candles horários já fechados com os parâmetros preservados. Notícias e memória continuam exigidas; indicadores não criam ordens por si. O teto autorizado passou para US$ 10/dia UTC, sem zerar consumo ou reservas. [Contrato do snapshot técnico](TECHNICAL-SNAPSHOT.md).

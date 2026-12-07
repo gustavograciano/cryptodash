@@ -11,6 +11,7 @@ public sealed partial class OfficeAgentService
     {
         string N(decimal n) => n.ToString("N2", CultureInfo.GetCultureInfo("pt-BR"));
         var robots = new List<OfficeRobot>();
+        var technicalReady = detail?.Summary.StrategyVersion == AiPaperPolicy.Version && OfficeTechnicals.Compute(detail.Dataset, detail.Parameters, detail.ParameterVersion, clock.Now).State == "Ready";
         foreach (var role in Roster) {
             var linked = role.Id is "nova" or "lyra" ? null : detail?.Summary;
             var latest = runs.Where(r => !NeedsReview(r)).SelectMany(Turns).Where(t => t.AgentId == role.Id && t.Source == "Anthropic").MaxBy(t => t.CreatedAt);
@@ -33,7 +34,7 @@ public sealed partial class OfficeAgentService
             }
             robots.Add(new(role.Id, role.Name, role.Role, role.Floor, role.Color, role.Ai ? "Anthropic" : "System", state, task,
                 metricLabel, metric, source, linked?.WalletId, calls.Count(c => c.AgentId == role.Id && c.State != "Reserved"),
-                calls.Where(c => c.AgentId == role.Id).Sum(c => c.ActualMicros) / 1000000m, Specialty: OfficeSpecialists.Profile(role.Id, detail?.Summary.StrategyVersion == AiPaperPolicy.Version, knowledge is not null)));
+                calls.Where(c => c.AgentId == role.Id).Sum(c => c.ActualMicros) / 1000000m, Specialty: OfficeSpecialists.Profile(role.Id, detail?.Summary.StrategyVersion == AiPaperPolicy.Version, knowledge is not null, technicalReady)));
         }
         foreach (var desk in desks) {
             var ai = desk.StrategyVersion == AiPaperPolicy.Version;

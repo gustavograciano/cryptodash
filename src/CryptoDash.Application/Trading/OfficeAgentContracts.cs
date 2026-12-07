@@ -13,8 +13,8 @@ public sealed class OfficeAgentOptions
     public bool CredentialsPresent => !string.IsNullOrWhiteSpace(ApiKey);
     public void Validate()
     {
-        if (DailyBudgetUsd is < 0 or > 5 || OwnerUserId < 1 || Model != OfficeAgentPolicy.Model)
-            throw new InvalidOperationException("OfficeAgents exige teto entre zero e US$ 5/dia, proprietário válido e o modelo com preço/contexto fixados.");
+        if (DailyBudgetUsd is < 0 or > 10 || OwnerUserId < 1 || Model != OfficeAgentPolicy.Model)
+            throw new InvalidOperationException("OfficeAgents exige teto entre zero e US$ 10/dia, proprietário válido e o modelo com preço/contexto fixados.");
     }
 }
 public static class OfficeAgentPolicy
@@ -40,10 +40,10 @@ public record OfficeAgentTurn(int Sequence, string AgentId, string RecipientId, 
     string Text, string Stance, long CreatedAt, int InputTokens = 0, int OutputTokens = 0, decimal CostUsd = 0, string ReasonCode = "",
     string[]? EvidenceIds = null, string ConsultationId = "", OfficeAnalysis? Analysis = null, AiPaperProposal? PaperProposal = null);
 public record OfficeAgentRunDto(Guid Id, Guid WalletId, Guid? CorrelationId, string State, string? ActiveAgentId,
-    long CreatedAt, long? CompletedAt, string ExecutionGate, IReadOnlyList<OfficeAgentTurn> Turns, OfficeKnowledgeSnapshot? Knowledge = null);
+    long CreatedAt, long? CompletedAt, string ExecutionGate, IReadOnlyList<OfficeAgentTurn> Turns, OfficeKnowledgeSnapshot? Knowledge = null, OfficeTechnicalSnapshot? Technical = null);
 public record OfficeCrewSnapshot(string State, string Reason, bool Enabled, bool CredentialsPresent, string Model,
     decimal DailyBudgetUsd, decimal SpentUsd, decimal ReservedUsd, decimal RemainingUsd, int Calls, long ObservedAt,
-    IReadOnlyList<OfficeRobot> Robots, IReadOnlyList<OfficeAgentRunDto> Runs, OfficeKnowledgeSnapshot? Knowledge = null);
+    IReadOnlyList<OfficeRobot> Robots, IReadOnlyList<OfficeAgentRunDto> Runs, OfficeKnowledgeSnapshot? Knowledge = null, OfficeTechnicalSnapshot? Technical = null);
 public record OfficeAgentCompletion(bool Valid, string Text, string RecipientId, string Stance, int InputTokens, int OutputTokens, string RequestId, string ReasonCode = "",
     string ConsultationTarget = "", string[]? EvidenceIds = null, OfficeAnalysis? Analysis = null, AiPaperProposal? PaperProposal = null);
 public interface IOfficeAgentModel

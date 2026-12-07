@@ -73,6 +73,6 @@ public sealed class AiPaperService(IAiPaperRepository repository, ITradingReposi
         var ended = now >= s.EndsAt; var fresh = (ended ? s.EndsAt : now) - s.LastMarkAt <= 30000;
         var hold = TradingEngine.Money(s.InitialCashBrl + s.SeedQuantity * s.LastPriceBrl);
         return new(s, detail, TradingEngine.Money(s.LastEquityBrl - 1500), hold, TradingEngine.Money(s.LastEquityBrl - hold), ended,
-            fresh ? ended ? "Ended" : "Live" : "Stale", await repository.IntentsAsync(userId, walletId, ct));
+            fresh ? ended ? "Ended" : "Live" : "Stale", await repository.IntentsAsync(userId, walletId, ct), DailyBudgetUsd: agents.DailyBudgetUsd);
     }
 }
