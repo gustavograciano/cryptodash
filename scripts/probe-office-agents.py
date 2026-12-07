@@ -15,7 +15,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--base', default='http://127.0.0.1:5080/api/v1')
     parser.add_argument('--allow-paid', action='store_true')
-    parser.add_argument('--output', default='docs/quant/office-agents-live-verification.json')
+    parser.add_argument('--output', default='docs/quant/office-specialists-live-verification.json')
     args = parser.parse_args()
     if not args.allow_paid: parser.error('Explicit --allow-paid required; this probe may consume configured Anthropic credits.')
     target = urllib.parse.urlsplit(args.base)
@@ -37,7 +37,7 @@ def main():
     assert before['summary']['environment'] == 'Replay' and len(before['dataset']['candles']) == 744
     run = request('/trading/office/agents/meetings', token, {'walletId': wallet})
     assert request('/trading/office/agents/meetings', token, {'walletId': wallet})['id'] == run['id']
-    print('Meeting queued; USD 5/day cap confirmed; duplicate reused same run.', flush=True)
+    print('Meeting obtained; USD 5/day cap confirmed; duplicate reused same run.', flush=True)
     last = None
     for _ in range(150):
         crew = request('/trading/office/agents?walletId=' + wallet, token)
@@ -48,15 +48,23 @@ def main():
         time.sleep(2)
     else: raise RuntimeError('Meeting timeout; inspect persisted state. Never repeat generation blindly.')
     assert current['state'] == 'Completed', current['state']
-    turns = [t for t in current['turns'] if t['source'] == 'Anthropic']
-    assert len(turns) == 5 and all(t.get('reasonCode') and len(t['text']) <= 640 for t in turns)
+    turns = [t for t in current['turns'] if t['source'] in ['Anthropic', 'AnthropicConsultation']]
+    questions = [t for t in turns if t['source'] == 'AnthropicConsultation']
+    assert 11 <= len(turns) <= 13 and 1 <= len(questions) <= 2 and all(t.get('reasonCode') and len(t['text']) <= 640 for t in turns)
+    for question in questions:
+        chain = [t for t in turns if t.get('consultationId') == question['consultationId']]
+        assert len(chain) == 3 and chain[1]['agentId'] == question['recipientId'] and chain[1]['recipientId'] == question['agentId']
+        assert chain[2]['agentId'] == question['agentId'] and chain[0]['sequence'] < chain[1]['sequence'] < chain[2]['sequence']
+    news_ids = {i['id'] for i in current['knowledge']['items']}
+    assert all(set(t.get('evidenceIds') or []) <= news_ids for t in turns)
     assert request(path, token) == before
     assert 0 < crew['spentUsd'] <= 5 and crew['reservedUsd'] == 0
-    evidence = {'provider': 'Anthropic first-party API', 'model': crew['model'], 'protocol': 'office-agents-v5',
-        'source': 'local-demo-authenticated-HTTP', 'meeting': 'Completed', 'actualGenerations': len(turns),
+    evidence = {'provider': 'Anthropic first-party API', 'model': crew['model'], 'protocol': 'specialists-v2',
+        'source': 'local-demo-authenticated-HTTP', 'meeting': 'Completed', 'actualGenerations': len(turns), 'specialistConsultations': len(questions),
+        'publicNewsSources': [{k: v for k, v in source.items() if k in ['id', 'state', 'checkedAt', 'availableItems']} for source in current['knowledge']['sources']],
         'inputTokens': sum(t['inputTokens'] for t in turns), 'outputTokens': sum(t['outputTokens'] for t in turns),
         'recordedCostUsd': sum(t['costUsd'] for t in turns), 'authorizedDailyCapUsd': 5, 'reservationAfterCompletionUsd': crew['reservedUsd'],
-        'duplicateMeetingReused': True, 'replayBookUnchanged': True, 'evidenceCodesValidated': True,
+        'duplicateMeetingReused': True, 'questionAnswerContinuation': 'passed', 'newsReferencesValidated': True, 'replayBookUnchanged': True, 'evidenceCodesValidated': True,
         'executionGate': current['executionGate'], 'realMoneyEnabled': False,
         'transcriptSha256': hashlib.sha256(json.dumps(turns, sort_keys=True).encode()).hexdigest().upper()}
     Path(args.output).write_text(json.dumps(evidence, indent=2) + '\n', encoding='utf-8')

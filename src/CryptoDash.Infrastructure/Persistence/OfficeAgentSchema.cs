@@ -2,6 +2,7 @@ using CryptoDash.Infrastructure.Persistence.Migrations;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace CryptoDash.Infrastructure.Persistence;
 
@@ -17,12 +18,17 @@ public static class OfficeAgentSchema
             await using var check = db.Database.GetDbConnection().CreateCommand();
             check.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name IN ('office_agent_runs','office_agent_calls','office_agent_budgets')";
             var count = Convert.ToInt32(await check.ExecuteScalarAsync(ct));
-            if (count == 3) return;
-            if (count != 0) throw new InvalidOperationException("Esquema parcial de agentes; restaure o backup e revise a atualização.");
+            if (count != 0 && count != 3) throw new InvalidOperationException("Esquema parcial de agentes; restaure o backup e revise a atualização.");
             await using var transaction = await db.Database.BeginTransactionAsync(ct);
-            var migration = new AddOfficeAgents { ActiveProvider = db.Database.ProviderName! };
-            var commands = db.GetService<IMigrationsSqlGenerator>().Generate(migration.UpOperations, db.Model);
-            foreach (var command in commands) await db.Database.ExecuteSqlRawAsync(command.CommandText, ct);
+            async Task Apply(Migration migration) {
+                migration.ActiveProvider = db.Database.ProviderName!;
+                var commands = db.GetService<IMigrationsSqlGenerator>().Generate(migration.UpOperations, db.Model);
+                foreach (var command in commands) await db.Database.ExecuteSqlRawAsync(command.CommandText, ct);
+            }
+            if (count == 0) await Apply(new AddOfficeAgents());
+            check.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='office_news_feeds'";
+            check.Transaction = transaction.GetDbTransaction();
+            if (Convert.ToInt32(await check.ExecuteScalarAsync(ct)) == 0) await Apply(new AddOfficeKnowledge());
             await transaction.CommitAsync(ct);
         } finally { await db.Database.CloseConnectionAsync(); }
     }

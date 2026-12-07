@@ -13,21 +13,30 @@ export interface CrewRobot {
   metricLabel: string; metricValue: string; metricSource: string;
   walletId: string | null; calls: number; costUsd: number;
   desk: WalletDesk | null; seat?: number;
+  specialty?: { mandate: string; boundary: string; consults: string[]; sources: string[] } | null;
 }
 export interface CrewTurn {
   sequence: number; agentId: string; recipientId: string; source: string;
   state: string; text: string; stance: string; createdAt: number;
   inputTokens: number; outputTokens: number; costUsd: number; reasonCode: string;
+  evidenceIds?: string[]; consultationId?: string;
 }
 export interface CrewRun {
   id: string; walletId: string; correlationId: string | null; state: string;
   activeAgentId: string | null; createdAt: number; completedAt: number | null;
   executionGate: string; turns: CrewTurn[];
+  knowledge?: Knowledge | null;
+}
+export interface Knowledge {
+  enabled: boolean; observedAt: number; pollSeconds: number; freshnessSeconds: number;
+  sources: { id: string; name: string; url: string; state: string; checkedAt: number | null; succeededAt: number | null; availableItems: number }[];
+  items: { id: string; sourceId: string; title: string; url: string; publishedAt: number; fetchedAt: number; expiresAt: number }[];
 }
 export interface CrewSnapshot {
   state: string; reason: string; enabled: boolean; credentialsPresent: boolean;
   model: string; dailyBudgetUsd: number; spentUsd: number; reservedUsd: number;
   remainingUsd: number; calls: number; observedAt: number;
   robots: CrewRobot[]; runs: CrewRun[];
+  knowledge?: Knowledge | null;
 }
 export type OfficeFocus = { floor: number | null; agentId: string | null };

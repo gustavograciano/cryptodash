@@ -22,6 +22,7 @@ jobs:
     env:
       OFFICE_AGENT_POSTGRES_TEST: Host=127.0.0.1;Port=5432;Database=office_agents_acceptance;Username=postgres;Password=office-agents-ci-only
       OfficeAgents__Enabled: 'false'
+      OfficeKnowledge__Enabled: 'false'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4

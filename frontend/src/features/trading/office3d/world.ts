@@ -101,8 +101,8 @@ export function createWorld(scene: T.Scene, p: Palette, floors: OfficeFloor[], c
       }
       const running = data.runs.find(r => r.state === 'Running' || r.state === 'Queued');
       const waitAtMeeting = definition.kind === 'Anthropic' && (!!running || actingAgent !== null) && id !== actingAgent;
-      const index = ['orion', 'nova', 'lyra', 'aegis'].indexOf(id);
-      const target = waitAtMeeting ? new T.Vector3(index % 2 ? 1.5 : 5, floorY(4) + .16, index < 2 ? -1.6 : 2) : bot.home.clone();
+      const index = data.robots.filter(a => a.kind === 'Anthropic').findIndex(a => a.id === id);
+      const target = waitAtMeeting ? new T.Vector3(-5 + (index % 4) * 3.3, floorY(4) + .16, index < 4 ? -2.5 : 2.5) : bot.home.clone();
       if (!bot.target.equals(target)) {
         bot.target.copy(target);
         bot.path = Math.abs(bot.group.position.y - target.y) > 1 ? [new T.Vector3(-14.2, bot.group.position.y, 2), new T.Vector3(-14.2, target.y, 2), target] : [target];

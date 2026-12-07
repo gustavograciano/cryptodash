@@ -4,6 +4,8 @@ Em `/trading/office`, o prédio passa a ser uma cena Three.js navegável: visão
 
 Clique no andar, depois no robô ou na mesa. Também existem seletores e botões acessíveis por teclado. Arraste para girar, use a roda ou os controles para aproximar. No celular, abra **Equipe e atividades**. As abas **Atividade**, **Conversas** e **Resultado** apresentam tarefas, destinatários, origem das falas, consumo e evidência financeira. A reprodução de movimentação usa uma conversa registrada e não gera novas chamadas.
 
+> O [incremento 7](OFFICE-SPECIALISTS.md) amplia para oito especialistas de IA, fontes públicas com validade e consultas limitadas antes do parecer. As quantidades e o fluxo de cinco gerações abaixo descrevem o incremento 5.
+
 > O [incremento 6](WALLET-DESKS.md) acrescenta robôs de carteira, páginas de mesas e limites/resultados individuais. Os quatro consultores de IA permanecem compartilhados.
 
 ## Quem faz o quê

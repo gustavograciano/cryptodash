@@ -34,6 +34,8 @@ public class OfficeAgentPostgresTests
             var created = await trading.CreateAsync(1, new(), default); var wallet = created.Summary.WalletId;
             var before = await trading.ReplayAsync(1, wallet, 60, default);
             await db.Database.MigrateAsync();
+            db.Add(new OfficeNewsFeed { Id = "fed", CheckedAt = 1 }); await db.SaveChangesAsync();
+            Assert.Single(await db.Set<OfficeNewsFeed>().AsNoTracking().ToListAsync());
             var after = await trading.GetAsync(1, wallet, default);
             Assert.Equal((before.Summary.WalletId, before.Summary.Equity, before.Summary.RealizedPnl, before.Summary.Fees, before.Summary.Paused, before.Summary.LastOpenTime),
                 (after.Summary.WalletId, after.Summary.Equity, after.Summary.RealizedPnl, after.Summary.Fees, after.Summary.Paused, after.Summary.LastOpenTime));

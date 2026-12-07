@@ -8,11 +8,13 @@ using Microsoft.Extensions.Logging;
 namespace CryptoDash.Application.Trading;
 
 public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeAgentModel model, OfficeAgentOptions options,
-    TradingService trading, IResearchStudy research, OfficeAgentClock clock, ILogger<OfficeAgentService>? logger = null)
+    TradingService trading, IResearchStudy research, OfficeAgentClock clock, ILogger<OfficeAgentService>? logger = null, IOfficeKnowledge? knowledge = null)
 {
     public static IReadOnlyList<(string Id, string Name, string Role, int Floor, string Color, bool Ai)> Roster { get; } = new[] {
         ("atlas", "Atlas", "Central de dados", 2, "#54bad1", false), ("sigma", "Sigma", "Pesquisa quantitativa", 3, "#ae89d0", false),
         ("orion", "Orion", "Analista-chefe", 4, "#e9bc61", true), ("iris", "Íris", "Saúde do mercado", 5, "#65b7a8", false),
+        ("macro", "Ceres", "Macroeconomia · Fed", 5, "#c7a665", true), ("nomos", "Nomos", "Regulação · SEC", 5, "#87b5cf", true),
+        ("bit", "Satoshi", "Protocolo · Bitcoin Core", 3, "#daaa6e", true), ("relay", "Relay", "Infraestrutura · Coinbase", 13, "#9abcb6", true),
         ("vault", "Vault", "Tesouraria", 6, "#c6b99a", false), ("echo", "Echo", "Reprodução histórica", 7, "#899bb6", false),
         ("vera", "Vera", "Auditoria do razão", 8, "#b9c7d2", false), ("bolt", "Bolt", "Execução virtual", 9, "#e3a35c", false),
         ("aegis", "Aegis", "Revisor de risco", 10, "#e58487", true), ("lyra", "Lyra", "Reversão à média", 11, "#c184b4", true),
@@ -20,8 +22,14 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
         ("vega", "Vega", "Binance Testnet", 14, "#d8c274", false), ("athena", "Athena", "Mandato e orçamento", 15, "#bab6d7", false)
     };
     public static IReadOnlyList<OfficeAgentTurn> Turns(OfficeAgentRun run) => JsonSerializer.Deserialize<List<OfficeAgentTurn>>(run.TurnsJson) ?? new();
-    public static bool NeedsReview(OfficeAgentRun run) => Turns(run).Any(t => t.Source == "AnthropicRejected" || t.Source == "Anthropic" && !OfficeAgentTextPolicy.Valid(t.Text, t.ReasonCode, run.ContextJson, t.Stance));
-    public static OfficeAgentRunDto Dto(OfficeAgentRun run) => new(run.Id, run.WalletId, run.CorrelationId, run.State is "Queued" or "Running" ? run.State : NeedsReview(run) ? "NeedsReview" : run.State, run.ActiveAgentId, run.CreatedAt, run.CompletedAt, run.ExecutionGate, Turns(run));
+    public static bool NeedsReview(OfficeAgentRun run) => OfficeSpecialists.LegacyUnverified(run.ContextJson) || Turns(run).Any(t => t.Source == "AnthropicRejected" || t.Source == "Anthropic" &&
+        (!OfficeAgentTextPolicy.Valid(t.Text, t.ReasonCode, run.ContextJson, t.Stance) || OfficeSpecialists.IsNew(run.ContextJson) && !OfficeSpecialists.ValidRecommendation(t.AgentId, t.Text, run.ContextJson)));
+    public static OfficeAgentRunDto Dto(OfficeAgentRun run) {
+        using var doc = JsonDocument.Parse(run.ContextJson);
+        var news = doc.RootElement.TryGetProperty("knowledge", out var k) && k.ValueKind == JsonValueKind.Object ? k.Deserialize<OfficeKnowledgeSnapshot>() : null;
+        return new(run.Id, run.WalletId, run.CorrelationId, run.State is "Queued" or "Running" ? run.State : NeedsReview(run) ? "NeedsReview" : run.State,
+            run.ActiveAgentId, run.CreatedAt, run.CompletedAt, run.ExecutionGate, Turns(run), news);
+    }
     public async Task<OfficeCrewSnapshot> GetAsync(int userId, Guid? walletId, CancellationToken ct)
     {
         var wallets = await trading.ListAsync(userId, ct);
@@ -39,7 +47,8 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
         var active = runs.FirstOrDefault(r => r.State is "Queued" or "Running");
         return new(state, reason, options.Enabled && own, own && options.CredentialsPresent, OfficeAgentPolicy.Model,
             own ? options.DailyBudgetUsd : 0, budget.SpentMicros / 1000000m, budget.ReservedMicros / 1000000m, own ? remaining / 1000000m : 0,
-            calls.Count(c => c.State != "Reserved"), clock.Now, Robots(wallets, detail, runs, calls, state, active, await trading.OfficeDesksAsync(userId, ct)), runs.Select(Dto).ToList());
+            calls.Count(c => c.State != "Reserved"), clock.Now, Robots(wallets, detail, runs, calls, state, active, await trading.OfficeDesksAsync(userId, ct)), runs.Select(Dto).ToList(),
+            knowledge is null ? OfficeKnowledgeSnapshot.Empty(clock.Now) : await knowledge.GetAsync(ct));
     }
     public async Task<OfficeAgentRunDto> RequestAsync(int userId, Guid walletId, CancellationToken ct)
     {
@@ -58,13 +67,15 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
                 decision = last is null ? null : new { last.Signal, last.Fast, last.Slow, last.Reason, last.RiskAllowed, last.RiskReason, last.CloseTime } });
         }
         var context = JsonSerializer.Serialize(new { observedAt = clock.Now, environment = detail.Summary.Environment,
+            teamProtocol = OfficeSpecialists.Version, knowledge = snapshot.Knowledge,
             wallet = new { walletId, detail.Summary.StrategyVersion, detail.Summary.InitialCash, detail.Summary.Equity, detail.Summary.RealizedPnl, detail.Summary.Fees, detail.Summary.Paused, detail.ParameterVersion, detail.Parameters },
             decision = new { decision.CorrelationId, decision.CloseTime, decision.Signal, decision.Reason, decision.RiskAllowed, decision.RiskReason },
             audit = new { detail.Reconciled, detail.ReconciliationReason }, feed = detail.Paper,
             strategyDesks = desks,
             research = research.Report.Strategies.Select(s => new { s.StrategyVersion, s.Verdict, s.Development.ReturnPct, s.Development.MaxDrawdownPct }),
             realMoneyEnabled = false, agentOrderAuthority = false });
-        var fingerprint = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"{OfficeAgentTextPolicy.Version}/{userId}/{walletId}/{decision.CorrelationId}/{research.Report.ProtocolVersion}/{OfficeAgentPolicy.Model}")));
+        // News updates do not create more paid meetings for the same closed-candle decision.
+        var fingerprint = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"{OfficeAgentTextPolicy.Version}/{OfficeSpecialists.Version}/{userId}/{walletId}/{decision.CorrelationId}/{research.Report.ProtocolVersion}/{OfficeAgentPolicy.Model}")));
         var turns = new List<OfficeAgentTurn> {
             new(0, "atlas", "orion", "System", "Recorded", $"Snapshot de {detail.Dataset.Symbol}, {detail.Summary.Environment}, moeda USDT. Sinal {decision.Signal}; pausa da conta: {(detail.Summary.Paused ? "sim" : "não")}; razão {(detail.Reconciled ? "conferido" : "divergente")}. As estratégias são independentes. As falas de IA não mudam pausa nem ordens.", "Discuss", clock.Now),
             new(1, "sigma", "orion", "System", "Recorded", "As duas estratégias publicadas reprovaram no protocolo de pesquisa. A reunião não promove regras nem autoriza dinheiro real.", "Blocked", clock.Now) };
@@ -77,18 +88,33 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
     {
         if (!options.Enabled || !options.CredentialsPresent || options.DailyBudgetUsd <= 0) return false;
         var run = await store.ClaimAsync(options.OwnerUserId, clock.Now, ct); if (run is null) return false;
+        if (OfficeSpecialists.LegacyUnverified(run.ContextJson)) {
+            run.State = "NeedsReview"; run.ActiveAgentId = null; run.CompletedAt = clock.Now;
+            await store.SaveAsync(run, ct); return true; // Never continue a superseded free-form meeting.
+        }
         var turns = Turns(run).ToList(); var rejected = false;
-        var steps = new[] { ("orion", "equipe"), ("nova", "orion"), ("lyra", "orion"), ("aegis", "orion"), ("orion", "bolt") };
+        var modern = OfficeSpecialists.IsNew(run.ContextJson);
+        var steps = (modern ? OfficeSpecialists.Steps : [("orion", "equipe"), ("nova", "orion"), ("lyra", "orion"), ("aegis", "orion"), ("orion", "bolt")])
+            .Select((x, i) => (Agent: x.Item1, Recipient: x.Item2, AllowConsultation: modern && i < 8, ConsultationId: "")).ToList();
+        var consulted = new HashSet<string>();
         try {
-            foreach (var (agentId, recipient) in steps) {
+            for (var stepIndex = 0; stepIndex < steps.Count; stepIndex++) {
+                var (agentId, recipient, allowConsultation, consultationId) = steps[stepIndex];
                 run.ActiveAgentId = agentId; run.LeaseUntil = clock.Now + 120000; await store.SaveAsync(run, ct);
                 var call = await store.ReserveAsync(run, turns.Count, agentId, clock.Now, OfficeAgentPolicy.Limit(options), ct);
                 if (call is null) { run.State = "BudgetExhausted"; break; }
                 try {
                     await store.SentAsync(call, ct);
                     var role = Roster.Single(a => a.Id == agentId).Role;
-                    var result = await model.CompleteAsync(agentId, role, recipient, run.ContextJson, turns, ct);
-                    result = result with { Valid = result.Valid && OfficeAgentTextPolicy.Valid(result.Text, result.ReasonCode, run.ContextJson, result.Stance) };
+                    var canAsk = allowConsultation && consulted.Count < OfficeSpecialists.MaxConsultations;
+                    var context = modern ? OfficeSpecialists.ForCall(run.ContextJson, agentId, canAsk, clock.Now, consulted) : run.ContextJson;
+                    var result = await model.CompleteAsync(agentId, role, recipient, context, turns, ct);
+                    var asks = result.ConsultationTarget != "";
+                    var validQuestion = asks && canAsk && !consulted.Contains(result.ConsultationTarget) &&
+                        OfficeSpecialists.CanConsult(agentId, result.ConsultationTarget) && result.Text == OfficeSpecialists.Question(result.ConsultationTarget);
+                    result = result with { Valid = result.Valid && OfficeSpecialists.ValidEvidence(result, context) &&
+                        (asks ? validQuestion : OfficeAgentTextPolicy.Valid(result.Text, result.ReasonCode, context, result.Stance) &&
+                            (!modern || OfficeSpecialists.ValidRecommendation(agentId, result.Text, context))) };
                     await store.SettleAsync(call, result, ct);
                     if (!result.Valid) {
                         rejected = true;
@@ -97,8 +123,18 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
                         turns.Add(new(turns.Count, "athena", "equipe", "System", "Blocked", "Um parecer não passou pelo filtro de fidelidade. A fala foi preservada para revisão e não será usada como evidência pelas próximas avaliações.", "Blocked", clock.Now));
                         run.TurnsJson = JsonSerializer.Serialize(turns); await store.SaveAsync(run, ct); continue;
                     }
-                    turns.Add(new(turns.Count, agentId, recipient, "Anthropic", "Recorded", result.Text, result.Stance, clock.Now,
-                        result.InputTokens, result.OutputTokens, OfficeAgentPolicy.Cost(result.InputTokens, result.OutputTokens) / 1000000m, result.ReasonCode));
+                    if (asks) {
+                        var target = result.ConsultationTarget; consulted.Add(target);
+                        var questionId = $"{run.Id:N}/{turns.Count}";
+                        turns.Add(new(turns.Count, agentId, target, "AnthropicConsultation", "Question", result.Text, "Discuss", clock.Now,
+                            result.InputTokens, result.OutputTokens, OfficeAgentPolicy.Cost(result.InputTokens, result.OutputTokens) / 1000000m,
+                            "SpecialistConsultation", [], questionId));
+                        // The answer and the resumed caller cannot recursively ask another specialist.
+                        steps.Insert(stepIndex + 1, (target, agentId, false, questionId));
+                        steps.Insert(stepIndex + 2, (agentId, recipient, false, questionId));
+                    } else turns.Add(new(turns.Count, agentId, recipient, "Anthropic", "Recorded", result.Text, result.Stance, clock.Now,
+                        result.InputTokens, result.OutputTokens, OfficeAgentPolicy.Cost(result.InputTokens, result.OutputTokens) / 1000000m,
+                        result.ReasonCode, result.EvidenceIds ?? [], consultationId));
                     run.TurnsJson = JsonSerializer.Serialize(turns); await store.SaveAsync(run, ct);
                 } catch {
                     // Never retry a possibly billed POST, including after process restart.

@@ -1,5 +1,11 @@
 # Continuidade — 07/12/2026
 
+## Incremento 7 — especialidades, notícias e consultas
+
+Base `82e63d4`. Dezoito funções de equipe: oito especialistas Anthropic e dez monitores determinísticos, mais robôs das carteiras. Macro/Fed, regulação/SEC, protocolo Bitcoin Core e infraestrutura Coinbase têm mandatos, limites, fontes e colegas consultáveis explícitos. Fontes públicas verificadas a cada dois minutos, validade de coleta de dez minutos e retenção limitada de manchetes por sete dias. Sem corpo integral, treinamento contínuo ou cobertura instantânea garantida.
+
+Consultas reais com ferramenta restrita, pergunta padronizada, resposta e retomada do solicitante; duas consultas extras no máximo, sem recursão e dentro do mesmo teto global de US$ 5/dia. Contexto e referências datadas preservados na reunião, memória corrente persistida em migration aditiva. Notícias não alteram regras, parâmetros, ordens ou reprovação da pesquisa. Dinheiro real continua desabilitado. A primeira API real v1 confirmou fluxo e custos, mas a revisão das falas identificou afirmações sem evidência sobre feed e consenso de estratégias. Histórico preservado e marcado `NeedsReview`; protocolo `specialists-v2` aceita códigos de recomendações, renderizados pelo backend, e referências válidas, sem fatos livres. A versão corrigida concluiu treze gerações e duas consultas reais por US$ 0,069024, com referências validadas, duplicata reutilizada e razão Replay inalterado. Quatro fontes públicas responderam; Bitcoin Core sem publicação na janela de sete dias. Escopo e evidências em [OFFICE-SPECIALISTS.md](OFFICE-SPECIALISTS.md).
+
 ## Incremento 6 — mesas e robôs por carteira
 
 Base `bddeeda`. Identidade derivada do UUID completo de cada carteira Replay/Paper, com estratégia, parâmetros/versão, estado, caixa, posição, custos e resultado próprios. Nova/Lyra permanecem consultores compartilhados; o P&L fica no robô da carteira. Pausa e limites agregados continuam no escopo real da conta e aparecem explicitamente. Nenhuma nova estratégia, migration, mutação econômica ou chamada paga ao abrir mesas.

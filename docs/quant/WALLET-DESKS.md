@@ -23,7 +23,7 @@ O estado de paper considera também evento atrasado, sessão desabilitada e cali
 
 ## Agentes e custos
 
-Os quatorze robôs de função permanecem: quatro consultores Anthropic e dez representações de serviços. Os robôs adicionais de carteira têm `kind=Strategy` e representam o motor determinístico de cada instância. O resultado financeiro fica exclusivamente na mesa da carteira; Nova e Lyra mostram consumo de consultoria, sem escolher arbitrariamente uma carteira para atribuir lucro.
+No incremento 6, os quatorze robôs de função eram mantidos (o [incremento 7](OFFICE-SPECIALISTS.md) amplia para dezoito funções, com oito especialistas de IA): quatro consultores Anthropic e dez representações de serviços. Os robôs adicionais de carteira têm `kind=Strategy` e representam o motor determinístico de cada instância. O resultado financeiro fica exclusivamente na mesa da carteira; Nova e Lyra mostram consumo de consultoria, sem escolher arbitrariamente uma carteira para atribuir lucro.
 
 Criar/exibir uma mesa, mudar de página ou reproduzir movimento não gera chamadas de IA. As reuniões continuam no protocolo existente e dentro do teto global de US$ 5/dia UTC. Analistas recebem identidade e parâmetros da carteira no snapshot. A geração automática continua ligada à primeira carteira Paper elegível, conforme a configuração existente; não é multiplicada pelo número de avatares.
 

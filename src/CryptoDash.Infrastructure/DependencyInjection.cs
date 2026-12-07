@@ -71,6 +71,11 @@ public static class DependencyInjection
         services.AddHttpClient<CryptoDash.Application.Trading.IOfficeAgentModel, OfficeAgentModel>(c => c.Timeout = TimeSpan.FromSeconds(50))
             .RemoveAllLoggers().ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
         services.AddHostedService<OfficeAgentWorker>();
+        var knowledge = new CryptoDash.Application.Trading.OfficeKnowledgeOptions();
+        config.GetSection("OfficeKnowledge").Bind(knowledge); services.AddSingleton(knowledge);
+        services.AddHttpClient<CryptoDash.Application.Trading.IOfficeKnowledge, OfficeKnowledge>(c => c.Timeout = TimeSpan.FromSeconds(15))
+            .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
+        services.AddHostedService<OfficeKnowledgeWorker>();
 
         services.AddMemoryCache();
         services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();

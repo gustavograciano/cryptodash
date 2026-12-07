@@ -23,7 +23,7 @@ public class OfficeAgentTests
             Calls++; ConversationSizes.Add(conversation.Count);
             if (fail) throw new HttpRequestException("lost response fixture");
             if (rejectFirst && Calls == 1) return Task.FromResult(new OfficeAgentCompletion(false, "Paper suspenso por risco.", recipient, "Blocked", 1000, 100, "fixture-rejected", "ResearchRejected"));
-            return Task.FromResult(new OfficeAgentCompletion(true, "Sugiro aguardar nova validação, pois a pesquisa não sustenta a estratégia.", recipient, "Blocked", 1000, 100, "fixture-request", "ResearchRejected"));
+            return Task.FromResult(new OfficeAgentCompletion(true, OfficeSpecialists.Recommendations["ReviewResearch"], recipient, "Blocked", 1000, 100, "fixture-request", "ResearchRejected"));
         }
     }
     private static async Task<(TradingService Trading, Guid Wallet)> Wallet(TestDb db)
@@ -85,16 +85,16 @@ public class OfficeAgentTests
         Assert.Equal("Unknown", Assert.Single(await restarted.CallsAsync(1, OfficeAgentPolicy.Day(Now), default)).State);
         await Assert.ThrowsAsync<DbUpdateConcurrencyException>(() => store.SaveAsync(claimed!, default));
     }
-    [Fact] public async Task Five_actual_model_turns_share_prior_answers_are_idempotent_and_never_create_orders()
+    [Fact] public async Task Nine_specialist_model_turns_share_prior_answers_are_idempotent_and_never_create_orders()
     {
         using var db = new TestDb(); var (trading, wallet) = await Wallet(db); var model = new Model(); var service = Service(db, trading, model);
         var before = await trading.GetAsync(1, wallet, default); var run = await service.RequestAsync(1, wallet, default);
         Assert.Equal(run.Id, (await service.RequestAsync(1, wallet, default)).Id);
         Assert.True(await service.ProcessNextAsync(default)); Assert.False(await service.ProcessNextAsync(default));
-        Assert.Equal(5, model.Calls); Assert.Equal(new[] { 2, 3, 4, 5, 6 }, model.ConversationSizes);
+        Assert.Equal(9, model.Calls); Assert.Equal(Enumerable.Range(2, 9), model.ConversationSizes);
         var snapshot = await service.GetAsync(1, wallet, default); var result = Assert.Single(snapshot.Runs);
-        Assert.Equal("Completed", result.State); Assert.Equal(5, result.Turns.Count(t => t.Source == "Anthropic")); Assert.Equal("ResearchRejected", result.ExecutionGate);
-        Assert.Equal(.0075m, snapshot.SpentUsd); Assert.Equal(0m, snapshot.ReservedUsd); Assert.Equal(15, snapshot.Robots.Count);
+        Assert.Equal("Completed", result.State); Assert.Equal(9, result.Turns.Count(t => t.Source == "Anthropic")); Assert.Equal("ResearchRejected", result.ExecutionGate);
+        Assert.Equal(.0135m, snapshot.SpentUsd); Assert.Equal(0m, snapshot.ReservedUsd); Assert.Equal(19, snapshot.Robots.Count);
         var after = await trading.GetAsync(1, wallet, default);
         Assert.Equal(before.Summary, after.Summary); Assert.Equal(JsonSerializer.Serialize(before.Decisions), JsonSerializer.Serialize(after.Decisions));
         Assert.Equal(run.Id, (await Service(db, trading, new Model()).RequestAsync(1, wallet, default)).Id);
@@ -114,9 +114,9 @@ public class OfficeAgentTests
         using var db = new TestDb(); var (trading, wallet) = await Wallet(db); var model = new Model(rejectFirst: true); var service = Service(db, trading, model);
         await service.RequestAsync(1, wallet, default); await service.ProcessNextAsync(default);
         var snapshot = await service.GetAsync(1, wallet, default); var run = Assert.Single(snapshot.Runs);
-        Assert.Equal("NeedsReview", run.State); Assert.Equal(5, model.Calls);
+        Assert.Equal("NeedsReview", run.State); Assert.Equal(9, model.Calls);
         Assert.Equal("Paper suspenso por risco.", Assert.Single(run.Turns, t => t.Source == "AnthropicRejected").Text);
-        Assert.Equal(4, run.Turns.Count(t => t.Source == "Anthropic")); Assert.Equal(.0075m, snapshot.SpentUsd); Assert.Equal(0m, snapshot.ReservedUsd);
+        Assert.Equal(8, run.Turns.Count(t => t.Source == "Anthropic")); Assert.Equal(.0135m, snapshot.SpentUsd); Assert.Equal(0m, snapshot.ReservedUsd);
         var handler = new Handler { Response = """{"id":"fixture","stop_reason":"max_tokens","usage":{"input_tokens":10,"output_tokens":10},"content":[]}""" };
         await new OfficeAgentModel(new HttpClient(handler), new() { ApiKey = "fixture-only" }).CompleteAsync("nova", "Tendência", "orion",
             """{"research":[{"Verdict":"Rejected"}]}""", run.Turns, default);
@@ -144,9 +144,12 @@ public class OfficeAgentTests
     [Fact] public async Task Additive_sqlite_upgrade_preserves_existing_wallets_and_is_repeatable()
     {
         using var db = new TestDb(); var (_, wallet) = await Wallet(db);
-        await db.Db.Database.ExecuteSqlRawAsync("DROP TABLE office_agent_calls; DROP TABLE office_agent_runs; DROP TABLE office_agent_budgets;");
+        await db.Db.Database.ExecuteSqlRawAsync("DROP TABLE office_agent_calls; DROP TABLE office_agent_runs; DROP TABLE office_agent_budgets; DROP TABLE office_news_feeds;");
         await OfficeAgentSchema.UpgradeExistingSqliteAsync(db.Db); await OfficeAgentSchema.UpgradeExistingSqliteAsync(db.Db);
         Assert.True(await db.Db.Set<TradingWallet>().AnyAsync(w => w.Id == wallet));
+        db.Db.Add(new OfficeNewsFeed { Id = "fed", CheckedAt = Now }); await db.Db.SaveChangesAsync();
+        await OfficeAgentSchema.UpgradeExistingSqliteAsync(db.Db);
+        Assert.Single(await db.Db.Set<OfficeNewsFeed>().ToListAsync());
         var store = new OfficeAgentStore(db.NewContext());
         var run = await store.GetOrCreateAsync(new() { UserId = 1, WalletId = wallet, Fingerprint = "upgrade", CreatedAt = Now }, default);
         Assert.NotNull(await store.ReserveAsync(run, 0, "orion", Now, 5000000, default));

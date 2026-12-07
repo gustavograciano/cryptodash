@@ -548,6 +548,38 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                     b.ToTable("office_agent_runs", (string)null);
                 });
 
+            modelBuilder.Entity("CryptoDash.Domain.Entities.OfficeNewsFeed", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
+                        .HasColumnName("id");
+
+                    b.Property<long>("CheckedAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("checked_at");
+
+                    b.Property<string>("ItemsJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("items_json");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("character varying(24)")
+                        .HasColumnName("state");
+
+                    b.Property<long?>("SucceededAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("succeeded_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_office_news_feeds");
+
+                    b.ToTable("office_news_feeds", (string)null);
+                });
+
             modelBuilder.Entity("CryptoDash.Domain.Entities.PriceHistory", b =>
                 {
                     b.Property<long>("Id")

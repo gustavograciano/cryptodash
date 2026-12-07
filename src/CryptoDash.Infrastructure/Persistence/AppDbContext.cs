@@ -25,6 +25,14 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     protected override void OnModelCreating(ModelBuilder b)
     {
         var isPostgres = Database.IsNpgsql();
+        b.Entity<OfficeNewsFeed>(e => {
+            e.ToTable("office_news_feeds"); e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id").HasMaxLength(40);
+            e.Property(x => x.CheckedAt).HasColumnName("checked_at");
+            e.Property(x => x.SucceededAt).HasColumnName("succeeded_at");
+            e.Property(x => x.State).HasColumnName("state").HasMaxLength(24);
+            e.Property(x => x.ItemsJson).HasColumnName("items_json");
+        });
 
         b.Entity<Coin>(e =>
         {

@@ -1,0 +1,27 @@
+import type { CrewRobot, Knowledge } from './crewTypes';
+
+const date = (n: number | null) => n ? new Date(n).toLocaleString('pt-BR') : 'Ainda não verificada';
+const state = (s: string) => ({ Ready: 'Fonte consultada', Stale: 'Coleta atrasada', Unavailable: 'Fonte indisponível', NeverFetched: 'Aguardando primeira coleta' }[s] ?? s);
+
+export default function SpecialistPanel({ agent, robots, knowledge, onVisit }: {
+  agent?: CrewRobot; robots: CrewRobot[]; knowledge?: Knowledge | null; onVisit: (robot: CrewRobot) => void;
+}) {
+  const specialty = agent?.specialty;
+  const sources = knowledge?.sources.filter(s => !specialty || specialty.sources.includes(s.id)) ?? [];
+  const items = knowledge?.items.filter(i => sources.some(s => s.id === i.sourceId)) ?? [];
+  return <section className="specialist-panel">
+    <h3>{specialty ? 'Responsabilidade definida' : 'Fontes da equipe'}</h3>
+    {specialty && <><p>{specialty.mandate}</p><div className="specialist-boundary">{specialty.boundary}</div>
+      <h4>Consulta especialistas em</h4><div className="specialist-peers">{specialty.consults.map(id => {
+        const peer = robots.find(r => r.id === id); return peer && <button key={id} onClick={() => onVisit(peer)}>{peer.name}<small>{peer.role}</small></button>;
+      })}{!specialty.consults.length && <p>Esta função usa evidência do motor, sem consultas pagas.</p>}</div></>}
+    {!knowledge?.enabled ? <p className="crew-empty">Coleta de notícias desativada. A equipe não presume cobertura atual.</p> : <>
+      <h4>Memória de notícias com procedência</h4><p>Verificação a cada {knowledge.pollSeconds / 60} minutos, enquanto o servidor estiver ligado. Manchetes retidas por até sete dias; coleta válida por {knowledge.freshnessSeconds / 60} minutos. Não é treinamento do modelo.</p>
+      {sources.map(source => <div className="specialist-source" key={source.id}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name} ↗</a><strong>{state(source.state)}</strong><small>Verificação: {date(source.checkedAt)}<br />Último sucesso: {date(source.succeededAt)}<br />{source.availableItems} manchetes disponíveis no prazo</small></div>)}
+      {!sources.length && <p>Esta função acompanha dados internos; não recebe notícias externas.</p>}
+      <ul className="specialist-news">{items.slice(0, 12).map(item => <li key={item.id}><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title} ↗</a><small>Publicado: {date(item.publishedAt)}<br />Coletado: {date(item.fetchedAt)}<br />Expira: {date(item.expiresAt)}</small></li>)}</ul>
+      {!!sources.length && !items.length && <p>Sem manchetes válidas nesta cobertura. Isso não indica ausência de risco.</p>}
+    </>}
+    <div className="crew-advisory">A equipe pode pedir até duas consultas extras por reunião. Pergunta, resposta e parecer final ficam registrados em Conversas. Todas as chamadas usam o teto global de US$ 5/dia.</div>
+  </section>;
+}

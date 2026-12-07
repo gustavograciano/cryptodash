@@ -1,0 +1,48 @@
+{
+  "provider": "Anthropic first-party API",
+  "model": "claude-haiku-4-5-20251001",
+  "protocol": "specialists-v2",
+  "source": "local-demo-authenticated-HTTP",
+  "meeting": "Completed",
+  "actualGenerations": 13,
+  "specialistConsultations": 2,
+  "publicNewsSources": [
+    {
+      "id": "fed",
+      "state": "Ready",
+      "checkedAt": 1796670087906,
+      "availableItems": 2
+    },
+    {
+      "id": "sec",
+      "state": "Ready",
+      "checkedAt": 1796670087971,
+      "availableItems": 6
+    },
+    {
+      "id": "bitcoin-core",
+      "state": "Ready",
+      "checkedAt": 1796670088148,
+      "availableItems": 0
+    },
+    {
+      "id": "coinbase-status",
+      "state": "Ready",
+      "checkedAt": 1796670091712,
+      "availableItems": 6
+    }
+  ],
+  "inputTokens": 62904,
+  "outputTokens": 1224,
+  "recordedCostUsd": 0.069024,
+  "authorizedDailyCapUsd": 5,
+  "reservationAfterCompletionUsd": 0,
+  "duplicateMeetingReused": true,
+  "questionAnswerContinuation": "passed",
+  "newsReferencesValidated": true,
+  "replayBookUnchanged": true,
+  "evidenceCodesValidated": true,
+  "executionGate": "ResearchRejected",
+  "realMoneyEnabled": false,
+  "transcriptSha256": "7B28B983F3B2698A9D88FE163C4478965355C16D955E70BAC4DF957A365DB019"
+}

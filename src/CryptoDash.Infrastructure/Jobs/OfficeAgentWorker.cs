@@ -21,7 +21,8 @@ public sealed class OfficeAgentWorker(IServiceScopeFactory scopes, OfficeAgentOp
                     var wallet = (await trading.ListAsync(options.OwnerUserId, ct)).FirstOrDefault(w => w.Environment == "Paper" && w.LastOpenTime is not null);
                     if (wallet is not null) {
                         var status = await agents.GetAsync(options.OwnerUserId, wallet.WalletId, ct);
-                        if (status.State == "Ready") await agents.RequestAsync(options.OwnerUserId, wallet.WalletId, ct);
+                        var waitingForFirstNewsFetch = status.Knowledge is { Enabled: true } news && news.Sources.Any(s => s.State == "NeverFetched");
+                        if (status.State == "Ready" && !waitingForFirstNewsFetch) await agents.RequestAsync(options.OwnerUserId, wallet.WalletId, ct);
                     }
                 }
             } catch (OperationCanceledException) when (ct.IsCancellationRequested) { break; }

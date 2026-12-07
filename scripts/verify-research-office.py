@@ -84,13 +84,13 @@ def main():
                 assert research['protocolVersion'] == 'research-v1.1' and not research['realMoneyEnabled']
                 empty = quant.request(base, '/trading/office', token)
                 crew = quant.request(base, '/trading/office/agents', token)
-                assert len(crew['robots']) == 14 and crew['state'] == 'Disabled' and crew['calls'] == 0
+                assert len(crew['robots']) == 18 and crew['state'] == 'Disabled' and crew['calls'] == 0
                 assert len(empty['floors']) == 16 and not empty['wallets'] and not empty['trail']
                 assert empty['generativeAiCalls'] == 0 and empty['researchSha256'] == digest
                 created = quant.request(base, '/trading/wallets', token, {})
                 wallet = created['summary']['walletId']; route = '/trading/wallets/' + wallet
                 crew = quant.request(base, '/trading/office/agents', token)
-                assert len(crew['robots']) == 15
+                assert len(crew['robots']) == 19
                 assert next(r for r in crew['robots'] if r.get('desk'))['desk']['walletId'] == wallet
                 replay = quant.request(base, route + '/replay', token, {'events': 60})
                 quant.request(base, route + '/pause', token, {'paused': True})
