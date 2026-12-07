@@ -19,4 +19,13 @@ public sealed class AiPaperController(AiPaperService service) : ControllerBase
     [HttpGet("{walletId:guid}")] public async Task<IActionResult> Get(Guid walletId, CancellationToken ct) {
         try { return Ok(await service.GetAsync(UserId, walletId, ct)); } catch (KeyNotFoundException) { return NotFound(); }
     }
+    [HttpPost("{walletId:guid}/complete-24h")] public async Task<IActionResult> Complete24Hours(Guid walletId, CancellationToken ct) {
+        try { return Ok(await service.Complete24HoursAsync(UserId, walletId, ct)); }
+        catch (KeyNotFoundException) { return NotFound(); }
+        catch (TradingValidationException e) { return UnprocessableEntity(new { error = e.Message }); }
+        catch (TradingConflictException e) { return Conflict(new { error = e.Message }); }
+    }
+    [HttpGet("{walletId:guid}/decisions/{runId:guid}")] public async Task<IActionResult> Explanation(Guid walletId, Guid runId, CancellationToken ct) {
+        try { return Ok(await service.ExplainAsync(UserId, walletId, runId, ct)); } catch (KeyNotFoundException) { return NotFound(); }
+    }
 }

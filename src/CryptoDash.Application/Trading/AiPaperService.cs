@@ -35,7 +35,7 @@ public sealed class AiPaperService(IAiPaperRepository repository, ITradingReposi
             Benchmark = 1500, Reason = "Saldo virtual de abertura: R$ 500 em BTC e R$ 1.000 livres; não representa compra ou custo fiscal histórico.", RiskReason = "Experimento IA não validado; somente paper." };
         wallet.PositionDecisionId = seed.Id; wallet.Decisions.Add(seed); account.Wallets.Add(wallet);
         var zone = TimeZoneInfo.FindSystemTimeZoneById("America/Sao_Paulo"); var local = TimeZoneInfo.ConvertTime(now, zone);
-        var end = new DateTimeOffset(TimeZoneInfo.ConvertTimeToUtc(local.Date.AddDays(1), zone));
+        var end = now.AddHours(24);
         var scenario = new AiPaperScenario { UserId = userId, AccountId = account.Id, WalletId = wallet.Id, Name = "Teste R$ 1.500", IdempotencyKey = "brl-1500-v1",
             PolicyVersion = AiPaperPolicy.Version, StartedAt = at, EndsAt = end.ToUnixTimeMilliseconds(), LocalDate = local.ToString("yyyy-MM-dd"),
             InitialBtcBrl = 500, InitialCashBrl = 1000, SeedPrice = price, SeedQuantity = quantity, SeedQuoteJson = JsonSerializer.Serialize(quote),
@@ -45,6 +45,27 @@ public sealed class AiPaperService(IAiPaperRepository repository, ITradingReposi
         seed.ObservationId = observation.Id; wallet.BenchmarkObservationId = observation.Id; account.Paper.LastPrice = price;
         await repository.CreateAsync(scenario, account, observation, ct);
         return await GetAsync(userId, wallet.Id, ct);
+    }
+    public async Task<AiPaperReport> Complete24HoursAsync(int userId, Guid walletId, CancellationToken ct) {
+        var account = await trading.FindWalletAsync(userId, walletId, ct) ?? throw new KeyNotFoundException();
+        if (account.AiScenario is not { } scenario || userId != agents.OwnerUserId) throw new KeyNotFoundException();
+        var target = checked(scenario.StartedAt + 86400000L); var now = clock.GetUtcNow().ToUnixTimeMilliseconds();
+        if (scenario.EndsAt == target) return await GetAsync(userId, walletId, ct);
+        if (!options.Enabled || now >= scenario.EndsAt || now >= target || scenario.EndsAt > target)
+            throw new TradingValidationException("Somente um experimento ativo pode completar vinte e quatro horas desde a abertura, sem reabrir período encerrado.");
+        var wallet = account.Wallets.Single(w => w.Id == walletId); var previous = scenario.EndsAt;
+        scenario.EndsAt = target;
+        wallet.Decisions.Add(new TradingDecision { WalletId = wallet.Id, OpenTime = now, CloseTime = now, Signal = "PERIODO_ATUALIZADO",
+            Equity = TradingEngine.Equity(wallet, scenario.LastPriceBrl), Cash = wallet.Cash + wallet.LockedCash, Quantity = wallet.Quantity + wallet.LockedQuantity,
+            Benchmark = TradingEngine.Money(wallet.BenchmarkCash + wallet.BenchmarkQuantity * scenario.LastPriceBrl),
+            Reason = $"Janela estendida de {previous} para {target}: vinte e quatro horas desde a abertura, sem reiniciar saldos, ordens, orçamento ou histórico.",
+            RiskReason = "Alteração de período; nenhuma ordem criada e pausa preservada." });
+        await trading.SaveAsync(account, ct);
+        return await GetAsync(userId, walletId, ct);
+    }
+    public async Task<AiPaperExplanation> ExplainAsync(int userId, Guid walletId, Guid runId, CancellationToken ct) {
+        _ = await repository.FindAsync(userId, walletId, null, ct) ?? throw new KeyNotFoundException();
+        return AiPaperExplanation.From(await repository.RunAsync(userId, walletId, runId, ct) ?? throw new KeyNotFoundException());
     }
     public async Task<AiPaperReport> GetAsync(int userId, Guid walletId, CancellationToken ct) {
         var s = await repository.FindAsync(userId, walletId, null, ct) ?? throw new KeyNotFoundException();

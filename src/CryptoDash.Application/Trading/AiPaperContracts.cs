@@ -14,7 +14,11 @@ public static class AiPaperPolicy
         Source = "https://data-api.binance.vision/api/v3/klines?symbol=BTCBRL + wss://data-stream.binance.vision/ws/btcbrl@kline_1h",
         SourceChecksum = "Append-only; dados públicos BTCBRL separados de BTCUSDT." };
 }
-public sealed class AiPaperOptions { public bool Enabled { get; set; } }
+public sealed class AiPaperOptions {
+    public bool Enabled { get; set; }
+    public int MeetingIntervalSeconds { get; set; } = 3600;
+    public void Validate() { if (MeetingIntervalSeconds is < 900 or > 21600) throw new InvalidOperationException("Intervalo paper IA deve ficar entre quinze minutos e seis horas."); }
+}
 public record AiPaperQuote(decimal Bid, decimal Ask, decimal QuantityStep, decimal PriceTick, decimal MinNotional, long ObservedAt, string Source);
 public interface IAiPaperQuoteFeed { Task<AiPaperQuote> QuoteAsync(CancellationToken ct); }
 public record AiPaperProposal(string Action, string[] EvidenceIds, string[] MemoryIds, string RiskStance = "Veto");
@@ -27,6 +31,7 @@ public interface IAiPaperRepository
     Task<AiPaperIntent?> IntentAsync(Guid runId, CancellationToken ct);
     Task<IReadOnlyList<OfficeAgentRun>> PendingRunsAsync(int userId, CancellationToken ct);
     Task CommitAsync(AiPaperIntent intent, TradingAccount account, CancellationToken ct);
+    Task<OfficeAgentRun?> RunAsync(int userId, Guid walletId, Guid runId, CancellationToken ct);
 }
 public interface IAiPaperMandateReader { Task<AiPaperScenario?> FindAsync(int userId, Guid walletId, CancellationToken ct); }
 public interface IAiPaperApplier { Task ApplyPendingAsync(CancellationToken ct); }

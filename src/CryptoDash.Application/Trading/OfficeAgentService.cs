@@ -23,7 +23,7 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
     };
     public static IReadOnlyList<OfficeAgentTurn> Turns(OfficeAgentRun run) => JsonSerializer.Deserialize<List<OfficeAgentTurn>>(run.TurnsJson) ?? new();
     public static bool NeedsReview(OfficeAgentRun run) => OfficeSpecialists.LegacyUnverified(run.ContextJson) || Turns(run).Any(t => t.Source == "AnthropicRejected" || t.Source == "Anthropic" &&
-        (!OfficeAgentTextPolicy.Valid(t.Text, t.ReasonCode, run.ContextJson, t.Stance) || OfficeSpecialists.IsNew(run.ContextJson) && !OfficeSpecialists.ValidRecommendation(t.AgentId, t.Text, run.ContextJson)));
+        (AiPaperDecisionPolicy.AnalysisIssue(t.Analysis, run.ContextJson) != "" || !OfficeAgentTextPolicy.Valid(t.Text, t.ReasonCode, run.ContextJson, t.Stance) || OfficeSpecialists.IsNew(run.ContextJson) && !OfficeSpecialists.ValidRecommendation(t.AgentId, t.Text, run.ContextJson)));
     public static OfficeAgentRunDto Dto(OfficeAgentRun run) {
         using var doc = JsonDocument.Parse(run.ContextJson);
         var news = doc.RootElement.TryGetProperty("knowledge", out var k) && k.ValueKind == JsonValueKind.Object ? k.Deserialize<OfficeKnowledgeSnapshot>() : null;
@@ -68,7 +68,7 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
         }
         var mandate = mandates is null ? null : await mandates.FindAsync(userId, walletId, ct);
         if (mandate is not null && (detail.Summary.Paused || clock.Now >= mandate.EndsAt)) throw new TradingValidationException("Experimento pausado ou dia encerrado.");
-        var context = JsonSerializer.Serialize(new { paperMandate = mandate is null ? null : new { policy = mandate.PolicyVersion, paperOnly = true, mandate.StartedAt, mandate.EndsAt,
+        var context = JsonSerializer.Serialize(new { paperMandate = mandate is null ? null : new { policy = mandate.PolicyVersion, paperOnly = true, mandate.StartedAt, mandate.EndsAt, technicalSignals = "NotComputedForThisPolicy",
                 rules = "HOLD por padrão. BUY/SELL exige notícia pertinente com citação exata, memória anterior própria e revisão Aegis. Não invente causa nem lucro. Limite por entrada 10%, exposição 50%, perda diária planejada 3%, seis intenções/dia. Memórias Pending são hipóteses sem resultado validado." }, observedAt = clock.Now, environment = detail.Summary.Environment,
             teamProtocol = OfficeSpecialists.Version,
             analysisProtocol = learning is null ? "" : OfficeLearningPolicy.Version,

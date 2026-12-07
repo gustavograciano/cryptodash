@@ -33,7 +33,7 @@ public sealed partial class OfficeAgentService
             }
             robots.Add(new(role.Id, role.Name, role.Role, role.Floor, role.Color, role.Ai ? "Anthropic" : "System", state, task,
                 metricLabel, metric, source, linked?.WalletId, calls.Count(c => c.AgentId == role.Id && c.State != "Reserved"),
-                calls.Where(c => c.AgentId == role.Id).Sum(c => c.ActualMicros) / 1000000m, Specialty: OfficeSpecialists.Profiles[role.Id]));
+                calls.Where(c => c.AgentId == role.Id).Sum(c => c.ActualMicros) / 1000000m, Specialty: OfficeSpecialists.Profile(role.Id, detail?.Summary.StrategyVersion == AiPaperPolicy.Version)));
         }
         foreach (var desk in desks) {
             var ai = desk.StrategyVersion == AiPaperPolicy.Version;

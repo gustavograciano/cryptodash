@@ -56,6 +56,18 @@ public static class OfficeSpecialists
         "aegis" => "Que controles de risco devo revisar antes do meu parecer?",
         _ => ""
     };
+    public static OfficeSpecialty Profile(string agent, bool paperExperiment) {
+        var profile = Profiles[agent];
+        if (!paperExperiment) return profile;
+        return agent switch {
+            "nova" => profile with { Mandate = "Questionar, de forma condicional, se as notícias e lições históricas sustentam uma hipótese de persistência ou tendência para BTC.",
+                Boundary = "Neste mandato experimental não há indicadores SMA calculados. Não afirme cruzamentos, ausência de sinal ou estado atual de uma regra clássica; explicite a lacuna e a hipótese." },
+            "lyra" => profile with { Mandate = "Questionar, de forma condicional, se as notícias e lições históricas sustentam uma hipótese contrária ou de reversão para BTC.",
+                Boundary = "Neste mandato experimental não há banda de reversão calculada. Não afirme posição do preço, banda acionada ou sinal atual de uma regra clássica; explicite a lacuna e a hipótese." },
+            "orion" => profile with { Boundary = "Pode propor HOLD/BUY/SELL apenas para o mandato paper experimental. Notícias e memória exigem vínculos explícitos; risco, tamanho e execução permanecem no motor. Não altera parâmetros nem opera dinheiro real." },
+            _ => profile
+        };
+    }
     public static bool CanConsult(string caller, string target) => Profiles.TryGetValue(caller, out var p) && p.Consults.Contains(target) && Question(target) != "";
     public static bool IsNew(string context) => JsonNode.Parse(context)?["teamProtocol"]?.GetValue<string>() == Version;
     public static bool LegacyUnverified(string context) => JsonNode.Parse(context)?["teamProtocol"]?.GetValue<string>() == "specialists-v1";
@@ -92,7 +104,7 @@ public static class OfficeSpecialists
         RecommendationCodes(agent, context).Any(code => Recommendations[code] == text);
     public static string ForCall(string context, string agent, bool allowConsultation, long now, IEnumerable<string>? consulted = null)
     {
-        var root = JsonNode.Parse(context)!.AsObject(); var p = Profiles[agent];
+        var root = JsonNode.Parse(context)!.AsObject(); var p = Profile(agent, AiPaperDecisionPolicy.Enabled(context));
         root["specialty"] = JsonSerializer.SerializeToNode(p);
         root["consultationTargets"] = JsonSerializer.SerializeToNode(allowConsultation ? p.Consults.Except(consulted ?? []).ToArray() : []);
         root["callObservedAt"] = now;

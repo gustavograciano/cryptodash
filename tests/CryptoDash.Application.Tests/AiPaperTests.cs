@@ -54,6 +54,7 @@ public sealed class AiPaperTests
             return new(new AiPaperRepository(context),repo,view,quote,new(){Enabled=true},new(){OwnerUserId=1},clock);
         }
         var report=await Service(db.Db).StartAsync(1,new(),default); Assert.Equal(1500,report.Scenario.LastEquityBrl); Assert.Equal(0,report.ResultBrl); Assert.True(report.Wallet.Reconciled);
+        Assert.Equal(Now+86400000L,report.Scenario.EndsAt);
         Assert.All(report.Wallet.Decisions,d=>Assert.Empty(d.Orders)); Assert.Equal(1000,report.Wallet.FreeCash); Assert.Equal(.002m,report.Wallet.FreeQuantity);
         var restored=await Service(db.NewContext()).StartAsync(1,new(),default); Assert.Equal(report.Scenario.WalletId,restored.Scenario.WalletId); Assert.Equal(1,quote.Calls);
         Assert.Null(await Service(db.NewContext()).CurrentAsync(2,default));
@@ -62,6 +63,33 @@ public sealed class AiPaperTests
         Assert.Empty(await paperRepo.AccountIdsAsync(default)); Assert.Single(await paperRepo.AccountIdsForDatasetAsync(AiPaperPolicy.DatasetId,default));
         var service=new PaperService(new TradingRepository(db.Db,clock),new PaperRepository(db.Db,clock),clock,new(){Enabled=true});
         Assert.False(await service.AcceptAsync(report.Wallet.Summary.AccountId,Event(Now+1) with { Symbol="BTCUSDT" },default));
+    }
+    [Fact] public async Task Extending_legacy_window_preserves_money_pause_history_and_budget_is_idempotent_and_owner_scoped() {
+        using var fixture=new TestDb();var clock=new Clock();var db=fixture.Db;
+        db.Users.Add(new User{Id=1,Email="extend@fixture",PasswordHash="fixture"});await db.SaveChangesAsync();
+        AiPaperService Service(AppDbContext context) { var repo=new TradingRepository(context,clock);return new(new AiPaperRepository(context),repo,
+            new TradingService(repo,new BinanceDatasetSource(),new PaperRepository(context,clock),clock,new(){Enabled=true}),new Quote(),new(){Enabled=true},new(){OwnerUserId=1},clock); }
+        var service=Service(db);var initial=await service.StartAsync(1,new(),default);
+        var account=await new TradingRepository(db,clock).GetAsync(1,initial.Wallet.Summary.AccountId,default);account!.AiScenario!.EndsAt=Now+3600000;account.Paused=true;
+        db.Add(new OfficeAgentBudget{DayUtc="2026-12-07",SpentMicros=123456,ReservedMicros=400000});await db.SaveChangesAsync();
+        var old=account.Wallets.Single();var financial=(old.Cash,old.Quantity,old.Fees,old.CostBasis,old.InitialQuantity,old.InitialAssetCost);var count=old.Decisions.Count;
+        clock.Value=Now+1000;var extended=await service.Complete24HoursAsync(1,old.Id,default);
+        Assert.Equal(Now+86400000L,extended.Scenario.EndsAt);Assert.True(extended.Wallet.Summary.Paused);
+        Assert.Equal(financial,(old.Cash,old.Quantity,old.Fees,old.CostBasis,old.InitialQuantity,old.InitialAssetCost));
+        Assert.Equal(count+1,old.Decisions.Count);Assert.Equal("PERIODO_ATUALIZADO",old.Decisions.Last().Signal);Assert.Empty(old.Decisions.Last().Orders);
+        await Service(fixture.NewContext()).Complete24HoursAsync(1,old.Id,default);Assert.Equal(count+1,(await Service(fixture.NewContext()).GetAsync(1,old.Id,default)).Wallet.Decisions.Count);
+        var budget=await fixture.NewContext().Set<OfficeAgentBudget>().SingleAsync();Assert.Equal(123456,budget.SpentMicros);Assert.Equal(400000,budget.ReservedMicros);
+        await Assert.ThrowsAsync<KeyNotFoundException>(()=>Service(fixture.NewContext()).Complete24HoursAsync(2,old.Id,default));
+        var (run,_)=Run();run.UserId=1;run.WalletId=old.Id;run.Fingerprint="owned-explanation";db.Add(run);await db.SaveChangesAsync();
+        var explanation=await service.ExplainAsync(1,old.Id,run.Id,default);Assert.Single(explanation.NewsCited);Assert.Single(explanation.MemoriesCited);
+        await Assert.ThrowsAsync<KeyNotFoundException>(()=>Service(fixture.NewContext()).ExplainAsync(2,old.Id,run.Id,default));
+        await Assert.ThrowsAsync<KeyNotFoundException>(()=>service.ExplainAsync(1,old.Id,Guid.NewGuid(),default));
+    }
+    [Fact] public async Task Closed_experiment_cannot_be_reopened_by_extending_its_window() {
+        using var fixture=new TestDb();var db=fixture.Db;var clock=new Clock();db.Users.Add(new User{Id=1,Email="closed@fixture",PasswordHash="fixture"});await db.SaveChangesAsync();
+        var repo=new TradingRepository(db,clock);var service=new AiPaperService(new AiPaperRepository(db),repo,new TradingService(repo,new BinanceDatasetSource(),new PaperRepository(db,clock),clock,new(){Enabled=true}),new Quote(),new(){Enabled=true},new(){OwnerUserId=1},clock);
+        var initial=await service.StartAsync(1,new(),default);var account=await repo.GetAsync(1,initial.Wallet.Summary.AccountId,default);account!.AiScenario!.EndsAt=Now+1000;await db.SaveChangesAsync();clock.Value=Now+2000;
+        await Assert.ThrowsAsync<TradingValidationException>(()=>service.Complete24HoursAsync(1,initial.Scenario.WalletId,default));Assert.Equal(Now+1000,account.AiScenario.EndsAt);
     }
     static (OfficeAgentRun Run,OfficeKnowledgeSnapshot News) Run() {
         var memory=Guid.NewGuid(); var news=new OfficeKnowledgeSnapshot(true,Now,120,600,[],[new("n","fed","A relevant source excerpt","https://www.federalreserve.gov/",Now-1000,Now,Now+600000)]);
@@ -87,7 +115,29 @@ public sealed class AiPaperTests
         var before=original.RootElement.GetProperty("memory")[0];var after=call.RootElement.GetProperty("memory")[0];
         Assert.Equal(before.GetProperty("Id").GetString(),after.GetProperty("Id").GetString());
         Assert.NotEmpty(before.GetProperty("Analysis").GetProperty("MemoryIds").EnumerateArray());
-        Assert.Empty(after.GetProperty("Analysis").GetProperty("MemoryIds").EnumerateArray());
+        Assert.False(after.TryGetProperty("Analysis",out _));
+        Assert.Empty(after.GetProperty("HistoricalAnalysis").GetProperty("MemoryIds").EnumerateArray());
+        Assert.Contains("histórico",after.GetProperty("Scope").GetString());
+        using var specialty=JsonDocument.Parse(OfficeSpecialists.ForCall(run.ContextJson,"nova",false,Now));
+        Assert.Contains("não há indicadores",specialty.RootElement.GetProperty("specialty").GetProperty("Boundary").GetString());
+    }
+    [Theory]
+    [InlineData("O feed está em recuperação e ainda não permite novas observações.")]
+    [InlineData("Ambas as carteiras mantêm reconciliação confirmada e limites íntegros.")]
+    [InlineData("A regra de tendência permanece sem sinal de entrada porque a média móvel rápida não cruza a lenta.")]
+    public void Known_operational_contradictions_and_uncomputed_technical_states_are_rejected_and_old_history_is_flagged(string hypothesis) {
+        var (run,news)=Run();var root=System.Text.Json.Nodes.JsonNode.Parse(run.ContextJson)!;
+        root["feed"]=System.Text.Json.Nodes.JsonNode.Parse("{\"State\":\"Ready\"}");root["strategyDesks"]=System.Text.Json.Nodes.JsonNode.Parse("[{}]");run.ContextJson=root.ToJsonString();
+        var turns=OfficeAgentService.Turns(run).ToArray();turns[0]=turns[0] with{Analysis=turns[1].Analysis! with{Hypothesis=hypothesis}};run.TurnsJson=JsonSerializer.Serialize(turns);
+        Assert.NotEmpty(AiPaperDecisionPolicy.AnalysisIssue(turns[0].Analysis,run.ContextJson));Assert.True(OfficeAgentService.NeedsReview(run));
+        Assert.Equal("HOLD",AiPaperDecisionPolicy.Evaluate(run,Now+1000,news).Action);
+        var original=run.TurnsJson;var explanation=AiPaperExplanation.From(run);Assert.Equal("Completed",explanation.RecordedState);Assert.Equal("NeedsReview",explanation.ReviewState);
+        Assert.NotEmpty(explanation.AuditWarnings);Assert.Equal(original,run.TurnsJson);Assert.Equal("Pending",Assert.Single(explanation.MemoriesCited,m=>m.AgentId=="orion").Case.State);
+    }
+    [Fact] public void Ready_source_without_items_is_not_reported_as_network_failure() {
+        var (run,_)=Run();var root=System.Text.Json.Nodes.JsonNode.Parse(run.ContextJson)!;
+        root["knowledge"]!["Sources"]=JsonSerializer.SerializeToNode(new[]{new OfficeNewsSource("bitcoin-core","Bitcoin Core","https://bitcoincore.org/en/rss.xml","Ready",Now,Now,0)});run.ContextJson=root.ToJsonString();
+        var explanation=AiPaperExplanation.From(run);Assert.Contains(explanation.AuditWarnings,w=>w.Contains("não significa indisponibilidade"));
     }
     [Fact] public async Task Intent_and_reservation_commit_once_and_stale_account_cannot_overwrite_pause() {
         using var fixture=new TestDb(); var db=fixture.Db; var clock=new Clock();

@@ -10,7 +10,9 @@ A cotação de abertura é o ponto médio do book público BTCBRL. Os filtros de
 
 O feed BTCBRL e seus candles ficam separados de BTCUSDT. Não há conversão cambial implícita. Patrimônio = caixa livre + reservado + BTC livre e reservado × preço. Resultado = patrimônio − R$ 1.500; inclui a oscilação do BTC inicial. O benchmark mantém exatamente o BTC inicial e R$ 1.000 em caixa. Comissões simuladas já entram nos saldos. Lucro realizado e não realizado são separados.
 
-O período começa na ativação e encerra novas intenções à próxima meia-noite de São Paulo. A última marca anterior ao fim é congelada; mais de trinta segundos de ausência de cotação é apresentado como atraso. Não inventamos o fechamento de um período offline. Proteções virtuais existentes continuam após o fim, por isso o relatório distingue a marca diária dos saldos correntes. Não há liquidação automática de toda a posição ao encerrar o dia.
+POST `/{walletId}/complete-24h` estende um cenário ainda ativo até StartedAt + 24h, de forma idempotente, com decisão de auditoria e CAS da conta. Não reabre cenários encerrados, não encurta prazo, não altera saldos nem remove pausa.
+
+O período começa na ativação e encerra novas intenções vinte e quatro horas após a abertura. A última marca anterior ao fim é congelada; mais de trinta segundos de ausência de cotação é apresentado como atraso. Não inventamos o fechamento de um período offline. Proteções virtuais existentes continuam após o fim, por isso o relatório distingue a marca diária dos saldos correntes. Não há liquidação automática de toda a posição ao encerrar o dia.
 
 ## Decisão e execução
 
@@ -26,8 +28,18 @@ Custos assumidos: comissão de 0,10% e slippage adverso de 0,05% por fill. Não 
 
 ## Operação local e orçamento
 
-O teto Anthropic existente continua global, durável e de até US$ 5 por dia UTC, incluindo reservas de uso desconhecido. O worker prioriza a carteira IA ativa; no máximo uma nova reunião automática a cada quinze minutos, com deduplicação e teto de reuniões do diário. A coleta pública ocorre independentemente das chamadas pagas. Teto esgotado impede novas reuniões; proteções do motor seguem funcionando. O computador deve permanecer ligado e conectado. Não houve implantação no servidor compartilhado.
+O teto Anthropic existente continua global, durável e de até US$ 5 por dia UTC, incluindo reservas de uso desconhecido. O worker prioriza a carteira IA ativa; no máximo uma nova reunião automática a cada hora por padrão (configurável entre quinze minutos e seis horas), com deduplicação e teto de reuniões do diário. A coleta pública ocorre independentemente das chamadas pagas. Teto esgotado impede novas reuniões; proteções do motor seguem funcionando. O computador deve permanecer ligado e conectado. Não houve implantação no servidor compartilhado.
 
 `scripts/verify-ai-paper-live.py` lê o cenário local e gera evidência parcial, sem ativar carteira, chamar modelo ou enviar intenção. Os testes isolados cobrem abertura, taxas, lote/poeira, cotação posterior, isolamento de moedas, idempotência, concorrência, reinício por novo contexto e fim do dia. A suíte de CI também mantém os testes existentes de reconexão/reinício do transporte e o checksum do estudo publicado.
 
 Dinheiro real permanece desabilitado. Nenhuma API privada da Binance é chamada por esse fluxo e não é necessário conectar banco ou conta de corretora.
+
+## Explicações e auditoria
+
+GET `/{walletId}/decisions/{runId}` retorna o snapshot imutável daquela reunião: notícias e memórias efetivamente citadas por cada especialista, referências explícitas do analista final, contexto apenas disponível, estado original e revisão atual. São leituras sem chamadas pagas, isoladas por usuário/carteira/reunião. Casos Pending não são aprendizado validado.
+
+A auditoria detecta contradições operacionais específicas: descrever recuperação quando o snapshot está Ready, descrever duas carteiras numa conta com uma, ou afirmar sinais de estratégias clássicas sem indicadores calculados no mandato IA. As falas antigas ficam preservadas com alertas; novas respostas com esses problemas são recusadas. Isso não é verificação semântica completa nem certificação da interpretação econômica. Os prompts distinguem fatos atuais do motor e hipóteses históricas na memória. Bitcoin Core Ready com zero itens significa consulta sem publicações na janela, e não fonte indisponível.
+
+No contexto pago do mandato IA, o conteúdo dos casos fica em HistoricalAnalysis, com escopo histórico explícito; IDs atuais continuam verificáveis e o diário original não muda. Nova e Lyra recebem mandatos de hipótese condicional no experimento, sem alegar cruzamento SMA ou banda calculada. As carteiras clássicas mantêm seus perfis e regras.
+
+A janela foi estendida durante o acompanhamento e os filtros/prompt foram corrigidos no decorrer dele. O resultado é observação operacional de uma versão em evolução, não comparação controlada de estratégia imutável. Vinte e quatro horas não bastam para validar rentabilidade. A primeira revisão de memória exige o fechamento futuro de referência e mais vinte e quatro candles; pode ocorrer depois do fim da carteira.

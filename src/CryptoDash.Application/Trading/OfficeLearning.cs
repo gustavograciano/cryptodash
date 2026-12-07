@@ -29,6 +29,7 @@ public static partial class OfficeLearningPolicy
     }
     public static bool Valid(OfficeAnalysis? analysis, string context) {
         if (analysis is null) return false;
+        if (AiPaperDecisionPolicy.AnalysisIssue(analysis, context) != "") return false;
         if (!Safe(analysis.Hypothesis, 600) || !Safe(analysis.Uncertainty, 600) || !Safe(analysis.NextLesson, 600) ||
             analysis.Hypothesis.Length + analysis.Uncertainty.Length + analysis.NextLesson.Length > 1400 ||
             analysis.Direction is not ("Up" or "Down" or "Uncertain") || analysis.Evidence is null || analysis.Evidence.Length > 3 ||
@@ -53,8 +54,15 @@ public static partial class OfficeLearningPolicy
         if (root["memory"] is JsonArray records) root["memory"] = new JsonArray(records.Where(x => x?["AgentId"]?.GetValue<string>() == agent).Take(3).Select(x => x!.DeepClone()).ToArray());
         // Historical citations belong to the stored case, not to this call's allowed
         // reference set. Hide nested IDs so models cite the visible case Id itself.
-        if (root["memory"] is JsonArray scoped) foreach (var record in scoped.OfType<JsonObject>())
-            if (record["Analysis"] is JsonObject analysis) analysis["MemoryIds"] = new JsonArray();
+        if (root["memory"] is JsonArray scoped) foreach (var record in scoped.OfType<JsonObject>()) {
+            if (record["Analysis"] is JsonObject analysis) {
+                analysis["MemoryIds"] = new JsonArray();
+                if (AiPaperDecisionPolicy.Enabled(context)) {
+                    record["HistoricalAnalysis"] = analysis.DeepClone(); record.Remove("Analysis");
+                    record["Scope"] = "Relato histórico não verificado; nunca descreve o estado atual do feed, carteiras ou sinais. Pending não tem resultado validado.";
+                }
+            }
+        }
         return root.ToJsonString();
     }
     public static OfficeAnalysis Enrich(OfficeAnalysis analysis, string context) {

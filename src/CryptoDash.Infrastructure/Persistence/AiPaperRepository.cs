@@ -6,6 +6,8 @@ namespace CryptoDash.Infrastructure.Persistence;
 
 public sealed class AiPaperRepository(AppDbContext db) : IAiPaperRepository, IAiPaperMandateReader
 {
+    public Task<OfficeAgentRun?> RunAsync(int userId, Guid walletId, Guid runId, CancellationToken ct) => db.Set<OfficeAgentRun>().AsNoTracking()
+        .SingleOrDefaultAsync(r => r.UserId == userId && r.WalletId == walletId && r.Id == runId, ct);
     public Task<AiPaperScenario?> FindAsync(int userId, Guid walletId, CancellationToken ct) => FindAsync(userId, walletId, null, ct);
     public Task<AiPaperScenario?> FindAsync(int userId, Guid? walletId, string? key, CancellationToken ct) => db.Set<AiPaperScenario>().AsNoTracking()
         .SingleOrDefaultAsync(s => s.UserId == userId && (walletId == null || s.WalletId == walletId) && (key == null || s.IdempotencyKey == key), ct);

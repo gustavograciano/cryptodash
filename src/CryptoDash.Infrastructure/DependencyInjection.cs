@@ -48,7 +48,7 @@ public static class DependencyInjection
         }).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(5) }),
             tentativas: 2, atrasoBase: TimeSpan.FromSeconds(2), timeoutTotal: TimeSpan.FromSeconds(45));
         services.AddHostedService<BinancePaperWorker>();
-        var aiPaper = new CryptoDash.Application.Trading.AiPaperOptions(); config.GetSection("AiPaper").Bind(aiPaper); services.AddSingleton(aiPaper);
+        var aiPaper = new CryptoDash.Application.Trading.AiPaperOptions(); config.GetSection("AiPaper").Bind(aiPaper); aiPaper.Validate(); services.AddSingleton(aiPaper);
         services.AddScoped<AiPaperRepository>();
         services.AddScoped<CryptoDash.Application.Trading.IAiPaperRepository>(sp => sp.GetRequiredService<AiPaperRepository>());
         services.AddScoped<CryptoDash.Application.Trading.IAiPaperMandateReader>(sp => sp.GetRequiredService<AiPaperRepository>());

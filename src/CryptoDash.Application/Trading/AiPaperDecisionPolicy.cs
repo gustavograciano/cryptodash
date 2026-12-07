@@ -1,10 +1,26 @@
 using System.Text.Json;
 using CryptoDash.Domain.Entities;
+using System.Text.RegularExpressions;
 
 namespace CryptoDash.Application.Trading;
 
 public static class AiPaperDecisionPolicy
 {
+    // Narrow checks for observable contradictions, not a certification of economic meaning.
+    public static string AnalysisIssue(OfficeAnalysis? analysis, string context) {
+        if (analysis is null || !Enabled(context)) return "";
+        using var doc = JsonDocument.Parse(context); var root = doc.RootElement;
+        var text = analysis.Hypothesis + " " + analysis.Uncertainty;
+        const RegexOptions flags = RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
+        if (root.TryGetProperty("feed", out var feed) && feed.ValueKind == JsonValueKind.Object && feed.GetProperty("State").GetString() == "Ready" &&
+            Regex.IsMatch(text, @"\b(?:o\s+)?feed\s+(?:de mercado\s+|Binance\s+|BTCBRL\s+)?(?:est[aá]|permanece|segue)\s+(?:em recupera[cç][aã]o|desconectado|atrasado|indispon[ií]vel)", flags))
+            return "A fala descreve o feed como indisponível ou em recuperação, mas o snapshot do motor estava Ready.";
+        if (root.TryGetProperty("strategyDesks", out var desks) && desks.GetArrayLength() == 1 && Regex.IsMatch(text, @"\b(?:ambas as|duas) carteiras\s+(?:mant[eê]m|est[aã]o|possuem)", flags))
+            return "A fala descreve duas carteiras, mas o snapshot desta conta contém uma.";
+        if (Regex.IsMatch(analysis.Hypothesis, @"\ba regra de (?:tend[eê]ncia|revers[aã]o.{0,15}m[eé]dia).{0,30}(?:permanece|mant[eé]m|est[aá])|m[eé]dia m[oó]vel r[aá]pida n[aã]o cruza", flags))
+            return "A fala afirma estado técnico de outra estratégia sem indicadores calculados no mandato IA. Isso não comprova ausência de cruzamento ou sinal.";
+        return "";
+    }
     public static bool Enabled(string context) {
         using var doc = JsonDocument.Parse(context);
         return doc.RootElement.TryGetProperty("paperMandate", out var m) && m.ValueKind == JsonValueKind.Object &&

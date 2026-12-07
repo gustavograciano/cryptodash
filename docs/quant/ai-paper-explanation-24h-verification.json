@@ -1,0 +1,33 @@
+{
+  "protocol": "paper-explanation-24h-v1",
+  "source": "owned-local-extension-and-read-only-audit",
+  "startedAt": 1796676559634,
+  "previousEndsAt": 1796698800000,
+  "endsAt": 1796762959634,
+  "durationHours": 24,
+  "openingBalancePreserved": true,
+  "extensionAuditEvents": 1,
+  "reconciled": true,
+  "originalMeetingRecordedState": "Completed",
+  "originalMeetingReviewState": "NeedsReview",
+  "originalNewsCited": 2,
+  "originalMemoriesCited": 1,
+  "originalFinalAnalystExplicitMemoryIds": 0,
+  "originalMemoryStates": [
+    "Pending"
+  ],
+  "originalAuditWarnings": 6,
+  "finalScopeMeetingState": "Completed",
+  "finalScopeMeetingAction": "HOLD",
+  "finalScopeAuditWarnings": [
+    "Orion n\u00e3o citou explicitamente mem\u00f3ria na an\u00e1lise final. Contexto dispon\u00edvel n\u00e3o comprova uso de cada caso.",
+    "H\u00e1 mem\u00f3ria citada sem resultado prospectivo revisado; ela n\u00e3o demonstra acerto nem aprendizado com lucro.",
+    "Bitcoin Core \u00b7 publica\u00e7\u00f5es: consulta respondeu, mas n\u00e3o havia itens na janela selecionada. Isso n\u00e3o significa indisponibilidade da fonte."
+  ],
+  "dailyCapUsd": 5,
+  "spentUsdGlobal": 1.805106,
+  "reservedUsd": 0,
+  "anonymousExplanation": 401,
+  "realMoneyEnabled": false,
+  "interpretation": "Operational observation with software changes during the window; no claim of profitability or validated learning."
+}

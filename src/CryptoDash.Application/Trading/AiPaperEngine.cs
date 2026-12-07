@@ -6,7 +6,7 @@ public static partial class TradingEngine
 {
     public static void CancelAiPaperIntents(TradingWallet wallet) {
         foreach (var order in wallet.Decisions.SelectMany(d => d.Orders).Where(o => o.Status == "Pending" && o.Kind == "AiMarket").ToList())
-            Reject(wallet, order, "Dia do experimento encerrado antes da execução virtual.");
+            Reject(wallet, order, "Período do experimento encerrado antes da execução virtual.");
     }
     // Policy version and monetary sizing belong to the backend, never to model text.
     public static TradingDecision RecordAiPaper(TradingAccount account, TradingWallet wallet, Guid runId, string action,

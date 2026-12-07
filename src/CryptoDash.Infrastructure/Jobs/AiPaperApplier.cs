@@ -40,7 +40,7 @@ public sealed class AiPaperApplier(IServiceScopeFactory scopes, AiPaperOptions o
             var reconciled = TradingEngine.Reconciles(wallet, totals.Single(t => t.WalletId == wallet.Id));
             if (now >= scenario.EndsAt || account.Paused || !reconciled || session.State != "Ready" || session.LastEventTime is not { } last ||
                 now - last < -5000 || now - last > paperOptions.MaxEventAgeSeconds * 1000L || clock is IPaperClockCalibration { IsSynchronized: false } || session.LastPrice <= 0) {
-                action = "HOLD"; reason = "Dia encerrado, conta pausada, feed vencido ou razão divergente; proposta não aplicada.";
+                action = "HOLD"; reason = "Período encerrado, conta pausada, feed vencido ou razão divergente; proposta não aplicada.";
             }
             var d = TradingEngine.RecordAiPaper(account, wallet, run.Id, action, session.LastPrice > 0 ? session.LastPrice : scenario.LastPriceBrl, now, reconciled, reason);
             var intent = new AiPaperIntent { Id = run.Id, UserId = run.UserId, WalletId = wallet.Id, CreatedAt = now, RequestedAction = requested,
