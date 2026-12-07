@@ -57,3 +57,5 @@ A primeira versão de especialistas com texto livre passou no fluxo e na contabi
 O teste pago explícito é `python scripts/probe-office-agents.py --allow-paid`. Seu relatório `office-specialists-live-verification.json`, quando presente, identifica somente a evidência realmente obtida; o relatório v5 anterior permanece histórico. Não repetir o teste automaticamente para gerar outra conversa.
 
 Aceite Anthropic `specialists-v2`: treze gerações, duas consultas com resposta e continuação, 62.904 tokens de entrada e 1.224 de saída, US$ 0,069024. Contexto repetido reutilizou a reunião e o livro Replay permaneceu inalterado. Quatro fontes disponíveis na verificação; Bitcoin Core sem item dentro do prazo.
+
+O reinício real da versão corrigida também preservou transcrições, orçamento e chamadas, sem novas gerações. Interface conferida no desktop e em 390 px, incluindo visita a colegas pela aba Especialidade, ausência de notícias dentro da janela, fontes datadas e consultas completas; console sem erros.

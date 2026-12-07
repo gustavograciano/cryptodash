@@ -44,5 +44,11 @@
   "evidenceCodesValidated": true,
   "executionGate": "ResearchRejected",
   "realMoneyEnabled": false,
-  "transcriptSha256": "7B28B983F3B2698A9D88FE163C4478965355C16D955E70BAC4DF957A365DB019"
+  "transcriptSha256": "7B28B983F3B2698A9D88FE163C4478965355C16D955E70BAC4DF957A365DB019",
+  "actualRestartPreservedTranscripts": true,
+  "actualRestartNoExtraGenerations": true,
+  "actualRestartBudgetUnchanged": true,
+  "browserDesktopAnd390px": "passed",
+  "browserSpecialtyPeerVisitAndSourceDates": "passed",
+  "browserConsoleErrors": 0
 }
