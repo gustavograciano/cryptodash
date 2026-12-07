@@ -63,7 +63,8 @@ export default function OfficeWorld({ floors, crew, focus, actingAgent, onSelect
       backgroundImage = bitmap; const texture = p.own(new T.Texture(bitmap)); texture.needsUpdate = true;
       texture.colorSpace = T.SRGBColorSpace; texture.mapping = T.EquirectangularReflectionMapping; texture.flipY = false;
       panorama = texture; scene.background = selected.floor === null ? texture : roomBackground;
-      scene.backgroundIntensity = .6; scene.backgroundBlurriness = 0; scene.backgroundRotation.y = .59;
+      scene.backgroundIntensity = .6; scene.backgroundBlurriness = 0;
+      scene.backgroundRotation.set(-.22, 2.35, 0);
     }, undefined, () => { /* Keep the blue night background if the bundled photo cannot load. */ });
     function frameFor(value: OfficeFocus) {
       selected = value; world.setFocus(value); transitioning = true;
