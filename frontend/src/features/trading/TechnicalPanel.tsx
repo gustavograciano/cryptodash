@@ -16,7 +16,7 @@ export default function TechnicalPanel({ snapshot, role }: { snapshot?: Technica
   if (!snapshot) return <p>Esta reunião ou carteira não possui snapshot técnico registrado.</p>;
   const sma = role === 'lyra' ? null : snapshot.sma;
   const bands = role === 'nova' ? null : snapshot.bands;
-  return <section className="ai-evidence-item" aria-label="Indicadores de candles fechados"><h3>SMA e bandas · {snapshot.symbol} · {snapshot.interval}</h3>
+  return <section className="ai-evidence-item" aria-label="Indicadores de candles fechados"><h3>{role === 'nova' ? 'Médias móveis' : role === 'lyra' ? 'Bandas percentuais' : 'SMA e bandas'} · {snapshot.symbol} · {snapshot.interval}</h3>
     {snapshot.state !== 'Ready' ? <p><strong>{label(snapshot.state)}</strong> · {snapshot.reason}</p> : <>
       <p>Último fechamento: {snapshot.lastCloseTime && date(snapshot.lastCloseTime)} · R$ {number(snapshot.close!)}. Janela de {snapshot.candleCount} candles fechados consecutivos.</p>
       {sma && <p><strong>SMA {snapshot.fastPeriod}: R$ {number(sma.fast)} · SMA {snapshot.slowPeriod}: R$ {number(sma.slow)}</strong><br />{label(sma.relation)} · {label(sma.cross)}.</p>}

@@ -83,7 +83,7 @@ public sealed class OfficeTechnicalTests
         var technical = Compute(); var context = OfficeSpecialists.ForCall(Context(technical), "nova", false, Now);
         var capture = new Capture(); var model = new OfficeAgentModel(new HttpClient(capture), new() { ApiKey = "isolated-fixture" });
         await model.CompleteAsync("nova", "Tendência", "orion", context, [], default);
-        using var json = JsonDocument.Parse(capture.Body); var schema = json.RootElement.GetProperty("tools")[0].GetProperty("input_schema").GetProperty("properties").GetProperty("analysis").GetProperty("properties").GetProperty("technical_ids");
+        using var json = JsonDocument.Parse(capture.Body); Assert.Equal(1024, json.RootElement.GetProperty("max_tokens").GetInt32()); Assert.Equal(405120, OfficeAgentPolicy.MaxCallMicros); var schema = json.RootElement.GetProperty("tools")[0].GetProperty("input_schema").GetProperty("properties").GetProperty("analysis").GetProperty("properties").GetProperty("technical_ids");
         Assert.Equal(1, schema.GetProperty("minItems").GetInt32()); Assert.Equal(technical.Sma!.Id, Assert.Single(schema.GetProperty("items").GetProperty("enum").EnumerateArray()).GetString());
         using var sent = JsonDocument.Parse(json.RootElement.GetProperty("messages")[0].GetProperty("content").GetString()!);
         Assert.Equal(13, sent.RootElement.GetProperty("snapshot").GetProperty("technical").GetProperty("Sma").GetProperty("Fast").GetDecimal());

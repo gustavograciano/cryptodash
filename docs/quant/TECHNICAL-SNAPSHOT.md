@@ -24,6 +24,10 @@ BUY/SELL continuam exigindo notícia vigente com citação literal, memória pr�
 
 ## Orçamento e continuidade
 
-O usuário autorizou teto global **US$ 10/dia UTC**, substituindo US$ 5. A configuração aceita valores de zero a dez e o runtime local usa dez. Aumentar o limite não zera gastos ou reservas existentes. Reserva conservadora por chamada, modelo fixado, limite de saída, CAS e ausência de retry automático de POST pago desconhecido permanecem iguais. A interface mostra o teto configurado.
+O usuário autorizou teto global **US$ 10/dia UTC**, substituindo US$ 5. A configuração aceita valores de zero a dez e o runtime local usa dez. Aumentar o limite não zera gastos ou reservas existentes. Reserva conservadora por chamada, modelo fixado, CAS e ausência de retry automático de POST pago desconhecido permanecem iguais. A interface mostra o teto configurado. A saída passou de 640 para 1.024 tokens para acomodar a resposta estruturada com as novas citações; a reserva conservadora passou de US$ 0,4032 para US$ 0,40512 por chamada, incluindo duas vezes todo o contexto suportado mais a saída máxima. Uma resposta cortada continua recusada, sem reenvio automático.
 
 Dinheiro real e Spot Testnet continuam desabilitados. O cenário de R$ 500 iniciais em BTC + R$ 1.000 virtuais livres permanece com abertura em 07/12/2026 às 17h49:19 e término em 08/12/2026 às 17h49:19, de São Paulo. Houve mudanças de software durante a janela: observação operacional, sem conclusão de rentabilidade ou aprendizado validado. A máquina precisa permanecer ligada e conectada.
+
+## Verificação local
+
+Nova citou a SMA, Lyra as bandas e Orion ambas na reunião concluída com o envelope de saída corrigido. A decisão foi HOLD. O snapshot usou 21 candles fechados, SMA 5 de R$ 270.928,40 e SMA 20 de R$ 273.390,30, sem novo cruzamento; fechamento de R$ 271.911,00 dentro das bandas. Esses valores pertencem à reunião registrada, não à cotação atual. CoinDesk estava indisponível nessa coleta; as demais fontes permaneceram disponíveis e a reunião utilizou somente o contexto permitido. A reunião anterior com resposta final cortada em 640 tokens permanece NeedsReview, sem reenvio automático. A abertura, parâmetros e término de 24h foram conferidos; gastos anteriores permaneceram no mesmo orçamento. [Evidência sanitizada](technical-indicators-live-verification.json).

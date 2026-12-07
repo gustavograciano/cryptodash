@@ -23,7 +23,7 @@ public static class OfficeAgentPolicy
     // Reserve the ENTIRE supported context, rather than estimating a short prompt's cost.
     public const string Model = "claude-haiku-4-5-20251001";
     public const int MaxInputTokens = 200000;
-    public const int MaxOutputTokens = 640;
+    public const int MaxOutputTokens = 1024;
     public const long MaxCallMicros = 2L * MaxInputTokens + 5 * MaxOutputTokens;
     public static long Cost(int input, int output) => checked((long)input + 5L * output);
     public static string Day(long time) => DateTimeOffset.FromUnixTimeMilliseconds(time).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
