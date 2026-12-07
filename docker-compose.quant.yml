@@ -1,0 +1,46 @@
+# Isolated, disposable engineering demo. No trading keys or paid jobs.
+services:
+  quant-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: cryptodash_quant
+      POSTGRES_USER: quant_demo
+      POSTGRES_PASSWORD: quant-demo-local-only
+    volumes:
+      - quant_demo_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quant_demo -d cryptodash_quant"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  quant-api:
+    build:
+      context: .
+      dockerfile: src/CryptoDash.Api/Dockerfile
+    depends_on:
+      quant-db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      Database__Provider: Npgsql
+      ConnectionStrings__Default: Host=quant-db;Database=cryptodash_quant;Username=quant_demo;Password=quant-demo-local-only
+      Jwt__Key: quant-demo-development-key-never-use-in-production
+      Seed__UserEmail: demo@quant.local
+      Seed__UserPassword: QuantDemo@2026
+      Jobs__Enabled: "false"
+      Anthropic__ApiKey: ""
+      Cors__Origins__0: http://localhost:8088
+    ports:
+      - "127.0.0.1:5080:8080"
+  quant-ui:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:5080/api/v1
+    depends_on:
+      - quant-api
+    ports:
+      - "127.0.0.1:8088:80"
+volumes:
+  quant_demo_data:

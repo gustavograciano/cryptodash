@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <EmbeddedResource Include="..\..\docs\quant\data\BTCUSDT-1h-2024-01.zip" LogicalName="CryptoDash.BinanceDemo.zip" />
     <ProjectReference Include="..\CryptoDash.Application\CryptoDash.Application.csproj" />
     <ProjectReference Include="..\CryptoDash.Domain\CryptoDash.Domain.csproj" />
   </ItemGroup>

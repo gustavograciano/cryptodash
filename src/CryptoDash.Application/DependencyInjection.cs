@@ -13,6 +13,7 @@ public static class DependencyInjection
         services.AddScoped<AportsService>();
         services.AddScoped<NewsService>();
         services.AddScoped<ReconciliationService>();
+        services.AddScoped<Trading.TradingService>();
         return services;
     }
 }

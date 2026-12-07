@@ -1,0 +1,44 @@
+using CryptoDash.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace CryptoDash.Infrastructure.Persistence;
+
+public static class TradingMapping
+{
+    public static void Configure(ModelBuilder b)
+    {
+        b.Entity<TradingAccount>(e => {
+            e.ToTable("trading_accounts"); e.Property(x => x.Id).ValueGeneratedNever();
+            e.Property(x => x.Version).IsConcurrencyToken(); e.HasIndex(x => x.UserId);
+            e.HasOne<User>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Restrict);
+            e.HasMany(x => x.Wallets).WithOne().HasForeignKey(x => x.AccountId);
+        });
+        b.Entity<TradingDataset>(e => {
+            e.ToTable("trading_datasets"); e.HasKey(x => x.Id); e.Property(x => x.Id).HasMaxLength(64);
+            e.Property(x => x.CandlesJson).IsRequired();
+        });
+        b.Entity<TradingWallet>(e => {
+            e.ToTable("trading_wallets"); e.Property(x => x.Id).ValueGeneratedNever();
+            e.HasOne<TradingDataset>().WithMany().HasForeignKey(x => x.DatasetId).OnDelete(DeleteBehavior.Restrict);
+            e.HasMany(x => x.Decisions).WithOne().HasForeignKey(x => x.WalletId);
+        });
+        b.Entity<TradingDecision>(e => {
+            e.ToTable("trading_decisions"); e.Property(x => x.Id).ValueGeneratedNever();
+            e.HasIndex(x => new { x.WalletId, x.OpenTime }).IsUnique();
+            e.HasMany(x => x.Orders).WithOne().HasForeignKey(x => x.DecisionId);
+        });
+        b.Entity<TradingOrder>(e => {
+            e.ToTable("trading_orders"); e.Property(x => x.Id).ValueGeneratedNever();
+            e.HasMany(x => x.Fills).WithOne().HasForeignKey(x => x.OrderId);
+        });
+        b.Entity<TradingFill>(e => {
+            e.ToTable("trading_fills"); e.Property(x => x.Id).ValueGeneratedNever();
+            // This first simulator only permits one full fill per order. Partial external
+            // fills require a separate exchange-trade key before a broker can be enabled.
+            e.HasIndex(x => x.OrderId).IsUnique();
+        });
+        foreach (var entity in b.Model.GetEntityTypes().Where(x => x.ClrType.Name.StartsWith("Trading")))
+        foreach (var property in entity.GetProperties().Where(x => x.ClrType == typeof(decimal) || x.ClrType == typeof(decimal?)))
+        { property.SetPrecision(28); property.SetScale(12); }
+    }
+}

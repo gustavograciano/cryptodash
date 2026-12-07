@@ -31,6 +31,8 @@ public static class DependencyInjection
                 opts.UseNpgsql(conn).UseSnakeCaseNamingConvention();
         });
         services.AddScoped<IAppDbContext>(sp => sp.GetRequiredService<AppDbContext>());
+        services.AddScoped<CryptoDash.Application.Trading.ITradingRepository, TradingRepository>();
+        services.AddSingleton<CryptoDash.Application.Trading.ITradingDatasetSource, CryptoDash.Infrastructure.External.Binance.BinanceDatasetSource>();
 
         services.AddMemoryCache();
         services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
@@ -73,6 +75,9 @@ public static class DependencyInjection
             .ConfigureHttpClient(c => { c.BaseAddress = new Uri(anthBase); c.Timeout = TimeSpan.FromSeconds(60); }),
             tentativas: 1, atrasoBase: TimeSpan.FromSeconds(5), timeoutTotal: TimeSpan.FromSeconds(150));
         services.AddScoped<ILlmDigestGenerator, AnthropicDigestGenerator>();
+
+        // Offline replay must not invoke market jobs or the paid digest generator.
+        if (config["Jobs:Enabled"]?.Equals("false", StringComparison.OrdinalIgnoreCase) == true) return services;
 
         services.AddQuartz(q =>
         {

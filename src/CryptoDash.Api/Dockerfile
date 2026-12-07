@@ -5,7 +5,7 @@ COPY src/CryptoDash.Domain/*.csproj src/CryptoDash.Domain/
 COPY src/CryptoDash.Application/*.csproj src/CryptoDash.Application/
 COPY src/CryptoDash.Infrastructure/*.csproj src/CryptoDash.Infrastructure/
 COPY src/CryptoDash.Api/*.csproj src/CryptoDash.Api/
-RUN dotnet restore CryptoDash.sln
+RUN dotnet restore src/CryptoDash.Api/CryptoDash.Api.csproj
 
 COPY . .
 RUN dotnet publish src/CryptoDash.Api/CryptoDash.Api.csproj -c Release -o /app/publish /p:UseAppHost=false

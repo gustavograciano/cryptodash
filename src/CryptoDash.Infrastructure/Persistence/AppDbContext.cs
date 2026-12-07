@@ -169,6 +169,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(u => u.PasswordHash).HasMaxLength(255).IsRequired();
         });
 
+        TradingMapping.Configure(b);
         base.OnModelCreating(b);
     }
 
