@@ -139,6 +139,10 @@ public sealed class AiPaperTests
         root["knowledge"]!["Sources"]=JsonSerializer.SerializeToNode(new[]{new OfficeNewsSource("bitcoin-core","Bitcoin Core","https://bitcoincore.org/en/rss.xml","Ready",Now,Now,0)});run.ContextJson=root.ToJsonString();
         var explanation=AiPaperExplanation.From(run);Assert.Contains(explanation.AuditWarnings,w=>w.Contains("não significa indisponibilidade"));
     }
+    [Fact] public void Hold_explanation_reports_actual_analysis_citations_even_when_no_order_proposal_references_are_required() {
+        var (run,_)=Run();var turns=OfficeAgentService.Turns(run).ToArray();turns[1]=turns[1] with{PaperProposal=new("HOLD",[],[])};run.TurnsJson=JsonSerializer.Serialize(turns);
+        var explanation=AiPaperExplanation.From(run);Assert.Equal("HOLD",explanation.Action);Assert.Equal("n",Assert.Single(explanation.FinalEvidenceIds));Assert.Single(explanation.FinalMemoryIds);
+    }
     [Fact] public async Task Intent_and_reservation_commit_once_and_stale_account_cannot_overwrite_pause() {
         using var fixture=new TestDb(); var db=fixture.Db; var clock=new Clock();
         db.Users.Add(new User{Id=1,Email="atomic@fixture",PasswordHash="fixture"}); db.Add(AiPaperPolicy.Dataset(clock.GetUtcNow()));

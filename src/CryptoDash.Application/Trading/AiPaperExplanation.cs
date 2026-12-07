@@ -36,7 +36,7 @@ public record AiPaperExplanation(Guid RunId, long CreatedAt, long? CompletedAt, 
             warnings.Add($"{source.Name}: consulta respondeu, mas não havia itens na janela selecionada. Isso não significa indisponibilidade da fonte.");
         return new(run.Id, run.CreatedAt, run.CompletedAt, run.State, OfficeAgentService.Dto(run).State,
             final?.PaperProposal?.Action ?? "HOLD", turns.LastOrDefault(t => t.AgentId == "aegis")?.PaperProposal?.RiskStance ?? "Veto",
-            final?.Analysis, final?.PaperProposal?.EvidenceIds ?? [], final?.PaperProposal?.MemoryIds ?? [],
+            final?.Analysis, final?.Analysis?.Evidence.Select(q => q.EvidenceId).Distinct().ToArray() ?? [], final?.Analysis?.MemoryIds ?? [],
             newsUses.Distinct().ToArray(), memoryUses.DistinctBy(m => (m.AgentId, m.Case.Id)).ToArray(), knowledge.Items, knowledge.Sources, warnings.Distinct().ToArray());
     }
 }
