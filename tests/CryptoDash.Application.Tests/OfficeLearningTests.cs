@@ -110,7 +110,7 @@ public sealed class OfficeLearningTests
                 Assert.NotNull(request.Headers.IfModifiedSince); NotModified++;
                 return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotModified));
             }
-            var body = new StringContent($"<rss><channel><item><title>Official update</title><link>https://{request.RequestUri!.Host}/test</link><pubDate>Mon, 07 Dec 2026 11:00:00 GMT</pubDate><description>Bounded source excerpt</description></item></channel></rss>");
+            var body = new StringContent($"<rss><channel><item><title>Bitcoin market update</title><link>https://{request.RequestUri!.Host}/test</link><pubDate>Mon, 07 Dec 2026 11:00:00 GMT</pubDate><description>Bounded source excerpt</description></item></channel></rss>");
             body.Headers.LastModified = DateTimeOffset.FromUnixTimeMilliseconds(Now - 1000);
             var response = new HttpResponseMessage(HttpStatusCode.OK) { Content = body };
             response.Headers.ETag = new EntityTagHeaderValue("\"fixture\""); return Task.FromResult(response);
@@ -120,9 +120,9 @@ public sealed class OfficeLearningTests
     {
         using var db = new TestDb(); var clock = new Clock(); var handler = new ConditionalFeed();
         OfficeKnowledge Service() => new(new HttpClient(handler), db.NewContext(), new() { Enabled = true }, new(clock));
-        await Service().RefreshAsync(default); var before = await Service().GetAsync(default); Assert.Equal(4, before.Items.Count);
+        await Service().RefreshAsync(default); var before = await Service().GetAsync(default); Assert.Equal(OfficeKnowledge.Feeds.Length, before.Items.Count);
         clock.Value += 120001; await Service().RefreshAsync(default); var after = await Service().GetAsync(default);
-        Assert.Equal(4, handler.NotModified); Assert.Equal(before.Items.Select(i => i.Id).Order(), after.Items.Select(i => i.Id).Order());
+        Assert.Equal(OfficeKnowledge.Feeds.Length, handler.NotModified); Assert.Equal(before.Items.Select(i => i.Id).Order(), after.Items.Select(i => i.Id).Order());
         Assert.All(after.Items, item => Assert.Equal(clock.Value, item.FetchedAt)); Assert.All(after.Sources, s => Assert.Equal("Ready", s.State));
     }
     private sealed class AnalysingModel : IOfficeAgentModel {
@@ -163,11 +163,11 @@ public sealed class OfficeLearningTests
         using var db = new TestDb(); db.Db.Users.Add(new User { Id = 1, Email = "news@quant.local", PasswordHash = "fixture" }); await db.Db.SaveChangesAsync();
         var trading = new TradingService(new TradingRepository(db.NewContext()), new BinanceDatasetSource());
         var wallet = (await trading.CreateAsync(1, new(), default)).Summary.WalletId; await trading.ReplayAsync(1, wallet, 60, default);
-        var news = new NewsFeed(); var store = new OfficeAgentStore(db.NewContext());
+        var news = new NewsFeed(); var store = new OfficeAgentStore(db.NewContext()); var clock = new Clock();
         var service = new OfficeAgentService(store, new NoModel(), new() { Enabled = true, ApiKey = "fixture", DailyBudgetUsd = 5 }, trading,
-            new PublishedResearchStudy(), new(new Clock()), knowledge: news, learning: new Learning());
+            new PublishedResearchStudy(), new(clock), knowledge: news, learning: new Learning());
         var first = await service.RequestAsync(1, wallet, default);
-        news.Snapshot = News(Now + 120000); Assert.Equal(first.Id, (await service.RequestAsync(1, wallet, default)).Id);
+        clock.Value += 120000; news.Snapshot = News(clock.Value) with { ObservedAt = clock.Value }; Assert.Equal(first.Id, (await service.RequestAsync(1, wallet, default)).Id);
         news.Snapshot = news.Snapshot with { Items = [news.Snapshot.Items[0] with { Id = "new-publication" }] };
         Assert.NotEqual(first.Id, (await service.RequestAsync(1, wallet, default)).Id);
         Assert.Empty(await store.CallsAsync(1, OfficeAgentPolicy.Day(Now), default));

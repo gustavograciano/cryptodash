@@ -33,8 +33,8 @@ export interface CrewRun {
 }
 export interface Knowledge {
   enabled: boolean; observedAt: number; pollSeconds: number; freshnessSeconds: number;
-  sources: { id: string; name: string; url: string; state: string; checkedAt: number | null; succeededAt: number | null; availableItems: number }[];
-  items: { id: string; sourceId: string; title: string; url: string; publishedAt: number; fetchedAt: number; expiresAt: number; excerpt?: string }[];
+  sources: { id: string; name: string; url: string; state: string; checkedAt: number | null; succeededAt: number | null; availableItems: number; kind?: string }[];
+  items: { id: string; sourceId: string; title: string; url: string; publishedAt: number; fetchedAt: number; expiresAt: number; excerpt?: string; kind?: string; topics?: string[] }[];
 }
 export interface CrewSnapshot {
   state: string; reason: string; enabled: boolean; credentialsPresent: boolean;

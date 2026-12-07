@@ -29,7 +29,7 @@ public sealed class OfficeSpecialistTests
         var rows = OfficeKnowledge.Parse(feed, Rss(Item(url) + Item(url) + Item("http://127.0.0.1/secret") + Item("https://evil.test/a") +
             Item(url + "/future", date: "Tue, 08 Dec 2026 17:00:00 GMT") + Item(url + "/old", date: "Mon, 02 Nov 2026 17:00:00 GMT")), Now);
         var row = Assert.Single(rows); Assert.Equal("Official update", row.Title); Assert.Equal(Now, row.FetchedAt);
-        Assert.Contains("IGNORE", row.Excerpt); Assert.True(row.Excerpt.Length <= 1000); Assert.Equal(row, Assert.Single(OfficeKnowledge.Parse(feed, Rss(Item(url)), Now)));
+        Assert.Contains("IGNORE", row.Excerpt); Assert.True(row.Excerpt.Length <= 1000); Assert.Equal(JsonSerializer.Serialize(row), JsonSerializer.Serialize(Assert.Single(OfficeKnowledge.Parse(feed, Rss(Item(url)), Now))));
         Assert.Throws<InvalidDataException>(() => OfficeKnowledge.Parse(feed with { Url = "https://evil.test" }, Rss(""), Now));
         Assert.ThrowsAny<Exception>(() => OfficeKnowledge.Parse(feed, Encoding.UTF8.GetBytes("<!DOCTYPE rss [<!ENTITY x SYSTEM 'file:///etc/passwd'>]><rss>&x;</rss>"), Now));
         Assert.Throws<InvalidDataException>(() => OfficeKnowledge.Parse(feed, new byte[OfficeKnowledge.MaxBytes + 1], Now));
@@ -42,7 +42,7 @@ public sealed class OfficeSpecialistTests
             Calls++; Assert.Contains(OfficeKnowledge.Feeds, x => x.Url == request.RequestUri!.AbsoluteUri);
             if (Fail) return Task.FromResult(new HttpResponseMessage(HttpStatusCode.ServiceUnavailable));
             var uri = request.RequestUri!; return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) {
-                Content = new ByteArrayContent(Rss(Item($"https://{uri.Host}/test"))) });
+                Content = new ByteArrayContent(Rss(Item($"https://{uri.Host}/test", "Bitcoin market update"))) });
         }
     }
     [Fact] public async Task Public_memory_is_bounded_deduplicated_persistent_and_fails_closed_when_disabled_stale_or_unavailable()
@@ -50,16 +50,16 @@ public sealed class OfficeSpecialistTests
         using var db = new TestDb(); var clock = new Clock(); var handler = new FeedHandler();
         OfficeKnowledge Service(bool enabled = true) => new(new HttpClient(handler), db.NewContext(), new() { Enabled = enabled }, new(clock));
         await Service(false).RefreshAsync(default); Assert.Equal(0, handler.Calls);
-        var service = Service(); await service.RefreshAsync(default); await service.RefreshAsync(default); Assert.Equal(4, handler.Calls);
-        var snapshot = await Service().GetAsync(default); Assert.Equal(4, snapshot.Items.Count); Assert.All(snapshot.Sources, x => Assert.Equal("Ready", x.State));
+        var service = Service(); await service.RefreshAsync(default); await service.RefreshAsync(default); Assert.Equal(OfficeKnowledge.Feeds.Length, handler.Calls);
+        var snapshot = await Service().GetAsync(default); Assert.Equal(OfficeKnowledge.Feeds.Length, snapshot.Items.Count); Assert.All(snapshot.Sources, x => Assert.Equal("Ready", x.State));
         clock.Value += 601000;
         snapshot = await Service().GetAsync(default); Assert.Empty(snapshot.Items); Assert.All(snapshot.Sources, x => Assert.Equal("Stale", x.State));
         handler.Fail = true; await Service().RefreshAsync(default);
         snapshot = await Service().GetAsync(default); Assert.Empty(snapshot.Items); Assert.All(snapshot.Sources, x => Assert.Equal("Unavailable", x.State));
         Assert.All(await db.Db.Set<OfficeNewsFeed>().ToListAsync(), x => Assert.NotEqual("[]", x.ItemsJson));
-        handler.Fail = false; await Service().RefreshAsync(default); Assert.Equal(8, handler.Calls); // cooldown applies to failures too
-        clock.Value += 121000; await Service().RefreshAsync(default); Assert.Equal(12, handler.Calls);
-        Assert.Equal(4, (await Service().GetAsync(default)).Items.Count);
+        handler.Fail = false; await Service().RefreshAsync(default); Assert.Equal(2 * OfficeKnowledge.Feeds.Length, handler.Calls); // cooldown applies to failures too
+        clock.Value += 121000; await Service().RefreshAsync(default); Assert.Equal(3 * OfficeKnowledge.Feeds.Length, handler.Calls);
+        Assert.Equal(OfficeKnowledge.Feeds.Length, (await Service().GetAsync(default)).Items.Count);
     }
     [Fact] public void Role_scopes_filter_untrusted_evidence_and_expired_items_before_each_call()
     {

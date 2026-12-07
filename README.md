@@ -121,3 +121,5 @@ Equipe especializada, fontes de notícias e consultas antes dos pareceres: [incr
 Análise própria, memória dos especialistas e revisão prospectiva: [analysis-v1](docs/quant/OFFICE-LEARNING.md).
 
 Paper IA com notícias, memória e cenário BTC/BRL de R$ 1.500: [contrato do experimento](docs/quant/ai-paper.md). Dinheiro real continua desabilitado.
+
+Fontes públicas de Bitcoin e cripto, seleção e atribuição: [cobertura do escritório](docs/quant/CRYPTO-NEWS.md).

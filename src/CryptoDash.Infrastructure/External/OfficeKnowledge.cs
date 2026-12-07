@@ -14,12 +14,16 @@ namespace CryptoDash.Infrastructure.External;
 
 public sealed class OfficeKnowledge(HttpClient http, AppDbContext db, OfficeKnowledgeOptions options, OfficeAgentClock clock) : IOfficeKnowledge
 {
-    public record Feed(string Id, string Name, string Url);
+    public record Feed(string Id, string Name, string Url, string Kind = "Official");
     public static readonly Feed[] Feeds = [
         new("fed", "Federal Reserve · comunicados", "https://www.federalreserve.gov/feeds/press_all.xml"),
         new("sec", "SEC · comunicados", "https://www.sec.gov/news/pressreleases.rss"),
         new("bitcoin-core", "Bitcoin Core · publicações", "https://bitcoincore.org/en/rss.xml"),
-        new("coinbase-status", "Coinbase · incidentes e manutenção", "https://status.coinbase.com/history.atom")];
+        new("coinbase-status", "Coinbase · incidentes e manutenção", "https://status.coinbase.com/history.atom"),
+        new("coindesk", "CoinDesk · Bitcoin e mercado cripto", "https://www.coindesk.com/arc/outboundfeeds/rss/", "Editorial"),
+        new("cointelegraph", "Cointelegraph · notícias cripto", "https://cointelegraph.com/rss", "Editorial"),
+        new("decrypt", "Decrypt · notícias cripto", "https://decrypt.co/feed", "Editorial"),
+        new("bitcoin-magazine", "Bitcoin Magazine · Bitcoin", "https://bitcoinmagazine.com/feed", "Editorial")];
     public const int MaxBytes = 1024 * 1024;
     public const long RetentionMs = 7 * 24 * 60 * 60 * 1000L;
     public async Task<OfficeKnowledgeSnapshot> GetAsync(CancellationToken ct)
@@ -31,7 +35,7 @@ public sealed class OfficeKnowledge(HttpClient http, AppDbContext db, OfficeKnow
             var row = rows.SingleOrDefault(x => x.Id == feed.Id);
             var state = row is null ? "NeverFetched" : row.State == "Ready" && now - row.CheckedAt > 600000 ? "Stale" : row.State;
             var available = state == "Ready" ? Read(row!.ItemsJson).Where(x => x.ExpiresAt > now && x.PublishedAt <= now && x.FetchedAt + 600000 >= now).ToList() : [];
-            sources.Add(new(feed.Id, feed.Name, feed.Url, state, row?.CheckedAt, row?.SucceededAt, available.Count));
+            sources.Add(new(feed.Id, feed.Name, feed.Url, state, row?.CheckedAt, row?.SucceededAt, available.Count, feed.Kind));
             items.AddRange(available);
         }
         return new(true, now, 120, 600, sources, items.OrderByDescending(x => x.PublishedAt).ToList());
@@ -96,15 +100,23 @@ public sealed class OfficeKnowledge(HttpClient http, AppDbContext db, OfficeKnow
             var date = Value("pubDate"); if (date == "") date = Value("updated");
             if (!DateTimeOffset.TryParse(date, CultureInfo.InvariantCulture, DateTimeStyles.AllowWhiteSpaces, out var published)) continue;
             var at = published.ToUnixTimeMilliseconds(); if (at > now || at + RetentionMs <= now) continue;
-            var canonical = new UriBuilder(uri) { Fragment = "" }.Uri.AbsoluteUri;
+            var query = uri.Query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries)
+                .Where(part => { var key = Uri.UnescapeDataString(part.Split('=')[0]);
+                    return !key.StartsWith("utm_", StringComparison.OrdinalIgnoreCase) && !new[] { "fbclid", "gclid" }.Contains(key, StringComparer.OrdinalIgnoreCase); });
+            var canonical = new UriBuilder(uri) { Fragment = "", Query = string.Join('&', query.Order(StringComparer.Ordinal)) }.Uri.AbsoluteUri;
             var rawExcerpt = Value("description"); if (rawExcerpt == "") rawExcerpt = Value("content");
             rawExcerpt = rawExcerpt[..Math.Min(rawExcerpt.Length, 12000)];
             rawExcerpt = System.Text.RegularExpressions.Regex.Replace(rawExcerpt, "<[^>]*>", " ", System.Text.RegularExpressions.RegexOptions.NonBacktracking);
             var excerpt = WebUtility.HtmlDecode(rawExcerpt);
             excerpt = string.Join(' ', new string(excerpt.Where(c => !char.IsControl(c) || char.IsWhiteSpace(c)).ToArray()).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
             excerpt = string.Join(' ', excerpt.Split(' ').Take(150)); if (excerpt.Length > 1000) excerpt = excerpt[..1000];
+            if (!OfficeCryptoNews.RelevantEditorial(feed.Id, title, excerpt, item.Elements().Where(x => x.Name.LocalName == "category").Select(x => x.Value))) continue;
+            // Editorial reports are shorter, dated context. No article-body downloads.
+            if (feed.Kind == "Editorial") { excerpt = string.Join(' ', excerpt.Split(' ').Take(90)); if (excerpt.Length > 600) excerpt = excerpt[..600]; }
+            var retention = feed.Kind == "Editorial" ? OfficeCryptoNews.EditorialRetentionMs : RetentionMs;
+            if (at + retention <= now) continue;
             var id = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"{feed.Id}/{canonical}/{at}/{title}/{excerpt}")))[..24];
-            result.Add(new(id, feed.Id, title, canonical, at, now, at + RetentionMs, excerpt));
+            result.Add(new(id, feed.Id, title, canonical, at, now, at + retention, excerpt, feed.Kind, OfficeCryptoNews.Topics(feed.Id, title, excerpt)));
         }
         return result.DistinctBy(x => x.Url).OrderByDescending(x => x.PublishedAt).Take(16).ToList();
     }

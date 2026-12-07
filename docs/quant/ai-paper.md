@@ -43,3 +43,5 @@ A auditoria detecta contradições operacionais específicas: descrever recupera
 No contexto pago do mandato IA, o conteúdo dos casos fica em HistoricalAnalysis, com escopo histórico explícito; IDs atuais continuam verificáveis e o diário original não muda. Nova e Lyra recebem mandatos de hipótese condicional no experimento, sem alegar cruzamento SMA ou banda calculada. As carteiras clássicas mantêm seus perfis e regras.
 
 A janela foi estendida durante o acompanhamento e os filtros/prompt foram corrigidos no decorrer dele. O resultado é observação operacional de uma versão em evolução, não comparação controlada de estratégia imutável. Vinte e quatro horas não bastam para validar rentabilidade. A primeira revisão de memória exige o fechamento futuro de referência e mais vinte e quatro candles; pode ocorrer depois do fim da carteira.
+
+Cobertura pública ampliada, roteamento e limites de contexto: [Bitcoin e cripto](CRYPTO-NEWS.md). A ampliação mantém a janela e o teto financeiro existentes.

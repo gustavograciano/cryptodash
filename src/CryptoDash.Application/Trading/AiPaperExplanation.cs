@@ -3,7 +3,7 @@ using CryptoDash.Domain.Entities;
 
 namespace CryptoDash.Application.Trading;
 
-public record AiPaperNewsUse(string AgentId, string SourceId, string Title, string Url, long PublishedAt, string Quote);
+public record AiPaperNewsUse(string AgentId, string SourceId, string Title, string Url, long PublishedAt, string Quote, string Kind = "Official", string[]? Topics = null);
 public record AiPaperMemoryUse(string AgentId, OfficeMemory Case);
 public record AiPaperExplanation(Guid RunId, long CreatedAt, long? CompletedAt, string RecordedState, string ReviewState,
     string Action, string RiskStance, OfficeAnalysis? FinalAnalysis, string[] FinalEvidenceIds, string[] FinalMemoryIds,
@@ -23,7 +23,7 @@ public record AiPaperExplanation(Guid RunId, long CreatedAt, long? CompletedAt, 
             if (issue != "") warnings.Add($"{turn.AgentId}: {issue}");
             foreach (var q in turn.Analysis?.Evidence ?? []) {
                 var item = knowledge.Items.SingleOrDefault(n => n.Id == q.EvidenceId);
-                if (item is not null) newsUses.Add(new(turn.AgentId, item.SourceId, item.Title, item.Url, item.PublishedAt, q.Quote));
+                if (item is not null) newsUses.Add(new(turn.AgentId, item.SourceId, item.Title, item.Url, item.PublishedAt, q.Quote, item.Kind, item.Topics));
             }
             foreach (var id in turn.Analysis?.MemoryIds ?? []) {
                 var item = memories.SingleOrDefault(m => m.Id.ToString() == id && m.AgentId == turn.AgentId);

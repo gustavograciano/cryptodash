@@ -4,8 +4,8 @@ using System.Text.Json.Nodes;
 namespace CryptoDash.Application.Trading;
 
 public record OfficeSpecialty(string Mandate, string Boundary, string[] Consults, string[] Sources);
-public record OfficeNewsItem(string Id, string SourceId, string Title, string Url, long PublishedAt, long FetchedAt, long ExpiresAt, string Excerpt = "");
-public record OfficeNewsSource(string Id, string Name, string Url, string State, long? CheckedAt, long? SucceededAt, int AvailableItems);
+public record OfficeNewsItem(string Id, string SourceId, string Title, string Url, long PublishedAt, long FetchedAt, long ExpiresAt, string Excerpt = "", string Kind = "Official", string[]? Topics = null);
+public record OfficeNewsSource(string Id, string Name, string Url, string State, long? CheckedAt, long? SucceededAt, int AvailableItems, string Kind = "Official");
 public record OfficeKnowledgeSnapshot(bool Enabled, long ObservedAt, int PollSeconds, int FreshnessSeconds,
     IReadOnlyList<OfficeNewsSource> Sources, IReadOnlyList<OfficeNewsItem> Items)
 {
@@ -56,8 +56,9 @@ public static class OfficeSpecialists
         "aegis" => "Que controles de risco devo revisar antes do meu parecer?",
         _ => ""
     };
-    public static OfficeSpecialty Profile(string agent, bool paperExperiment) {
+    public static OfficeSpecialty Profile(string agent, bool paperExperiment, bool expandedNews = false) {
         var profile = Profiles[agent];
+        if (expandedNews) profile = OfficeCryptoNews.ExpandProfile(agent, profile);
         if (!paperExperiment) return profile;
         return agent switch {
             "nova" => profile with { Mandate = "Questionar, de forma condicional, se as notícias e lições históricas sustentam uma hipótese de persistência ou tendência para BTC.",
@@ -104,12 +105,15 @@ public static class OfficeSpecialists
         RecommendationCodes(agent, context).Any(code => Recommendations[code] == text);
     public static string ForCall(string context, string agent, bool allowConsultation, long now, IEnumerable<string>? consulted = null)
     {
-        var root = JsonNode.Parse(context)!.AsObject(); var p = Profile(agent, AiPaperDecisionPolicy.Enabled(context));
+        var root = JsonNode.Parse(context)!.AsObject();
+        var expanded = root["newsProtocol"]?.GetValue<string>() == OfficeCryptoNews.Version;
+        var p = Profile(agent, AiPaperDecisionPolicy.Enabled(context), expanded);
         root["specialty"] = JsonSerializer.SerializeToNode(p);
         root["consultationTargets"] = JsonSerializer.SerializeToNode(allowConsultation ? p.Consults.Except(consulted ?? []).ToArray() : []);
         root["callObservedAt"] = now;
         if (root["knowledge"] is JsonObject knowledge && knowledge["Items"] is JsonArray items) {
-            knowledge["Items"] = new JsonArray(items.Where(x => x is not null &&
+            if (expanded) knowledge["Items"] = JsonSerializer.SerializeToNode(OfficeCryptoNews.Select(items.Deserialize<OfficeNewsItem[]>() ?? [], now, agent, p.Sources));
+            else knowledge["Items"] = new JsonArray(items.Where(x => x is not null &&
                 p.Sources.Contains(x["SourceId"]!.GetValue<string>()) && x["ExpiresAt"]!.GetValue<long>() > now && x["FetchedAt"]!.GetValue<long>() + 600000 >= now)
                 .GroupBy(x => x!["SourceId"]!.GetValue<string>()).SelectMany(g => g.Take(2)).Select(x => x!.DeepClone()).ToArray());
         }
