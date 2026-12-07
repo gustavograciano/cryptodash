@@ -1,0 +1,17 @@
+{
+  "source": "controlled-loopback-matching-engine",
+  "provider": "Npgsql",
+  "signedRequests": 66,
+  "acceptedResponseLostAndProcessRestart": "passed",
+  "noDuplicatePost": "passed",
+  "partialFillCancel": "passed",
+  "stopAndTargetAcceptedThenCanceled": "passed",
+  "pausePreservesExit": "passed",
+  "pauseSurvivesRestart": "passed",
+  "independentLedger": "passed",
+  "exchangeRejection": "passed",
+  "externalBalanceMismatch": "passed",
+  "authIsolation": "passed",
+  "realMoneyEnabled": false,
+  "riskEvidenceSurvivesRestart": "passed"
+}

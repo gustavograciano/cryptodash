@@ -48,6 +48,21 @@ public static class DependencyInjection
             tentativas: 2, atrasoBase: TimeSpan.FromSeconds(2), timeoutTotal: TimeSpan.FromSeconds(45));
         services.AddHostedService<BinancePaperWorker>();
 
+        var testnet = new CryptoDash.Application.Trading.SpotTestnetOptions();
+        config.GetSection("BinanceSpotTestnet").Bind(testnet);
+        CryptoDash.Application.Trading.SpotTestnetRules.ValidateOptions(testnet);
+        services.AddSingleton(testnet);
+        // Signed query strings must never enter HttpClient's automatic URL logs.
+        // Mutating requests have no retry policy and redirects are prohibited.
+        services.AddHttpClient("BinanceSpotTestnet", c => c.Timeout = TimeSpan.FromSeconds(15))
+            .RemoveAllLoggers()
+            .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false, PooledConnectionLifetime = TimeSpan.FromMinutes(5) });
+        services.AddSingleton<CryptoDash.Infrastructure.External.Binance.BinanceSpotTestnetClient>(sp => new(
+            sp.GetRequiredService<IHttpClientFactory>().CreateClient("BinanceSpotTestnet"), testnet));
+        services.AddSingleton<CryptoDash.Application.Trading.ISpotTestnetClient>(sp => sp.GetRequiredService<CryptoDash.Infrastructure.External.Binance.BinanceSpotTestnetClient>());
+        services.AddScoped<CryptoDash.Application.Trading.ISpotTestnetRepository, SpotTestnetRepository>();
+        services.AddHostedService<BinanceSpotTestnetWorker>();
+
         services.AddMemoryCache();
         services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
 

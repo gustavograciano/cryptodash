@@ -11,6 +11,8 @@ dist/
 .env
 .env.local
 .env.production
+.env.*.local
+*testnet*.env
 *.db
 *.db-shm
 *.db-wal

@@ -170,6 +170,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         });
 
         TradingMapping.Configure(b);
+        SpotTestnetMapping.Configure(b);
         base.OnModelCreating(b);
     }
 

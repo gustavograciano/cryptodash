@@ -2,7 +2,9 @@
 
 Dashboard pessoal de portfolio de criptomoedas. Reúne em uma única tela: estado do portfolio, contexto de mercado, sinais técnicos objetivos e resumo de notícias gerado por IA.
 
-> Single-user, projeto pessoal/portfólio. Não executa ordens. Não armazena chaves de exchange. Não dá conselho de investimento.
+> Single-user, projeto pessoal/portfólio. A mesa quantitativa oferece replay e paper contínuo; o adaptador de ordens é exclusivo da **Spot Testnet**, desabilitado por padrão. Dinheiro real continua bloqueado. Credenciais de teste ficam somente no ambiente do backend, fora do banco/Git/frontend. Não dá conselho de investimento.
+
+Mesa: [replay](docs/quant/README.md), [paper contínuo](docs/quant/PAPER-TRADING.md) e [adaptador Spot Testnet, testes e credenciais pendentes](docs/quant/SPOT-TESTNET.md).
 
 ## Stack
 

@@ -52,6 +52,7 @@ export default function TradingPage({ view = 'desk' }: { view?: 'desk' | 'lab' |
         <NavLink end to={`/trading${suffix}`}>Mesa de operações</NavLink>
         <NavLink to={`/trading/lab${suffix}`}>Laboratório de estratégias</NavLink>
         <NavLink to={`/trading/performance${suffix}`}>Desempenho</NavLink>
+        <NavLink to="/trading/testnet">Binance Spot Testnet</NavLink>
         <Link to="/portfolio">Carteira pessoal</Link>
       </nav><div className="quant-sidebar-note">Binance Spot<p>Decisão e risco determinísticos</p><p>IA: 0 chamadas na mesa</p></div>
     </aside>

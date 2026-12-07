@@ -23,7 +23,9 @@ jobs:
       - run: dotnet test CryptoDash.sln
       - run: python scripts/verify-quant.py
       - run: dotnet build tests/CryptoDash.PaperHarness/CryptoDash.PaperHarness.csproj
+      - run: dotnet build tests/CryptoDash.SpotProbe/CryptoDash.SpotProbe.csproj
       - run: python scripts/verify-paper.py
+      - run: python scripts/verify-testnet.py
       - run: npm ci
         working-directory: frontend
       - run: npm test

@@ -1,5 +1,15 @@
 # Continuidade — 07/12/2026
 
+## Incremento 3 — adaptador Spot Testnet
+
+Base `3566f8d`. Adaptador com host Testnet fixo, HMAC, metadados atuais, intenções duráveis, Unknown sem reenvio, consulta/cancelamento, fills parciais e deduplicação REST/stream, comissões por ativo, conciliação externa e pausa. Tabelas e sessão independentes de paper/replay. UI `/trading/testnet`, perfil Docker isolado e runner público/autenticado preparado. Produção não pode ser habilitada.
+
+157 testes .NET, 18 frontend e build aprovados; regressões replay/paper preservadas. Aceite HTTP com processo real passou em SQLite/PostgreSQL, incluindo aceite/resposta perdida/restart sem repetir POST, parcial/cancelamento, proteções, pausa, rejeição e divergência. Migração aditiva preserva o livro paper restaurado do backup. Probe público da Testnet passou.
+
+Gustavo informou que ainda não possui credenciais. **Aceite autenticado e transporte User Data Stream na Binance não foram executados.** Não confundir relatórios de matching engine controlado com ordens enviadas ao fornecedor. Chaves HMAC exclusivas Testnet devem ser configuradas fora do Git; nunca pedir os valores no chat. Passos e comandos em `SPOT-TESTNET.md`.
+
+Este incremento usa ordens explícitas de teste, sem promoção automática das estratégias paper. Sem OCO/proteção automática da entrada; posição sem stop confirmado bloqueia compras adicionais acima do mínimo notional. Pendências e limites completos no documento. As notas abaixo são históricas.
+
 ## Incremento 2 — stream e paper contínuo
 
 Base `12982ca`; agora há worker público REST/WebSocket, relógio paper calibrado, backfill paginado e candles indexados, duas carteiras iniciadas juntas, execução em preço observado, evidência bruta por decisão/fill, UI de saúde e perfil Docker persistente. Dinheiro real continua desabilitado: não foi implementado adaptador de ordens.

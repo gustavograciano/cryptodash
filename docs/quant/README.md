@@ -2,6 +2,8 @@
 
 O incremento 2 adiciona [stream público e paper contínuo](PAPER-TRADING.md), com reconexão e reinício verificados. Este documento preserva os comandos e a evidência do replay original.
 
+O incremento 3 adiciona [adaptador exclusivo da Spot Testnet](SPOT-TESTNET.md), com aceite controlado e integração pública verificados; ordens autenticadas no fornecedor dependem de credenciais de teste. Dinheiro real permanece bloqueado.
+
 A primeira fatia é uma demonstração rastreável de replay histórico, com saldo virtual e sem chaves de negociação ou chamadas pagas de IA. A carteira pessoal, seus serviços e seu digest continuam separados.
 
 Leia a [auditoria por fluxo](AUDITORIA.md), a [análise da Day Trader Skill](DAY-TRADER-REVIEW.md) e o [estado de continuidade](CONTINUIDADE.md).

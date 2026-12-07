@@ -1,0 +1,17 @@
+# Isolated demo project; no production exchange URL or live switch is available.
+services:
+  quant-db:
+    restart: unless-stopped
+  quant-api:
+    restart: unless-stopped
+    environment:
+      BinanceSpotTestnet__Enabled: "true"
+      BinanceSpotTestnet__ApiKey: "${BinanceSpotTestnet__ApiKey:?Configure an exclusive Spot Testnet key}"
+      BinanceSpotTestnet__ApiSecret: "${BinanceSpotTestnet__ApiSecret:?Configure an exclusive Spot Testnet secret}"
+      BinanceSpotTestnet__OwnerUserId: "1"
+      BinanceSpotTestnet__LiveEnabled: "false"
+      PaperTrading__Enabled: "false"
+      Jobs__Enabled: "false"
+      Anthropic__ApiKey: ""
+  quant-ui:
+    restart: unless-stopped

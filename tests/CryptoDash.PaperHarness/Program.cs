@@ -7,6 +7,9 @@ using CryptoDash.Application;
 using CryptoDash.Domain.Entities;
 using CryptoDash.Infrastructure;
 using CryptoDash.Infrastructure.Persistence;
+using CryptoDash.Application.Trading;
+using CryptoDash.Infrastructure.External.Binance;
+using CryptoDash.Infrastructure.Jobs;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -19,8 +22,20 @@ if (!builder.Environment.IsEnvironment("Testing") ||
     !listener.IsLoopback || listener.Scheme != "http" || (builder.Configuration["ASPNETCORE_URLS"] ?? "").Contains(';'))
     throw new InvalidOperationException("The acceptance host requires Testing and loopback-only endpoints.");
 builder.Logging.SetMinimumLevel(LogLevel.Warning);
+var spotFixture = builder.Configuration["SPOT_TEST_FIXTURE_URL"];
+if (spotFixture is null) builder.Configuration["BinanceSpotTestnet:Enabled"] = "false";
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+if (spotFixture is not null)
+{
+    if (!Uri.TryCreate(spotFixture, UriKind.Absolute, out var fixture) || !fixture.IsLoopback || fixture.Scheme != "http" ||
+        fixture.AbsolutePath != "/" || fixture.Query.Length != 0 || fixture.UserInfo.Length != 0 ||
+        builder.Configuration["BinanceSpotTestnet:ApiKey"] != "fixture-testnet-key" || builder.Configuration["BinanceSpotTestnet:ApiSecret"] != "fixture-testnet-secret")
+        throw new InvalidOperationException("Spot fixture requires loopback and hardcoded fixture credentials, never real keys.");
+    var spotWorker = builder.Services.Single(d => d.ServiceType == typeof(IHostedService) && d.ImplementationType == typeof(BinanceSpotTestnetWorker));
+    builder.Services.Remove(spotWorker); // No authenticated external WebSocket from a controlled fixture.
+    builder.Services.AddSingleton<BinanceSpotTestnetClient>(sp => new(new HttpClient(new FixtureForwarder(fixture)) { Timeout = TimeSpan.FromSeconds(5) }, sp.GetRequiredService<SpotTestnetOptions>()));
+}
 builder.Services.AddSingleton<TimeProvider>(new FileClock(builder.Configuration["PAPER_TEST_CLOCK_FILE"]!));
 builder.Services.AddAuthentication("Fixture").AddScheme<AuthenticationSchemeOptions, FixtureAuthentication>("Fixture", _ => { });
 builder.Services.AddAuthorization();
@@ -43,6 +58,15 @@ sealed class FileClock(string file) : TimeProvider
         using var stream = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
         using var reader = new StreamReader(stream);
         return DateTimeOffset.FromUnixTimeMilliseconds(long.Parse(reader.ReadToEnd(), CultureInfo.InvariantCulture));
+    }
+}
+sealed class FixtureForwarder(Uri endpoint) : DelegatingHandler(new SocketsHttpHandler { AllowAutoRedirect = false })
+{
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+    {
+        if (request.RequestUri?.Host != "testnet.binance.vision") throw new InvalidOperationException("Unexpected adapter target.");
+        request.RequestUri = new Uri(endpoint, request.RequestUri.PathAndQuery);
+        return base.SendAsync(request, ct);
     }
 }
 sealed class FixtureAuthentication(IOptionsMonitor<AuthenticationSchemeOptions> options, ILoggerFactory logger, UrlEncoder encoder)
