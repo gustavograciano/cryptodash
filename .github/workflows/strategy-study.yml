@@ -1,0 +1,40 @@
+name: Strategy development study
+on:
+  push:
+    paths:
+      - 'research/strategy-study/**'
+      - '.github/workflows/strategy-study.yml'
+  pull_request:
+    paths:
+      - 'research/strategy-study/**'
+      - '.github/workflows/strategy-study.yml'
+permissions:
+  contents: read
+jobs:
+  offline-development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OfficeAgents__Enabled: 'false'
+      OfficeKnowledge__Enabled: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r research/strategy-study/requirements.txt
+      - run: python -I -m unittest discover -s research/strategy-study/tests -v
+      - name: Validate the published protocol and original snapshot
+        run: >-
+          python -I -c "import sys; sys.path.insert(0, 'research/strategy-study/scripts');
+          from common import boundary, check_freeze, verify_legacy;
+          boundary(); print(check_freeze()); print(verify_legacy())"
+      - name: Replay guide on development only
+        if: hashFiles('research/strategy-study/results/dev-v2/report.json') != ''
+        run: python -I research/strategy-study/scripts/run_guide.py --output .cache/ci
+      - name: Replay continuous walk-forward on development only
+        if: hashFiles('research/strategy-study/results/dev-v2/report.json') != ''
+        run: python -I research/strategy-study/scripts/run_families.py --output .cache/ci
+      - name: Reconcile every fill and compare committed development results
+        if: hashFiles('research/strategy-study/results/dev-v2/report.json') != ''
+        run: python -I research/strategy-study/scripts/verify.py --results .cache/ci --compare-to results/dev-v2

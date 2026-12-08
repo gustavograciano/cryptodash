@@ -1,0 +1,136 @@
+{
+  "protocol": "strategy-study-dev-v2",
+  "data_dir": "legacy/data/dev",
+  "data_manifest": "legacy/data/MANIFEST-dev.json",
+  "cutoff_exclusive": "2025-01-01T00:00:00Z",
+  "initial_cash": 250.0,
+  "fee_rate": 0.001,
+  "slippage_rate": 0.0005,
+  "risk_per_trade": 0.01,
+  "daily_realized_loss_limit": 0.03,
+  "max_positions": 1,
+  "max_gross_exposure": 1.0,
+  "atr_period": 14,
+  "family_atr_multiple": 1.5,
+  "warmup_days": 200,
+  "train_days": 730,
+  "test_days": 182,
+  "guide_grid": {
+    "lookback": [
+      10,
+      20,
+      40
+    ],
+    "atr_multiple": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "target_nominal_r": [
+      1.5,
+      2.0,
+      3.0
+    ],
+    "sma_period": 50
+  },
+  "daily_grid": {
+    "sma": [
+      50,
+      100,
+      150,
+      200
+    ],
+    "sma_cross": [
+      [
+        20,
+        100
+      ],
+      [
+        50,
+        200
+      ]
+    ],
+    "tsmom": [
+      30,
+      60,
+      90,
+      180
+    ],
+    "donchian": [
+      [
+        20,
+        10
+      ],
+      [
+        55,
+        20
+      ],
+      [
+        100,
+        50
+      ]
+    ],
+    "rsi2": [
+      5,
+      10,
+      20
+    ],
+    "breadth": [
+      0.4,
+      0.5,
+      0.6
+    ]
+  },
+  "all_symbols": [
+    "ADAUSDT",
+    "AVAXUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "DOGEUSDT",
+    "DOTUSDT",
+    "ETHUSDT",
+    "LINKUSDT",
+    "SOLUSDT",
+    "XRPUSDT"
+  ],
+  "eligible_symbols": [
+    "BTCUSDT",
+    "DOGEUSDT",
+    "ETHUSDT"
+  ],
+  "dsr": {
+    "minimum_observations": 30,
+    "threshold": 0.95,
+    "expected_guide_trials": 81,
+    "expected_fixed_daily_trials": 57,
+    "expected_adaptive_trials": 15,
+    "expected_total": 153,
+    "variance": "population variance of daily unannualized Sharpe over ALL 153 registered eligible trials",
+    "trial_count": "raw conservative count; not an estimated effective independent count",
+    "diagnostic_only_scopes": [
+      "original fixed count 138",
+      "daily fixed variance 57"
+    ],
+    "no_gate_uses_diagnostics": true
+  },
+  "entry": "signal at previous valid closed candle; next available open only if immediately consecutive; no fills on zero-volume bars",
+  "exit": "existing stop/target gaps first, then signal exit at open, then intrabar stop-first, terminal liquidation at final development close",
+  "sizing": "cash cap and 1% equity risk including fee/slippage on entry and planned stop; no leverage",
+  "stop": "signal close minus closed ATR multiple; fixed during held position; reject entry outside stop/target plan",
+  "family_exit": "indicator flat or fixed ATR stop; no profit target; reentry allowed on next qualifying closed candle after stop",
+  "fold_transition": "one continuous cash/quantity/stop account; same-direction model change holds position and original stop, opposite posture trades next open",
+  "daily_lock": "after realized net loss >=3% of equity at first UTC open, block further entries until next UTC date; protective exits remain; gaps can exceed planned risk",
+  "benchmark": "full-cash buy at exact evaluation first open and sell at same final close, identical costs; no stops or risk overlay",
+  "approval": [
+    "net return > 0",
+    "daily annualized Sharpe > paired hold",
+    "primary DSR >= 0.95",
+    "drawdown magnitude < paired hold"
+  ],
+  "holdout_allowed": false,
+  "original_results_preserved": true,
+  "already_seen_development": true,
+  "real_money_enabled": false,
+  "office_agents_daily_budget_usd": 10.0,
+  "research_api_calls": 0
+}

@@ -1,0 +1,23 @@
+{
+  "already_seen_development": true,
+  "files": {
+    "PROTOCOL-v2.md": "c1d3b4015c25e2fc07396edc1f08572174263cee043f7cbe3931f74f8dd02209",
+    "legacy/SHA256SUMS.txt": "2ba4727febd0bd0f8419bef765e78d3ea221fc2cf7e96ac7ca40666f68b47a1d",
+    "policy.json": "fe4a2ce0bd32852e2bb4c460159870976a251c05afe7c4749047a614a5b3a160",
+    "requirements.txt": "b7b383e60166af3bd4b099260d71c8c716d5392916f0748af5960577387f4f48",
+    "scripts/common.py": "8519558b69c6f33eb7dfe2e54c0970d71e7d71791bf28c4545b05831b90ff6c5",
+    "scripts/data.py": "da86318dd7b9e9e9eacda93fdb99b69b8164af7c69f6bb0605801d43af0a3a9f",
+    "scripts/engine.py": "5120c727c524d495d1d731321d9024c49cb7619eb70d9087d5f86a24ca8d1991",
+    "scripts/freeze_protocol.py": "7c82e43920f5cb7cf08d3818e863579da1c8d98f5c2adc3d84988ba02db02892",
+    "scripts/metrics.py": "aeef477a88f717b50952037b0520c71b29d13e5adc1c16e398b24650f303cf57",
+    "scripts/run_families.py": "a6f760a25d6045b6db4215157b90240e1aa07f1e38eaf6b4587c3a38096b4e0f",
+    "scripts/run_guide.py": "1cb2daf2c5622b46a976b4278d4d76a4c8e6ed199404984002c20ae8bd87ddfd",
+    "scripts/runners.py": "b41311965f6b85fd021aaf9b94e67846fb428f7b6bda20c309e3bd422b6975f1",
+    "scripts/signals.py": "4a969ff21420011a435722ebe22c601d296b2b3e007c531649fa13a3f382ff29",
+    "scripts/verify.py": "03b43bc7cab7b9fea153b3c504ba9b1a2887b637b597460029b921b5884ce1cc",
+    "scripts/walkforward.py": "74b56c8de599eae41df96272ba6c890c80dfff13e571060a521ae433228350c2",
+    "tests/test_study.py": "47cd4ad58bb792f46fe877c2e95badf4aa344087a02daec171c14cf954cdff0f"
+  },
+  "holdout_allowed": false,
+  "protocol": "strategy-study-dev-v2"
+}
