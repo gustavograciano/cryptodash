@@ -1,0 +1,15 @@
+{
+  "verifier": "python -I research/btc-weekly-momentum/scripts/weekly_verify.py",
+  "books_reconciled": 7,
+  "cumulative_trials": 158,
+  "daily_budget_usd": 10,
+  "daily_marks_reconciled_decimal": 12348,
+  "fills_reconciled_decimal": 296,
+  "holdout_opened": false,
+  "new_trials": 5,
+  "original_153_preserved": true,
+  "real_money_enabled": false,
+  "research_ai_calls": 0,
+  "protocol_published_before_tests_commit": "824169d7bdbbdae05033a4aecb75d8f4080e3d0c",
+  "freeze_sha256": "b0eddf1a040d7e88df4be2297de1be70096858d599b4e951e410d703aeb437c0"
+}
