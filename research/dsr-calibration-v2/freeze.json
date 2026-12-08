@@ -1,0 +1,17 @@
+{
+  "files": {
+    "dsr-calibration-v2/PROTOCOL.md": "0e6eef93356f896d19199291c7d3162e4a2151bf95451276d6490849d2f10fe4",
+    "dsr-calibration-v2/policy.json": "64c4b13d479fbb654f3f0710da252a229339c69050f11cfd61e5a68ef0a88ed6",
+    "dsr-calibration-v2/requirements.txt": "6f381ce985082b96779713c79545d54b0ed8006db013b7c68ef51597a159ed02",
+    "dsr-calibration-v2/scripts/freeze_protocol.py": "e651e536df24a7b9adea9e7666a374c0005d4b3148cf97519c967b44f53d54d3",
+    "dsr-calibration-v2/scripts/revision.py": "4d15f7409fc81368e5c521b5964fdd66fe3e34e240c74d99b1f15fe9705360e2",
+    "dsr-calibration-v2/scripts/run_revision.py": "69ce9db18294fb75dd92779bc86d525de8c7c0c27dddfcd6457c828ced58885e",
+    "dsr-calibration-v2/scripts/verify_revision.py": "d3a0068e1f0dcc72dc30d9a6f2bfc517552ad70cb769238d29d90d727b13386c",
+    "dsr-calibration-v2/tests/test_revision.py": "fd4087403b199c95d9439435c3720b6bd4082e436c36c53f913c21bf41813d3c",
+    "dsr-calibration/freeze.json": "7cfe1551cdf3105a98457a9484fd99498e25b8256732026e3129994c11dd1a83",
+    "dsr-calibration/results/dev/report.json": "4f0a09b6831788a1ef2514be899eddc72ca1edbbd2e07052ae106729348f7a4f",
+    "dsr-calibration/results/dev/trial-scores.json": "ea88e530e7549d58ecb6232ea597bc34d47fc7af7e5848b248fab19fd6d13d89"
+  },
+  "holdout_allowed": false,
+  "protocol": "dsr-tail-negative-degeneracy-v2"
+}
