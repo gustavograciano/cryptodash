@@ -1,4 +1,6 @@
 using System.Text.Json;
+using System.Security.Cryptography;
+using System.Text;
 using CryptoDash.Application.Trading;
 using CryptoDash.Domain.Entities;
 using Microsoft.Extensions.DependencyInjection;
@@ -33,7 +35,15 @@ public sealed class AiPaperApplier(IServiceScopeFactory scopes, AiPaperOptions o
             if (account?.AiScenario is not { } scenario) continue;
             var wallet = account.Wallets.Single(w => w.Id == run.WalletId); var now = clock.GetUtcNow().ToUnixTimeMilliseconds();
             var knowledge = await sp.GetRequiredService<IOfficeKnowledge>().GetAsync(ct);
-            var (action, reason) = AiPaperDecisionPolicy.Evaluate(run, now, knowledge);
+            OfficeTechnicalSnapshot? currentTechnical = null;
+            using (var context = JsonDocument.Parse(run.ContextJson)) {
+                if (context.RootElement.TryGetProperty("evaluationProfile", out var profile) && profile.GetString() == OfficeMeetingSchedule.IntradayProfile) {
+                    var data = await sp.GetRequiredService<IOfficeIntradayFeed>().GetAsync(ct);
+                    var parameters = TradingEngine.Parameters(wallet);
+                    currentTechnical = OfficeTechnicals.Compute(data, parameters, Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(wallet.ParametersJson))), now);
+                }
+            }
+            var (action, reason) = AiPaperDecisionPolicy.Evaluate(run, now, knowledge, currentTechnical);
             var requested = OfficeAgentService.Turns(run).LastOrDefault(t => t.AgentId == "orion" && t.RecipientId == "bolt" && t.Source == "Anthropic")?.PaperProposal?.Action ?? "HOLD";
             var session = account.Paper!;
             var totals = await sp.GetRequiredService<IPaperRepository>().LedgerAsync(account.Id, ct);

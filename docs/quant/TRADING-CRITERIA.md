@@ -1,6 +1,6 @@
 # Critérios de Nova, Lyra, risco e coordenação
 
-`paper-criteria-v1` é um contrato experimental do mandato `news-memory-paper-v1`. Usa o snapshot técnico horário fechado, as fontes públicas e os casos próprios persistidos. Não é estratégia validada, não promove as duas regras históricas reprovadas e não autoriza dinheiro real.
+`paper-criteria-v1` é um contrato experimental do mandato `news-memory-paper-v1`. Usa o snapshot técnico fechado no período registrado (1h ou 15m), as fontes públicas e os casos próprios persistidos. Não é estratégia validada, não promove as duas regras históricas reprovadas e não autoriza dinheiro real.
 
 ## Gatilhos observáveis
 
@@ -49,3 +49,18 @@ Uma validação inicial foi recusada porque o filtro de falas antigo não reconh
 ## Verificação local concluída
 
 Na reunião de validação concluída, Nova e Lyra registraram NoTechnicalTrigger, notícias Neutral e memória própria Considered. Aegis e Orion registraram NoEligibleSetup, com citações próprias. A decisão permaneceu HOLD e não criou ordem. A hipótese livre ainda trouxe dependências genéricas do Fed; os alertas mostram essa divergência e o motivo principal é calculado do código validado. Não se afirma que a qualidade semântica da IA tenha sido resolvida. A abertura, parâmetros e prazo foram comparados com o estado anterior; os gastos dos dias UTC anteriores continuam presentes. [Evidência sanitizada](trading-criteria-live-verification.json).
+
+
+## Avaliação por gatilho e fase intradiária
+
+`AiPaper:IntradayEnabled=true` ativa `intraday-15m-v1` nas novas reuniões. SMA 5/20 e envelope ±1% permanecem iguais, calculados agora em fechamentos de 15 minutos. O período é uma hipótese explícita de engenharia, não otimização validada. A carteira financeira continua marcada/executada pelo stream público BTCBRL existente; a série de sinal é separada. Não se reescrevem reuniões antigas, saldos, taxas, stops, limites, benchmark nem o encerramento das 24 horas. O resultado acumulado mistura as fases e não serve como comparação controlada entre estratégias.
+
+A cada ciclo automático de 30 segundos, somente um gatilho BUY/SELL no fechamento mais recente e completo pode solicitar uma reunião. Sem gatilho, o painel explica a espera sem cobrar IA. Uma reunião em andamento bloqueia concorrência; o cooldown entre reuniões é de 120 segundos por padrão. O intervalo horário legado deixa de atrasar um gatilho novo. O tempo até a decisão depende da rede e da duração da reunião, sem garantia de execução imediata.
+
+Uma chave persistida por usuário, carteira, série, fechamento e parâmetros impede repetição por atualização de notícias, revisão dos valores, revisão do modelo, falha, clique manual ou reinício. Falha é tentativa consumida naquele fechamento, sem retry cego do POST pago. Notícias e memória continuam analisadas e citadas em cada reunião admitida. Na aplicação, o backend relê a série de 15m; indicador alterado, indisponível ou substituído por novo fechamento recusa a proposta antiga.
+
+A série pública tem cache compartilhado de 30 segundos, renovado na mudança de candle, respostas limitadas a 64 KiB e 22 candles, sem autenticação ou capacidade de enviar ordens. Erro/429 invalida o sucesso anterior, não usa 1h como substituição silenciosa e aguarda nova consulta. O painel compara os indicadores 15m e 1h; não cria segunda carteira nem promete resultado comparativo. API: `technical`, `hourlyComparison`, `autoEvaluation` e seus motivos.
+
+A memória continua sendo revisada prospectivamente sobre a série financeira de 1h e sua janela de 24h; ela não foi convertida em pontuação de lucro intradiário. As duas regras clássicas e o relatório de pesquisa continuam independentes e reprovados. Mantidos orçamento Anthropic global de US$ 10/dia UTC com reservas duráveis, limite persistido de 48 reuniões/dia UTC, seis intenções de ordem/dia e demais gates financeiros. O teto pode encerrar análises antes do final do teste; não se aumenta custo para garantir frequência.
+
+Referência de transporte público: [Binance Spot — Kline/Candlestick data](https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market). A validade do indicador é verificada no backend; uma vela em formação não entra na evidência.

@@ -105,15 +105,25 @@ public sealed class OfficeTradingCriteriaTests
         Assert.True(OfficeLearningPolicy.Valid(Analysis("orion", "HOLD", "RiskVeto"), Scope(Context(), "orion", veto)));
         Assert.False(AiPaperDecisionPolicy.Valid(new("HOLD", [], [], "Veto"), Scope(Context(), "aegis", [veto[0]]), Risk(1).Analysis, "aegis", "orion"));
     }
-    [Theory] [InlineData("CrossedAbove", "BUY")] [InlineData("CrossedBelow", "SELL")]
-    public void Fully_linked_buy_and_sell_survive_final_revalidation_and_explain_the_actual_criteria(string cross, string action) {
-        var context = Context(Technical(cross)); var turns = new[] { Peer(0, "nova", action, "CriteriaMet"), Peer(1, "lyra", "HOLD", "NoTechnicalTrigger"), Risk(2) };
+    [Theory] [InlineData("CrossedAbove", "BUY", false)] [InlineData("CrossedBelow", "SELL", false)]
+    [InlineData("CrossedAbove", "BUY", true)] [InlineData("CrossedBelow", "SELL", true)]
+    public void Fully_linked_buy_and_sell_survive_final_revalidation_and_explain_the_actual_criteria(string cross, string action, bool intraday) {
+        var technical = Technical(cross);
+        if (intraday) technical = technical with { DatasetId = OfficeTechnicals.IntradayDatasetId, Interval = "15m" };
+        var node = JsonNode.Parse(Context(technical))!.AsObject();
+        if (intraday) node["evaluationProfile"] = OfficeMeetingSchedule.IntradayProfile;
+        var context = node.ToJsonString(); var turns = new[] { Peer(0, "nova", action, "CriteriaMet"), Peer(1, "lyra", "HOLD", "NoTechnicalTrigger"), Risk(2) };
         var analysis = Analysis("orion", action, "CriteriaMet");
         var final = new OfficeAgentTurn(3, "orion", "bolt", "Anthropic", "Recorded", OfficeSpecialists.Recommendations["ObserveStrategy"], "Wait", Now,
             ReasonCode: "CriteriaMet", Analysis: analysis, PaperProposal: new(action, [News.Id], [Case("orion").ToString()]));
         var run = new OfficeAgentRun { State = "Completed", CreatedAt = Now, CompletedAt = Now, ContextJson = context, TurnsJson = JsonSerializer.Serialize(turns.Append(final)) };
         var current = new OfficeKnowledgeSnapshot(true, Now, 120, 600, [], [News]);
-        Assert.Equal(action, AiPaperDecisionPolicy.Evaluate(run, Now + 1000, current).Action);
+        Assert.Equal(action, AiPaperDecisionPolicy.Evaluate(run, Now + 1000, current, technical).Action);
+        if (intraday) {
+            Assert.Equal("HOLD", AiPaperDecisionPolicy.Evaluate(run, Now + 1000, current).Action);
+            Assert.Equal("HOLD", AiPaperDecisionPolicy.Evaluate(run, Now + 1000, current, technical with { Id = "changed" }).Action);
+            Assert.Equal("HOLD", AiPaperDecisionPolicy.Evaluate(run, Now + 900000, current, technical).Action);
+        }
         var explanation = AiPaperExplanation.From(run); Assert.Equal(2, explanation.TradeSetups!.Count); Assert.Equal(4, explanation.CriterionReviews!.Count);
         Assert.Equal(action, explanation.Action); Assert.Single(explanation.FinalMemoryIds);
         foreach (var turn in OfficeAgentService.Turns(run)) {

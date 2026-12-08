@@ -18,24 +18,28 @@ public static class OfficeTechnicals
 {
     public const string Version = "closed-technicals-v1";
     public const long Hour = 3600000;
+    public const string IntradayDatasetId = "BINANCE-SPOT-BTCBRL-15m-PUBLIC-v1";
+    public static long Period(string interval) => interval == "15m" ? 900000 : interval == "1h" ? Hour : 0;
     public static OfficeTechnicalSnapshot Compute(DatasetDto dataset, TradingParameters p, string parameterVersion, long now)
     {
         OfficeTechnicalSnapshot Empty(string state, string reason) => new(Version,
             Hash($"{Version}/{dataset.Id}/{parameterVersion}/{state}"), state, reason, now, dataset.Id, dataset.Symbol,
             dataset.Interval, parameterVersion, p.FastPeriod, p.SlowPeriod, null, null, 0, null);
-        if (dataset.Id != AiPaperPolicy.DatasetId || dataset.Symbol != "BTCBRL" || dataset.QuoteAsset != "BRL" || dataset.Interval != "1h")
-            return Empty("Unavailable", "Indicadores deste mandato exigem a série pública BTCBRL de uma hora.");
+        var period = Period(dataset.Interval);
+        if (dataset.Symbol != "BTCBRL" || dataset.QuoteAsset != "BRL" ||
+            !(dataset.Id == AiPaperPolicy.DatasetId && dataset.Interval == "1h" || dataset.Id == IntradayDatasetId && dataset.Interval == "15m"))
+            return Empty("Unavailable", "Indicadores exigem uma série pública BTCBRL autorizada: 1h ou 15m.");
         if (p.FastPeriod < 2 || p.SlowPeriod <= p.FastPeriod || p.SlowPeriod > 200 || p.MeanReversionBand is <= 0 or > .1m)
             return Empty("Invalid", "Parâmetros incompatíveis com o cálculo dos indicadores.");
         // An open/in-progress candle cannot influence either the values or the snapshot ID.
         var closed = dataset.Candles.Where(c => c.CloseTime <= now).OrderBy(c => c.OpenTime).ToArray();
         if (closed.Length == 0) return Empty("WarmingUp", "Ainda não há candles fechados.");
         var last = closed[^1];
-        if (last.CloseTime < now - Hour - 60000) return Empty("Stale", "Último fechamento horário atrasado; não há evidência técnica atual utilizável.");
+        if (last.CloseTime < now - period - 60000) return Empty("Stale", "Último fechamento atrasado; não há evidência técnica atual utilizável.");
         var window = closed.TakeLast(p.SlowPeriod + 1).ToArray();
-        if (window.Any(c => c.OpenTime < 0 || c.OpenTime % Hour != 0 || c.CloseTime != c.OpenTime + Hour - 1 ||
+        if (window.Any(c => c.OpenTime < 0 || c.OpenTime % period != 0 || c.CloseTime != c.OpenTime + period - 1 ||
             c.Open <= 0 || c.Close <= 0 || c.Low <= 0 || c.High < Math.Max(c.Open, c.Close) || c.Low > Math.Min(c.Open, c.Close) || c.Volume < 0) ||
-            window.Zip(window.Skip(1)).Any(pair => pair.Second.OpenTime - pair.First.OpenTime != Hour))
+            window.Zip(window.Skip(1)).Any(pair => pair.Second.OpenTime - pair.First.OpenTime != period))
             return Empty("Invalid", "Janela com candle inválido, repetido ou lacuna; sem interpolação.");
         if (window.Length < p.SlowPeriod + 1) return Empty("WarmingUp", $"São necessários {p.SlowPeriod + 1} candles fechados consecutivos para comparar duas médias.");
         var fast = window.TakeLast(p.FastPeriod).Average(c => c.Close);
@@ -51,7 +55,7 @@ public static class OfficeTechnicals
         var bands = new OfficeBandEvidence(key + "/bands", slow, lower, upper, p.MeanReversionBand,
             last.Close < lower ? "BelowLower" : last.Close == lower ? "AtLower" : last.Close > upper ? "AboveUpper" : last.Close == upper ? "AtUpper" : "Inside",
             (last.Close / slow - 1) * 100);
-        return new(Version, key, "Ready", "SMA e envelope percentual calculados pelo backend sobre fechamentos horários consecutivos; não são ordens.",
+        return new(Version, key, "Ready", $"SMA e envelope percentual calculados pelo backend sobre fechamentos consecutivos de {dataset.Interval}; não são ordens.",
             now, dataset.Id, dataset.Symbol, dataset.Interval, parameterVersion, p.FastPeriod, p.SlowPeriod,
             window[0].OpenTime, last.CloseTime, window.Length, last.Close, sma, bands);
     }

@@ -16,9 +16,16 @@ public static class AiPaperPolicy
 }
 public sealed class AiPaperOptions {
     public bool Enabled { get; set; }
+    public bool IntradayEnabled { get; set; }
+    public int TriggerCooldownSeconds { get; set; } = 120;
     public int MeetingIntervalSeconds { get; set; } = 3600;
-    public void Validate() { if (MeetingIntervalSeconds is < 900 or > 21600) throw new InvalidOperationException("Intervalo paper IA deve ficar entre quinze minutos e seis horas."); }
+    public void Validate() {
+        if (MeetingIntervalSeconds is < 900 or > 21600 || TriggerCooldownSeconds is < 60 or > 900)
+            throw new InvalidOperationException("Intervalo legado deve ficar entre quinze minutos e seis horas; cooldown por gatilho entre um e quinze minutos.");
+    }
 }
+// A separate signal series; it never replaces the wallet's execution/ledger dataset.
+public interface IOfficeIntradayFeed { Task<DatasetDto> GetAsync(CancellationToken ct); }
 public record AiPaperQuote(decimal Bid, decimal Ask, decimal QuantityStep, decimal PriceTick, decimal MinNotional, long ObservedAt, string Source);
 public interface IAiPaperQuoteFeed { Task<AiPaperQuote> QuoteAsync(CancellationToken ct); }
 public record AiPaperProposal(string Action, string[] EvidenceIds, string[] MemoryIds, string RiskStance = "Veto");

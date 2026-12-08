@@ -28,8 +28,8 @@ assert report is not None, 'No scenario activated. This verifier never creates o
 s, w = report['scenario'], report['wallet']
 crew = request('/trading/office/agents?walletId=' + s['walletId'], token)
 fills = [f for d in w['decisions'] for o in d['orders'] for f in o['fills']]
-assert report['realMoneyEnabled'] is False and crew['dailyBudgetUsd'] <= 5
-assert crew['spentUsd'] + crew['reservedUsd'] <= 5
+assert report['realMoneyEnabled'] is False and crew['dailyBudgetUsd'] <= 10
+assert crew['spentUsd'] + crew['reservedUsd'] <= crew['dailyBudgetUsd']
 assert w['summary']['symbol'] == 'BTCBRL' and w['dataset']['quoteAsset'] == 'BRL'
 assert w['reconciled'] and all(f['commissionAsset'] == 'BRL' for f in fills)
 assert all(f['time'] > s['startedAt'] for f in fills)
@@ -60,6 +60,7 @@ evidence = {
     'feesBrl': w['summary']['fees'], 'realizedPnlBrl': w['summary']['realizedPnl'],
     'unrealizedPnlBrl': w['unrealizedPnl'],
     'latestProposal': next((t['paperProposal']['action'] for t in reversed(latest['turns']) if t.get('paperProposal') and t['agentId'] == 'orion' and t['recipientId'] == 'bolt'), None) if latest else None,
+    'technicalInterval': (crew.get('technical') or {}).get('interval'), 'autoEvaluation': crew.get('autoEvaluation'),
     'dailyBudgetUsd': crew['dailyBudgetUsd'], 'spentUsd': crew['spentUsd'], 'reservedUsd': crew['reservedUsd'],
     'anonymous': 401, 'realMoneyEnabled': False, 'fullDayCompleted': report['ended'],
     'interpretation': 'Prospective partial paper observation, not backtest or evidence of profitability.'

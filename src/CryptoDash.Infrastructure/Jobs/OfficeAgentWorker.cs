@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging;
 
 namespace CryptoDash.Infrastructure.Jobs;
 
-public sealed class OfficeAgentWorker(IServiceScopeFactory scopes, OfficeAgentOptions options, AiPaperOptions aiPaper, ILogger<OfficeAgentWorker> logger) : BackgroundService
+public sealed class OfficeAgentWorker(IServiceScopeFactory scopes, OfficeAgentOptions options, ILogger<OfficeAgentWorker> logger) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken ct)
     {
@@ -24,7 +24,7 @@ public sealed class OfficeAgentWorker(IServiceScopeFactory scopes, OfficeAgentOp
                     if (wallet is not null) {
                         var status = await agents.GetAsync(options.OwnerUserId, wallet.WalletId, ct);
                         var waitingForFirstNewsFetch = status.Knowledge is { Enabled: true } news && news.Sources.Any(s => s.State == "NeverFetched");
-                        if (status.State == "Ready" && !waitingForFirstNewsFetch && (experiment is null || !status.Runs.Any(r => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - r.CreatedAt < aiPaper.MeetingIntervalSeconds * 1000L))) await agents.RequestAsync(options.OwnerUserId, wallet.WalletId, ct);
+                        if (status.State == "Ready" && !waitingForFirstNewsFetch && (experiment is null || status.AutoEvaluation?.State == "Eligible")) await agents.RequestAsync(options.OwnerUserId, wallet.WalletId, ct);
                     }
                 }
             } catch (OperationCanceledException) when (ct.IsCancellationRequested) { break; }

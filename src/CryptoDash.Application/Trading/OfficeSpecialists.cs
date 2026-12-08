@@ -61,7 +61,7 @@ public static class OfficeSpecialists
         if (expandedNews) profile = OfficeCryptoNews.ExpandProfile(agent, profile);
         if (!paperExperiment) return profile;
         if (technicalAvailable) return agent switch {
-            "nova" => profile with { Mandate = "Interpretar SMA rápida/lenta, relação e cruzamento calculados no snapshot horário de BTCBRL, junto às notícias e à memória.", Boundary = "Use somente médias calculadas com dados válidos e indique quais utilizou. Diferencie a relação atual de um cruzamento recente. Sua análise não promove a estratégia clássica nem cria ordens." },
+            "nova" => profile with { Mandate = "Interpretar SMA rápida/lenta, relação e cruzamento calculados no período indicado pelo snapshot de BTCBRL, junto às notícias e à memória.", Boundary = "Use somente médias calculadas com dados válidos e indique quais utilizou. Diferencie a relação atual de um cruzamento recente. Sua análise não promove a estratégia clássica nem cria ordens." },
             "lyra" => profile with { Mandate = "Interpretar a posição do fechamento nas bandas percentuais em torno da SMA lenta e a distância da média, junto às notícias e à memória.", Boundary = "Use somente bandas calculadas com dados válidos e indique quais utilizou. São bandas percentuais em torno da média. A posição do fechamento não comprova reversão nem autoriza uma ordem." },
             "orion" => profile with { Boundary = "Pode propor HOLD/BUY/SELL no mandato paper, combinando notícias, memória própria e evidência técnica disponível; revisão Aegis e limites permanecem no motor." },
             _ => profile

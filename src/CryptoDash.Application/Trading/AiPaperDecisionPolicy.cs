@@ -41,9 +41,14 @@ public static class AiPaperDecisionPolicy
         // Every reference must have actually been cited in the final analyst's own validated analysis.
         return proposal.EvidenceIds.All(id => analysis.Evidence.Any(e => e.EvidenceId == id)) && proposal.MemoryIds.All(analysis.MemoryIds.Contains);
     }
-    public static (string Action, string Reason) Evaluate(OfficeAgentRun run, long now, OfficeKnowledgeSnapshot current) {
+    public static (string Action, string Reason) Evaluate(OfficeAgentRun run, long now, OfficeKnowledgeSnapshot current, OfficeTechnicalSnapshot? currentTechnical = null) {
         if (!Enabled(run.ContextJson) || run.State != "Completed" || OfficeAgentService.NeedsReview(run)) return ("HOLD", "Reunião incompleta ou parecer recusado.");
         if (run.CompletedAt is not { } completed || now - completed is < 0 or > 180000 || now - run.CreatedAt > 600000) return ("HOLD", "Proposta vencida; sem reexecução retrospectiva.");
+        using var profileDoc = JsonDocument.Parse(run.ContextJson);
+        if (profileDoc.RootElement.TryGetProperty("evaluationProfile", out var profile) && profile.ValueKind == JsonValueKind.String) {
+            if (profile.GetString() != OfficeMeetingSchedule.IntradayProfile) return ("HOLD", "Perfil de análise desconhecido.");
+            if (OfficeMeetingSchedule.CurrentIssue(OfficeTechnicals.Read(run.ContextJson), currentTechnical, now) is { } issue) return ("HOLD", issue);
+        }
         var turns = OfficeAgentService.Turns(run);
         var final = turns.LastOrDefault(t => t.AgentId == "orion" && t.RecipientId == "bolt" && t.Source == "Anthropic");
         if (final?.PaperProposal is not { } p) return ("HOLD", "Proposta ausente.");

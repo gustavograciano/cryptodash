@@ -7,11 +7,11 @@ public sealed partial class OfficeAgentService
 {
     private IReadOnlyList<OfficeRobot> Robots(IReadOnlyList<TradingSummaryDto> wallets, TradingDetailDto? detail,
         IReadOnlyList<OfficeAgentRun> runs, IReadOnlyList<OfficeAgentCall> calls, string crewState, OfficeAgentRun? active,
-        IReadOnlyList<OfficeWalletDesk> desks)
+        IReadOnlyList<OfficeWalletDesk> desks, OfficeTechnicalSnapshot? technical)
     {
         string N(decimal n) => n.ToString("N2", CultureInfo.GetCultureInfo("pt-BR"));
         var robots = new List<OfficeRobot>();
-        var technicalReady = detail?.Summary.StrategyVersion == AiPaperPolicy.Version && OfficeTechnicals.Compute(detail.Dataset, detail.Parameters, detail.ParameterVersion, clock.Now).State == "Ready";
+        var technicalReady = technical?.State == "Ready";
         foreach (var role in Roster) {
             var linked = role.Id is "nova" or "lyra" ? null : detail?.Summary;
             var latest = runs.Where(r => !NeedsReview(r)).SelectMany(Turns).Where(t => t.AgentId == role.Id && t.Source == "Anthropic").MaxBy(t => t.CreatedAt);

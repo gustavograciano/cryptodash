@@ -29,13 +29,13 @@ public static class OfficeTradingCriteria
         var bands = technical?.State == "Ready" ? technical.Bands : null;
         return [new("nova", sma?.Cross == "CrossedAbove" ? "BUY" : sma?.Cross == "CrossedBelow" ? "SELL" : "HOLD",
                 sma is null ? "TechnicalUnavailable" : sma.Cross == "None" ? "NoTechnicalTrigger" : "TechnicalTrigger",
-                "Novo cruzamento horário: SMA rápida anterior menor ou igual à lenta, e rápida atual maior que a lenta.",
-                "Novo cruzamento horário: SMA rápida anterior maior ou igual à lenta, e rápida atual menor que a lenta.",
+                $"Novo cruzamento no fechamento de {technical?.Interval ?? "1h"}: SMA rápida anterior menor ou igual à lenta, e rápida atual maior que a lenta.",
+                $"Novo cruzamento no fechamento de {technical?.Interval ?? "1h"}: SMA rápida anterior maior ou igual à lenta, e rápida atual menor que a lenta.",
                 "O cruzamento pertence ao fechamento registrado; um novo fechamento sem esse gatilho exige nova avaliação.", sma?.Id),
             new("lyra", technical?.Close is { } close && bands is not null ? close <= bands.Lower ? "BUY" : close >= bands.Upper ? "SELL" : "HOLD" : "HOLD",
                 bands is null ? "TechnicalUnavailable" : bands.Position == "Inside" ? "NoTechnicalTrigger" : "TechnicalTrigger",
-                "Fechamento horário na banda inferior ou abaixo dela; avaliar compra de reversão, sem presumir recuperação.",
-                "Fechamento horário na banda superior ou acima dela; avaliar venda apenas do BTC livre.",
+                $"Fechamento de {technical?.Interval ?? "1h"} na banda inferior ou abaixo dela; avaliar compra de reversão, sem presumir recuperação.",
+                $"Fechamento de {technical?.Interval ?? "1h"} na banda superior ou acima dela; avaliar venda apenas do BTC livre.",
                 "Fechamento dentro das bandas remove o gatilho; movimento adverso ou evidência contrária exige reavaliação.", bands?.Id)];
     }
     public static string Context(string context, string agent, string recipient, IReadOnlyList<OfficeAgentTurn> priorTurns, long now) {

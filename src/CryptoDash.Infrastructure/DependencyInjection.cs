@@ -56,6 +56,7 @@ public static class DependencyInjection
             .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
         services.AddHttpClient<CryptoDash.Application.Trading.IAiPaperQuoteFeed, CryptoDash.Infrastructure.External.Binance.AiPaperQuoteFeed>(c => c.Timeout = TimeSpan.FromSeconds(15))
             .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
+        services.AddSingleton<CryptoDash.Application.Trading.IOfficeIntradayFeed, CryptoDash.Infrastructure.External.Binance.OfficeIntradayFeed>();
         services.AddHostedService<BinanceBrlPaperWorker>();
         services.AddHostedService<AiPaperApplier>();
 

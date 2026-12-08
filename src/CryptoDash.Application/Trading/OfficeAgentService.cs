@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 namespace CryptoDash.Application.Trading;
 
 public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeAgentModel model, OfficeAgentOptions options,
-    TradingService trading, IResearchStudy research, OfficeAgentClock clock, ILogger<OfficeAgentService>? logger = null, IOfficeKnowledge? knowledge = null, IOfficeLearning? learning = null, IAiPaperMandateReader? mandates = null)
+    TradingService trading, IResearchStudy research, OfficeAgentClock clock, ILogger<OfficeAgentService>? logger = null, IOfficeKnowledge? knowledge = null, IOfficeLearning? learning = null, IAiPaperMandateReader? mandates = null, AiPaperOptions? paperOptions = null, IOfficeIntradayFeed? intraday = null)
 {
     public static IReadOnlyList<(string Id, string Name, string Role, int Floor, string Color, bool Ai)> Roster { get; } = new[] {
         ("atlas", "Atlas", "Central de dados", 2, "#54bad1", false), ("sigma", "Sigma", "Pesquisa quantitativa", 3, "#ae89d0", false),
@@ -65,12 +65,24 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
             "BudgetExhausted" => "Saldo insuficiente para reservar o custo máximo de outra chamada; chamadas suspensas.",
             "NotAuthorized" => "Os agentes desta instalação pertencem a outro usuário.", _ => "Anthropic configurada; coordenação consultiva com risco e execução separados." };
         var active = runs.FirstOrDefault(r => r.State is "Queued" or "Running");
-        var technical = detail?.Summary.StrategyVersion == AiPaperPolicy.Version ? OfficeTechnicals.Compute(detail.Dataset, detail.Parameters, detail.ParameterVersion, clock.Now) : null;
+        var hourly = detail?.Summary.StrategyVersion == AiPaperPolicy.Version ? OfficeTechnicals.Compute(detail.Dataset, detail.Parameters, detail.ParameterVersion, clock.Now) : null;
+        var technical = detail is null || hourly is null ? null : await TechnicalAsync(detail, ct);
+        var mandate = selected is null || mandates is null ? null : await mandates.FindAsync(userId, selected.WalletId, ct);
+        var schedule = technical is null ? null : OfficeMeetingSchedule.Assess(technical, runs.Select(Dto).ToArray(), clock.Now,
+            paperOptions?.TriggerCooldownSeconds ?? 120, state, detail is not null && !detail.Summary.Paused && detail.Reconciled && detail.Summary.FeedState == "Ready",
+            mandate is not null && clock.Now >= mandate.EndsAt);
         return new(state, reason, options.Enabled && own, own && options.CredentialsPresent, OfficeAgentPolicy.Model,
             own ? options.DailyBudgetUsd : 0, budget.SpentMicros / 1000000m, budget.ReservedMicros / 1000000m, own ? remaining / 1000000m : 0,
-            calls.Count(c => c.State != "Reserved"), clock.Now, Robots(wallets, detail, runs, calls, state, active, await trading.OfficeDesksAsync(userId, ct)), runs.Select(Dto).ToList(),
+            calls.Count(c => c.State != "Reserved"), clock.Now, Robots(wallets, detail, runs, calls, state, active, await trading.OfficeDesksAsync(userId, ct), technical), runs.Select(Dto).ToList(),
             knowledge is null ? OfficeKnowledgeSnapshot.Empty(clock.Now) : await knowledge.GetAsync(ct),
-            technical, technical is not null ? OfficeTradingCriteria.Setups(technical) : null);
+            technical, technical is not null ? OfficeTradingCriteria.Setups(technical) : null,
+            paperOptions?.IntradayEnabled == true ? hourly : null, schedule);
+    }
+    private async Task<OfficeTechnicalSnapshot> TechnicalAsync(TradingDetailDto detail, CancellationToken ct) {
+        if (paperOptions?.IntradayEnabled != true) return OfficeTechnicals.Compute(detail.Dataset, detail.Parameters, detail.ParameterVersion, clock.Now);
+        var data = intraday is null ? new DatasetDto(OfficeTechnicals.IntradayDatasetId, "Binance Spot", "BTCBRL", "15m", "BTC", "BRL", "BTC", "", "", 0, [])
+            : await intraday.GetAsync(ct);
+        return OfficeTechnicals.Compute(data, detail.Parameters, detail.ParameterVersion, clock.Now);
     }
     public async Task<OfficeAgentRunDto> RequestAsync(int userId, Guid walletId, CancellationToken ct)
     {
@@ -91,8 +103,13 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
         var mandate = mandates is null ? null : await mandates.FindAsync(userId, walletId, ct);
         if (mandate is not null && (detail.Summary.Paused || clock.Now >= mandate.EndsAt)) throw new TradingValidationException("Experimento pausado ou dia encerrado.");
         var newsSnapshot = snapshot.Knowledge is null ? null : snapshot.Knowledge with { Items = OfficeCryptoNews.Snapshot(snapshot.Knowledge.Items, clock.Now) };
-        var technical = mandate is null ? null : OfficeTechnicals.Compute(detail.Dataset, detail.Parameters, detail.ParameterVersion, clock.Now);
-        var context = JsonSerializer.Serialize(new { criteriaProtocol = mandate is null ? null : OfficeTradingCriteria.Version, technicalProtocol = technical?.Protocol, technical, newsProtocol = OfficeCryptoNews.Version, paperMandate = mandate is null ? null : new { policy = mandate.PolicyVersion, paperOnly = true, mandate.StartedAt, mandate.EndsAt, technicalSignals = technical?.State,
+        var technical = mandate is null ? null : snapshot.Technical;
+        var intradayMode = mandate is not null && paperOptions?.IntradayEnabled == true;
+        if (intradayMode && technical is not null && snapshot.Runs.FirstOrDefault(r => r.Technical is { } t &&
+            t.DatasetId == technical.DatasetId && t.LastCloseTime == technical.LastCloseTime && t.ParameterVersion == technical.ParameterVersion) is { } attempted) return attempted;
+        if (intradayMode && (technical?.State != "Ready" || snapshot.AutoEvaluation?.State is not ("Eligible" or "AlreadyEvaluated")))
+            throw new TradingValidationException(snapshot.AutoEvaluation?.Reason ?? "Série intradiária indisponível.");
+        var context = JsonSerializer.Serialize(new { evaluationProfile = intradayMode ? OfficeMeetingSchedule.IntradayProfile : null, criteriaProtocol = mandate is null ? null : OfficeTradingCriteria.Version, technicalProtocol = technical?.Protocol, technical, newsProtocol = OfficeCryptoNews.Version, paperMandate = mandate is null ? null : new { policy = mandate.PolicyVersion, paperOnly = true, mandate.StartedAt, mandate.EndsAt, technicalSignals = technical?.State,
                 rules = "HOLD por padrão. BUY/SELL exige notícia pertinente com citação exata, memória anterior própria e revisão Aegis. Não invente causa nem lucro. Limite por entrada 10%, exposição 50%, perda diária planejada 3%, seis intenções/dia. Memórias Pending são hipóteses sem resultado validado." }, observedAt = clock.Now, environment = detail.Summary.Environment,
             teamProtocol = OfficeSpecialists.Version,
             analysisProtocol = learning is null ? "" : OfficeLearningPolicy.Version,
@@ -108,7 +125,7 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
             realMoneyEnabled = false, agentOrderAuthority = false });
         // News updates do not create more paid meetings for the same closed-candle decision.
         var newsKey = learning is null ? "" : string.Join('/', (newsSnapshot?.Items.Select(x => x.Id) ?? Enumerable.Empty<string>()).Order());
-        var fingerprint = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"{OfficeAgentTextPolicy.Version}/{OfficeSpecialists.Version}/{OfficeTradingCriteria.Version}/{OfficeCryptoNews.Version}/{technical?.Id}/{(learning is null ? "" : OfficeLearningPolicy.Version)}/{newsKey}/{userId}/{walletId}/{decision.CorrelationId}/{research.Report.ProtocolVersion}/{OfficeAgentPolicy.Model}")));
+        var fingerprint = intradayMode ? Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"{OfficeMeetingSchedule.IntradayProfile}/{userId}/{walletId}/{OfficeMeetingSchedule.BarKey(technical!)}"))) : Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"{OfficeAgentTextPolicy.Version}/{OfficeSpecialists.Version}/{OfficeTradingCriteria.Version}/{OfficeCryptoNews.Version}/{technical?.Id}/{(learning is null ? "" : OfficeLearningPolicy.Version)}/{newsKey}/{userId}/{walletId}/{decision.CorrelationId}/{research.Report.ProtocolVersion}/{OfficeAgentPolicy.Model}")));
         var turns = new List<OfficeAgentTurn> {
             new(0, "atlas", "orion", "System", "Recorded", $"Snapshot de {detail.Dataset.Symbol}, {detail.Summary.Environment}, moeda {detail.Dataset.QuoteAsset}. Sinal {decision.Signal}; pausa da conta: {(detail.Summary.Paused ? "sim" : "não")}; razão {(detail.Reconciled ? "conferido" : "divergente")}. As estratégias são independentes. Propostas no mandato paper experimental passam por validação determinística; dinheiro real permanece desabilitado.", "Discuss", clock.Now),
             new(1, "sigma", "orion", "System", "Recorded", "As duas estratégias publicadas reprovaram no protocolo de pesquisa. A reunião não promove regras nem autoriza dinheiro real.", "Blocked", clock.Now) };
