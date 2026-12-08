@@ -150,7 +150,7 @@ public sealed class OfficeTradingCriteriaTests
             return new(HttpStatusCode.OK) { Content = new StringContent(Response) };
         }
     }
-    [Fact] public async Task Typed_hold_reason_survives_the_actual_provider_response_parser_and_mismatched_reason_is_rejected() {
+    [Theory] [InlineData(false)] [InlineData(true)] public async Task Typed_hold_reason_survives_the_actual_provider_response_parser_and_mismatched_reason_is_rejected(bool nested) {
         var context = Scope(Context(Technical("None")), "nova"); var analysis = Analysis("nova", "HOLD", "NoTechnicalTrigger");
         var input = new { recommendation_code = "ObserveStrategy", recipient = "orion", reason_code = "NoTechnicalTrigger", evidence_ids = new[] { News.Id }, stance = "Wait",
             analysis = new { hypothesis = analysis.Hypothesis, uncertainty = analysis.Uncertainty, next_lesson = analysis.NextLesson, direction = analysis.Direction,
@@ -158,15 +158,24 @@ public sealed class OfficeTradingCriteriaTests
                 assessment = new { action = "HOLD", news_effect = "Neutral", memory_effect = "Considered", reason_code = "NoTechnicalTrigger" } } };
         var response = JsonSerializer.Serialize(new { id = "fixture", usage = new { input_tokens = 10, output_tokens = 10 }, stop_reason = "tool_use",
             content = new[] { new { type = "tool_use", name = "register_message", input } } });
+        if (nested) {
+            var wrapped=JsonNode.Parse(response)!; var message=wrapped["content"]![0]!["input"]!.AsObject(); var decision=new JsonObject();
+            foreach(var field in new[]{"reason_code","analysis"}) { decision[field]=message[field]!.DeepClone(); message.Remove(field); }
+            message["decision"]=decision; response=wrapped.ToJsonString();
+        }
         var capture = new Capture { Response = response }; var model = new OfficeAgentModel(new(capture), new() { ApiKey = "isolated-fixture" });
         var completion = await model.CompleteAsync("nova", "Tendência", "orion", context, [], default);
         Assert.True(completion.Valid); Assert.Equal("NoTechnicalTrigger", completion.ReasonCode); Assert.Equal(completion.ReasonCode, completion.Analysis!.Assessment!.ReasonCode);
-        var wrong = JsonNode.Parse(response)!; wrong["content"]![0]!["input"]!["reason_code"] = "IndependentStrategies"; capture.Response = wrong.ToJsonString();
+        if (nested) {
+            var ambiguous=JsonNode.Parse(response)!; ambiguous["content"]![0]!["input"]!["reason_code"]="NoTechnicalTrigger"; capture.Response=ambiguous.ToJsonString();
+            Assert.False((await model.CompleteAsync("nova","Tendência","orion",context,[],default)).Valid);
+        }
+        var wrong = JsonNode.Parse(response)!; (nested ? wrong["content"]![0]!["input"]!["decision"]! : wrong["content"]![0]!["input"]!)["reason_code"] = "IndependentStrategies"; capture.Response = wrong.ToJsonString();
         Assert.False((await model.CompleteAsync("nova", "Tendência", "orion", context, [], default)).Valid);
     }
     [Fact] public async Task Provider_schema_exposes_only_current_news_memory_actions_and_reason_codes() {
         var context = Scope(Context(), "nova"); var capture = new Capture(); await new OfficeAgentModel(new(capture), new() { ApiKey = "isolated-fixture" }).CompleteAsync("nova", "Tendência", "orion", context, [], default);
-        using var json = JsonDocument.Parse(capture.Body); var properties = json.RootElement.GetProperty("tools")[0].GetProperty("input_schema").GetProperty("properties").GetProperty("analysis").GetProperty("properties");
+        using var json = JsonDocument.Parse(capture.Body); var properties = json.RootElement.GetProperty("tools")[0].GetProperty("input_schema").GetProperty("properties").GetProperty("decision").GetProperty("properties").GetProperty("analysis").GetProperty("properties");
         Assert.Equal(Case("nova").ToString(), Assert.Single(properties.GetProperty("memory_ids").GetProperty("items").GetProperty("enum").EnumerateArray()).GetString());
         Assert.Equal(1, properties.GetProperty("memory_ids").GetProperty("minItems").GetInt32()); Assert.Equal(1, properties.GetProperty("evidence").GetProperty("minItems").GetInt32());
         Assert.Contains("CriteriaMet", properties.GetProperty("assessment").GetProperty("properties").GetProperty("reason_code").GetProperty("enum").EnumerateArray().Select(x => x.GetString()));
@@ -178,7 +187,9 @@ public sealed class OfficeTradingCriteriaTests
         var context = Scope(Context(Technical(close:9)),agent,peers); var capture=new Capture();
         await new OfficeAgentModel(new(capture),new(){ApiKey="isolated-fixture"}).CompleteAsync(agent,"fixture",agent=="orion"?"bolt":"orion",context,[],default);
         using var json=JsonDocument.Parse(capture.Body);
-        var branches=json.RootElement.GetProperty("tools")[0].GetProperty("input_schema").GetProperty("oneOf").EnumerateArray().ToArray();
+        var schema=json.RootElement.GetProperty("tools")[0].GetProperty("input_schema");
+        Assert.False(schema.TryGetProperty("anyOf",out _)); Assert.False(schema.TryGetProperty("oneOf",out _)); Assert.False(schema.TryGetProperty("allOf",out _));
+        var branches=schema.GetProperty("properties").GetProperty("decision").GetProperty("anyOf").EnumerateArray().ToArray();
         Assert.NotEmpty(branches);
         foreach(var branch in branches) {
             var properties=branch.GetProperty("properties");var analysis=properties.GetProperty("analysis").GetProperty("properties");
@@ -197,5 +208,21 @@ public sealed class OfficeTradingCriteriaTests
         // Real observed failure: neutral news + considered memory + CriteriaMet cannot coexist with HOLD.
         var rejected=Analysis(agent,"HOLD","CriteriaMet");
         Assert.False(OfficeTradingCriteria.Valid(rejected,context));
+    }
+    [Theory] [InlineData("aegis")] [InlineData("orion")]
+    public async Task Coupled_envelope_preserves_risk_permission_and_directional_proposal_through_provider_parser(string agent) {
+        var peers=new[]{Peer(0,"nova","BUY","CriteriaMet"),Peer(1,"lyra","HOLD","NoTechnicalTrigger"),Risk(2)};
+        var context=Scope(Context(),agent,peers);var recipient=agent=="orion"?"bolt":"orion";
+        var action=agent=="aegis"?"HOLD":"BUY";var reason=agent=="aegis"?"RiskAllowed":"CriteriaMet";
+        var analysis=Analysis(agent,action,reason);
+        var input=new {recommendation_code=agent=="aegis"?"ReviewLimits":"ObserveStrategy",recipient,evidence_ids=new[]{News.Id},stance="Wait",
+            decision=new {reason_code=reason,analysis=new {hypothesis=analysis.Hypothesis,uncertainty=analysis.Uncertainty,next_lesson=analysis.NextLesson,direction=analysis.Direction,
+                evidence=analysis.Evidence.Select(q=>new{evidence_id=q.EvidenceId,quote=q.Quote}),memory_ids=analysis.MemoryIds,technical_ids=analysis.TechnicalIds,
+                assessment=new{action,news_effect="Neutral",memory_effect="Considered",reason_code=reason}},
+                paper_proposal=new{action,evidence_ids=agent=="aegis"?Array.Empty<string>():new[]{News.Id},memory_ids=agent=="aegis"?Array.Empty<string>():new[]{Case(agent).ToString()},risk_stance=agent=="aegis"?"AllowPaperExperiment":"Veto"}}};
+        var capture=new Capture{Response=JsonSerializer.Serialize(new{id="fixture",usage=new{input_tokens=10,output_tokens=10},stop_reason="tool_use",content=new[]{new{type="tool_use",name="register_message",input}}})};
+        var completion=await new OfficeAgentModel(new(capture),new(){ApiKey="isolated-fixture"}).CompleteAsync(agent,"fixture",recipient,context,[],default);
+        Assert.True(completion.Valid);Assert.Equal(action,completion.PaperProposal!.Action);Assert.Equal(reason,completion.ReasonCode);
+        Assert.Equal(agent=="aegis"?"AllowPaperExperiment":"Veto",completion.PaperProposal.RiskStance);
     }
 }

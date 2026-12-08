@@ -36,7 +36,7 @@ public sealed class OfficeAgentModel(HttpClient http, OfficeAgentOptions options
         var criteria = OfficeTradingCriteria.Read(context);
         if (criteria is not null) system += " NOVO CONTRATO DE CRITÉRIOS: não herde dependência do Fed das memórias antigas. As regras atuais de compra, venda e espera estão em tradeCriteria. Nova interpreta cruzamentos novos; Lyra interpreta extremos das bandas. NewsEffect Supports ou Neutral é compatível com um gatilho técnico; notícia neutra não obriga esperar. Conflicts exige contradição concreta sobre BTC citada, nunca ausência de pronunciamento do Fed. MemoryEffect Considered exige citar um caso próprio disponível; Pending pode ser considerado com incerteza e não é um veto. AdverseReviewed só é permitido para um caso citado cujo resultado revisado foi incompatível. Se não há gatilho, use NoTechnicalTrigger; se faltam dados, use o código disponível. Explique o motivo efetivo e a condição de confirmação ou invalidação da sua função. Não copie alertas macroeconômicos antigos como requisito atual. Zero publicações Bitcoin Core não é falha de fonte. Use uma única notícia e um único caso próprio quando houver referências disponíveis. Para Aegis, RiskAllowed exige risk_stance AllowPaperExperiment; os demais códigos exigem Veto. Orion final segue o gatilho elegível de Nova ou Lyra; um parecer HOLD da outra função não impede seguir o elegível. Propostas opostas na mesma carteira exigem ConflictingSetups. Não invente um novo motivo de espera fora do contrato. Em HOLD use direction Uncertain; BUY Up; SELL Down. A hipótese e a incerteza devem explicar esses critérios locais, sem aguardar o Fed como condição genérica.";
         var technical = OfficeTechnicals.Read(context);
-        if (criteria is not null) system += " INVARIANTE OBRIGATÓRIO: escolha UMA combinação completa do oneOf de register_message, sem misturar campos de combinações diferentes. CriteriaMet exige action igual a tradeCriteria.CandidateAction e direction correspondente (BUY=Up; SELL=Down). HOLD com CriteriaMet é inválido. Neutral + Considered não é motivo para HOLD quando o gatilho está elegível; escreva a incerteza no texto sem contradizer a ação estruturada. Um veto deve usar uma combinação permitida de NewsConflict ou AdverseReviewedMemory e sua evidência real, sem inventar conflito para evitar o gatilho. Para Aegis, RiskAllowed continua action HOLD com risk_stance AllowPaperExperiment. stance e recommendation_code são fala consultiva, não substituem assessment ou paper_proposal.";
+        if (criteria is not null) system += " INVARIANTE OBRIGATÓRIO: reason_code, analysis e paper_proposal ficam dentro do objeto decision de register_message. Escolha UMA combinação completa do anyOf de decision, sem misturar campos de combinações diferentes. CriteriaMet exige action igual a tradeCriteria.CandidateAction e direction correspondente (BUY=Up; SELL=Down). HOLD com CriteriaMet é inválido. Neutral + Considered não é motivo para HOLD quando o gatilho está elegível; escreva a incerteza no texto sem contradizer a ação estruturada. Um veto deve usar uma combinação permitida de NewsConflict ou AdverseReviewedMemory e sua evidência real, sem inventar conflito para evitar o gatilho. Para Aegis, RiskAllowed continua action HOLD com risk_stance AllowPaperExperiment. stance e recommendation_code são fala consultiva, não substituem assessment ou paper_proposal.";
         if (technical is not null) system += " technical é evidência calculada pelo backend sobre candles BTCBRL já fechados no período indicado em technical.Interval (1h ou 15m). Use somente State Ready; caso contrário declare a lacuna. Nunca recalcule com preço em formação ou use valores históricos como atuais. Sma.Relation compara as médias atuais; Sma.Cross compara com a janela anterior, portanto Above não significa CrossedAbove. Bands é envelope percentual em torno da SMA lenta, não Bollinger. Position compara o fechamento, não a cotação intrabar. Cite o Id de Sma ou Bands em analysis.technical_ids somente quando usar essa evidência. Nova deve citar Sma; Lyra deve citar Bands quando disponíveis. Combine os indicadores com pertinência das notícias e memória; divergência não exige consenso nem força operação. Não espere pronunciamento do Fed por regra fixa: explique o que sustenta ou invalida sua hipótese dentro da sua especialidade. Indicador isolado não substitui notícia, memória própria, Aegis ou limites para BUY/SELL.";
         else if (AiPaperDecisionPolicy.Enabled(context)) system += " Este contexto não fornece indicadores técnicos utilizáveis para sua função. Não afirme cruzamentos de médias, banda acionada ou estado de sinal de outra estratégia.";
         if (structured) system += " Neste protocolo, register_message NÃO aceita texto livre. Escolha recommendation_code dentre os códigos permitidos pela sua função; o backend exibirá a recomendação correspondente. Não acrescente fatos, explicações ou campos de texto. Os fatos são mostrados separadamente pelo sistema.";
@@ -140,7 +140,7 @@ public sealed class OfficeAgentModel(HttpClient http, OfficeAgentOptions options
             var tool = JsonSerializer.SerializeToNode(toolDefinitions[0])!.AsObject();
             // Couple fields instead of offering independent enums that suggest invalid HOLD/CriteriaMet combinations.
             // This is schema guidance, not a replacement for the backend validator; no output is normalized into a trade.
-            tool["input_schema"]!["oneOf"] = new JsonArray(OfficeTradingCriteria.Outcomes(criteria).Select(o => {
+            var alternatives = new JsonArray(OfficeTradingCriteria.Outcomes(criteria).Select(o => {
                 var branch = JsonSerializer.SerializeToNode(new { properties = new {
                     reason_code = new { @const = o.ReasonCode },
                     analysis = new { properties = new { direction = new { @const = o.Direction }, assessment = new { properties = new {
@@ -154,6 +154,19 @@ public sealed class OfficeAgentModel(HttpClient http, OfficeAgentOptions options
                 } });
                 return (JsonNode)branch;
             }).ToArray());
+            // Anthropic rejects root-level oneOf/anyOf/allOf. Keep the complete coupled
+            // decision inside one object property; legacy flat responses remain readable.
+            var rootSchema = tool["input_schema"]!.AsObject(); var properties = rootSchema["properties"]!.AsObject();
+            var required = rootSchema["required"]!.AsArray(); var decisionProperties = new JsonObject(); var decisionRequired = new JsonArray();
+            foreach (var field in new[] { "reason_code", "analysis", "paper_proposal" }) {
+                if (properties[field] is not { } value) continue;
+                decisionProperties[field] = value.DeepClone(); properties.Remove(field);
+                var existing = required.FirstOrDefault(x => x?.GetValue<string>() == field); if (existing is not null) required.Remove(existing);
+                decisionRequired.Add(field);
+            }
+            properties["decision"] = new JsonObject { ["type"] = "object", ["properties"] = decisionProperties,
+                ["required"] = decisionRequired, ["additionalProperties"] = false, ["anyOf"] = alternatives };
+            required.Add("decision");
             toolDefinitions[0] = tool;
         }
         if (targets.Length > 0) toolDefinitions.Add(new { name = "consult_specialist", description = "Solicita uma verificação padronizada ao especialista permitido. A resposta será fornecida antes do seu parecer final; não cria ordens.",
@@ -190,6 +203,9 @@ public sealed class OfficeAgentModel(HttpClient http, OfficeAgentOptions options
                 RecipientId = toSpecialist, Stance = "Discuss", ReasonCode = "SpecialistConsultation", ConsultationTarget = toSpecialist, EvidenceIds = [] };
         }
         if (tools[0].GetProperty("name").GetString() != "register_message") return result;
+        var decision = answer.TryGetProperty("decision", out var envelope) ? envelope : answer;
+        if (decision.ValueKind != JsonValueKind.Object || answer.TryGetProperty("decision", out _) &&
+            new[] { "reason_code", "analysis", "paper_proposal" }.Any(field => answer.TryGetProperty(field, out _))) return result;
         string body;
         if (structured) {
             if (!answer.TryGetProperty("recommendation_code", out var code) || code.ValueKind != JsonValueKind.String ||
@@ -203,7 +219,7 @@ public sealed class OfficeAgentModel(HttpClient http, OfficeAgentOptions options
             !answer.TryGetProperty("stance", out var stance) || stance.ValueKind != JsonValueKind.String) return result;
         var state = stance.GetString();
         if (structured && state is not ("Wait" or "Blocked")) return result;
-        if (!answer.TryGetProperty("reason_code", out var reason) || reason.ValueKind != JsonValueKind.String) return result;
+        if (!decision.TryGetProperty("reason_code", out var reason) || reason.ValueKind != JsonValueKind.String) return result;
         var reasonCode = reason.GetString()!;
         string[] refs = [];
         if (answer.TryGetProperty("evidence_ids", out var references)) {
@@ -211,9 +227,9 @@ public sealed class OfficeAgentModel(HttpClient http, OfficeAgentOptions options
             refs = references.EnumerateArray().Select(x => x.GetString()!).ToArray();
         } else if (OfficeSpecialists.IsNew(context)) return result;
         var valid = OfficeAgentTextPolicy.Valid(body, reasonCode, context, state ?? "") && new[] { "Wait", "Discuss", "ReviewPaper", "Blocked" }.Contains(state);
-        var analysis = learns && answer.TryGetProperty("analysis", out var a) ? OfficeLearningPolicy.Parse(a) : null;
+        var analysis = learns && decision.TryGetProperty("analysis", out var a) ? OfficeLearningPolicy.Parse(a) : null;
         AiPaperProposal? proposal = null;
-        if (answer.TryGetProperty("paper_proposal", out var pp)) {
+        if (decision.TryGetProperty("paper_proposal", out var pp)) {
             try { proposal = new(pp.GetProperty("action").GetString()!, pp.GetProperty("evidence_ids").EnumerateArray().Select(x => x.GetString()!).ToArray(),
                 pp.GetProperty("memory_ids").EnumerateArray().Select(x => x.GetString()!).ToArray(), pp.GetProperty("risk_stance").GetString()!); }
             catch (Exception e) when (e is JsonException or InvalidOperationException or KeyNotFoundException) { return result; }
