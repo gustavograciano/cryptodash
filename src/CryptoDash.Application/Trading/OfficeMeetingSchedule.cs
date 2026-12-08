@@ -8,7 +8,7 @@ public static class OfficeMeetingSchedule
 {
     public const string IntradayProfile = "intraday-15m-v1";
     public static OfficeAutoEvaluation Assess(OfficeTechnicalSnapshot? technical, IReadOnlyList<OfficeAgentRunDto> runs,
-        long now, int cooldownSeconds, string crewState, bool operational, bool ended)
+        long now, int cooldownSeconds, string crewState, bool operational, bool ended, string? strategyAgent = null)
     {
         OfficeAutoEvaluation State(string state, string reason, long? next = null) => new(state, reason, technical?.Interval ?? "", technical?.LastCloseTime, next);
         if (ended) return State("Ended", "Período do experimento encerrado; sem novas reuniões.");
@@ -23,7 +23,7 @@ public static class OfficeMeetingSchedule
                 ? "Este fechamento já teve uma tentativa. Notícias e reinício não repetem a reunião paga."
                 : "A tentativa deste fechamento não concluiu uma decisão validada. Não será repetida no mesmo candle; consulte o parecer recusado ou o bloqueio na reunião.")
                 with { AttemptState = attempted.State, RunId = attempted.Id };
-        if (!OfficeTradingCriteria.Setups(technical).Any(s => s.CandidateAction is "BUY" or "SELL"))
+        if (!OfficeTradingCriteria.Setups(technical).Where(s => strategyAgent is null || s.AgentId == strategyAgent).Any(s => s.CandidateAction is "BUY" or "SELL"))
             return State("NoTrigger", "Sem gatilho de compra ou venda neste fechamento; monitoramento continua sem consumir IA.");
         var last = runs.Count == 0 ? (long?)null : runs.Max(r => r.CreatedAt);
         if (last is { } at && now - at < cooldownSeconds * 1000L)

@@ -72,12 +72,12 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
         if (freezeIssue is not null) { state = "RulesChanged"; reason = freezeIssue; }
         var schedule = technical is null ? null : OfficeMeetingSchedule.Assess(technical, runs.Select(Dto).ToArray(), clock.Now,
             paperOptions?.TriggerCooldownSeconds ?? 120, state, detail is not null && !detail.Summary.Paused && detail.Reconciled && detail.Summary.FeedState == "Ready",
-            mandate is not null && clock.Now >= mandate.EndsAt);
+            mandate is not null && clock.Now >= mandate.EndsAt, ParallelPaperPolicy.AgentFor(mandate));
         return new(state, reason, options.Enabled && own, own && options.CredentialsPresent, OfficeAgentPolicy.Model,
             own ? options.DailyBudgetUsd : 0, budget.SpentMicros / 1000000m, budget.ReservedMicros / 1000000m, own ? remaining / 1000000m : 0,
             calls.Count(c => c.State != "Reserved"), clock.Now, Robots(wallets, detail, runs, calls, state, active, await trading.OfficeDesksAsync(userId, ct), technical), runs.Select(Dto).ToList(),
             knowledge is null ? OfficeKnowledgeSnapshot.Empty(clock.Now) : await knowledge.GetAsync(ct),
-            technical, technical is not null ? OfficeTradingCriteria.Setups(technical) : null,
+            technical, technical is not null ? OfficeTradingCriteria.Setups(technical).Where(x => ParallelPaperPolicy.AgentFor(mandate) is not { } strategy || x.AgentId == strategy).ToArray() : null,
             paperOptions?.IntradayEnabled == true ? hourly : null, schedule);
     }
     private async Task<OfficeTechnicalSnapshot> TechnicalAsync(TradingDetailDto detail, CancellationToken ct) {
@@ -111,11 +111,11 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
             t.DatasetId == technical.DatasetId && t.LastCloseTime == technical.LastCloseTime && t.ParameterVersion == technical.ParameterVersion) is { } attempted) return attempted;
         if (intradayMode && (technical?.State != "Ready" || snapshot.AutoEvaluation?.State is not ("Eligible" or "AlreadyEvaluated")))
             throw new TradingValidationException(snapshot.AutoEvaluation?.Reason ?? "Série intradiária indisponível.");
-        var context = JsonSerializer.Serialize(new { evaluationProfile = intradayMode ? OfficeMeetingSchedule.IntradayProfile : null, criteriaProtocol = mandate is null ? null : OfficeTradingCriteria.Version, technicalProtocol = technical?.Protocol, technical, newsProtocol = OfficeCryptoNews.Version, paperMandate = mandate is null ? null : new { policy = mandate.PolicyVersion, paperOnly = true, mandate.StartedAt, mandate.EndsAt, technicalSignals = technical?.State,
+        var context = JsonSerializer.Serialize(new { strategyAgent = ParallelPaperPolicy.AgentFor(mandate), evaluationProfile = intradayMode ? OfficeMeetingSchedule.IntradayProfile : null, criteriaProtocol = mandate is null ? null : OfficeTradingCriteria.Version, technicalProtocol = technical?.Protocol, technical, newsProtocol = OfficeCryptoNews.Version, paperMandate = mandate is null ? null : new { policy = mandate.PolicyVersion, paperOnly = true, mandate.StartedAt, mandate.EndsAt, technicalSignals = technical?.State,
                 rules = "HOLD por padrão. BUY/SELL exige notícia pertinente com citação exata, memória anterior própria e revisão Aegis. Não invente causa nem lucro. Limite por entrada 10%, exposição 50%, perda diária planejada 3%, seis intenções/dia. Memórias Pending são hipóteses sem resultado validado." }, observedAt = clock.Now, environment = detail.Summary.Environment,
             teamProtocol = OfficeSpecialists.Version,
             analysisProtocol = learning is null ? "" : OfficeLearningPolicy.Version,
-            memory = learning is null ? [] : await learning.ReadAsync(userId, null, ct),
+            memory = learning is null ? [] : ParallelPaperPolicy.AgentFor(mandate) is not null ? await learning.ReadWalletAsync(userId, walletId, ct) : await learning.ReadAsync(userId, null, ct),
             learningDataset = new { detail.Dataset.Id, detail.Dataset.Symbol, detail.Dataset.Interval },
             knowledge = newsSnapshot,
             wallet = new { walletId, detail.Summary.StrategyVersion, detail.Summary.InitialCash, detail.Summary.Equity, detail.Summary.RealizedPnl, detail.Summary.Fees, detail.Summary.Paused, detail.ParameterVersion, detail.Parameters,
@@ -157,7 +157,8 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
         var turns = Turns(run).ToList(); var rejected = false;
         var modern = OfficeSpecialists.IsNew(run.ContextJson);
         var steps = (modern ? OfficeSpecialists.Steps : [("orion", "equipe"), ("nova", "orion"), ("lyra", "orion"), ("aegis", "orion"), ("orion", "bolt")])
-            .Select((x, i) => (Agent: x.Item1, Recipient: x.Item2, AllowConsultation: modern && i < 8, ConsultationId: "")).ToList();
+            .Where(x => ParallelPaperPolicy.AgentFor(currentMandate) is not { } assigned || x.Item1 is not ("nova" or "lyra") || x.Item1 == assigned)
+            .Select((x, i) => (Agent: x.Item1, Recipient: x.Item2, AllowConsultation: modern && i < (ParallelPaperPolicy.AgentFor(currentMandate) is null ? 8 : 7), ConsultationId: "")).ToList();
         var consulted = new HashSet<string>();
         try {
             for (var stepIndex = 0; stepIndex < steps.Count; stepIndex++) {
@@ -174,7 +175,7 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
                     var result = await model.CompleteAsync(agentId, role, recipient, context, turns, ct);
                     var asks = result.ConsultationTarget != "";
                     var validQuestion = asks && canAsk && !consulted.Contains(result.ConsultationTarget) &&
-                        OfficeSpecialists.CanConsult(agentId, result.ConsultationTarget) && result.Text == OfficeSpecialists.Question(result.ConsultationTarget);
+                        OfficeSpecialists.CanConsult(agentId, result.ConsultationTarget) && ParallelPaperPolicy.AllowsConsultation(run.ContextJson, result.ConsultationTarget) && result.Text == OfficeSpecialists.Question(result.ConsultationTarget);
                     result = result with { Valid = result.Valid && OfficeSpecialists.ValidEvidence(result, context) &&
                         (asks ? validQuestion : OfficeAgentTextPolicy.Valid(result.Text, result.ReasonCode, context, result.Stance) &&
                             (!modern || OfficeSpecialists.ValidRecommendation(agentId, result.Text, context)) &&

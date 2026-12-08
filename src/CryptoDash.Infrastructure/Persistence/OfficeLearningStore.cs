@@ -10,9 +10,12 @@ namespace CryptoDash.Infrastructure.Persistence;
 public sealed class OfficeLearningStore(AppDbContext db, OfficeAgentClock clock) : IOfficeLearning
 {
     private const long Hour = 3600000;
-    public async Task<IReadOnlyList<OfficeMemory>> ReadAsync(int userId, string? agentId, CancellationToken ct)
+    public Task<IReadOnlyList<OfficeMemory>> ReadAsync(int userId, string? agentId, CancellationToken ct) => ReadCoreAsync(userId, agentId, null, ct);
+    public Task<IReadOnlyList<OfficeMemory>> ReadWalletAsync(int userId, Guid walletId, CancellationToken ct) => ReadCoreAsync(userId, null, walletId, ct);
+    private async Task<IReadOnlyList<OfficeMemory>> ReadCoreAsync(int userId, string? agentId, Guid? walletId, CancellationToken ct)
     {
         var query = db.Set<OfficeLearningNote>().AsNoTracking().Where(x => x.UserId == userId);
+        if (walletId is not null) query = query.Where(x => x.WalletId == walletId);
         if (agentId is not null) query = query.Where(x => x.AgentId == agentId);
         var rows = await query.OrderByDescending(x => x.CreatedAt).Take(agentId is null ? 128 : 32).ToListAsync(ct);
         var reviewed = await query.Where(x => x.State == "Reviewed" || x.State == "InsufficientData")
@@ -77,9 +80,12 @@ public sealed class OfficeLearningStore(AppDbContext db, OfficeAgentClock clock)
         await db.SaveChangesAsync(ct);
         // Bounded working memory. Full source transcripts remain immutable in office_agent_runs.
         foreach (var agent in OfficeAgentService.Roster.Where(x => x.Ai)) {
-            var obsolete = await db.Set<OfficeLearningNote>().Where(x => x.UserId == userId && x.AgentId == agent.Id)
-                .OrderByDescending(x => x.CreatedAt).Skip(256).Select(x => x.Id).ToListAsync(ct);
-            if (obsolete.Count > 0) await db.Set<OfficeLearningNote>().Where(x => obsolete.Contains(x.Id)).ExecuteDeleteAsync(ct);
+            var wallets = await db.Set<OfficeLearningNote>().Where(x => x.UserId == userId && x.AgentId == agent.Id).Select(x => x.WalletId).Distinct().ToListAsync(ct);
+            foreach (var wallet in wallets) {
+                var obsolete = await db.Set<OfficeLearningNote>().Where(x => x.UserId == userId && x.AgentId == agent.Id && x.WalletId == wallet)
+                    .OrderByDescending(x => x.CreatedAt).Skip(256).Select(x => x.Id).ToListAsync(ct);
+                if (obsolete.Count > 0) await db.Set<OfficeLearningNote>().Where(x => obsolete.Contains(x.Id)).ExecuteDeleteAsync(ct);
+            }
         }
     }
     public static void Review(OfficeLearningNote note, IReadOnlyList<Candle> candles, long now)

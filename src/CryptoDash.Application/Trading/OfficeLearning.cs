@@ -15,6 +15,7 @@ public interface IOfficeLearning
 {
     Task SyncAsync(int userId, CancellationToken ct);
     Task<IReadOnlyList<OfficeMemory>> ReadAsync(int userId, string? agentId, CancellationToken ct);
+    async Task<IReadOnlyList<OfficeMemory>> ReadWalletAsync(int userId, Guid walletId, CancellationToken ct) => (await ReadAsync(userId, null, ct)).Where(x => x.WalletId == walletId).ToArray();
 }
 public static partial class OfficeLearningPolicy
 {

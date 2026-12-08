@@ -54,6 +54,17 @@ public static class TradingMapping
             e.HasIndex(x => new { x.UserId, x.IdempotencyKey }).IsUnique(); e.HasIndex(x => x.WalletId).IsUnique();
             e.HasOne<TradingWallet>().WithMany().HasForeignKey(x => x.WalletId).OnDelete(DeleteBehavior.Restrict);
         });
+        b.Entity<ParallelPaperExperiment>(e => { e.ToTable("parallel_paper_experiments"); e.HasKey(x => x.Id); e.Property(x => x.Id).ValueGeneratedNever();
+            e.HasIndex(x => x.UserId).IsUnique();
+            e.HasOne<TradingWallet>().WithMany().HasForeignKey(x => x.NovaWalletId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<TradingWallet>().WithMany().HasForeignKey(x => x.LyraWalletId).OnDelete(DeleteBehavior.Restrict);
+        });
+        b.Entity<ParallelPaperOrderSlot>(e => { e.ToTable("parallel_paper_order_slots"); e.HasKey(x => new { x.UserId, x.DayUtc, x.Slot });
+            e.HasIndex(x => x.IntentId).IsUnique(); e.ToTable(t => t.HasCheckConstraint("ck_parallel_slot", "slot >= 0 AND slot < 6"));
+            e.HasOne<AiPaperIntent>().WithOne().HasForeignKey<ParallelPaperOrderSlot>(x => x.IntentId).OnDelete(DeleteBehavior.Restrict);
+        });
+        foreach (var entity in b.Model.GetEntityTypes().Where(x => x.ClrType.Name.StartsWith("ParallelPaper")))
+        foreach (var property in entity.GetProperties()) property.SetColumnName(System.Text.RegularExpressions.Regex.Replace(property.Name, "([a-z0-9])([A-Z])", "$1_$2").ToLowerInvariant());
         b.Entity<AiPaperExtension>(e => { e.ToTable("ai_paper_extensions"); e.HasKey(x => x.WalletId); e.Property(x => x.WalletId).ValueGeneratedNever();
             e.HasOne<TradingWallet>().WithOne().HasForeignKey<AiPaperExtension>(x => x.WalletId).OnDelete(DeleteBehavior.Restrict);
         });

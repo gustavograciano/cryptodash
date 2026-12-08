@@ -4,10 +4,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CryptoDash.Infrastructure.Persistence;
 
-public sealed class OfficeAgentStore(AppDbContext db) : IOfficeAgentStore
+public sealed class OfficeAgentStore(AppDbContext db, ISharedOfficeBudget? shared = null) : IOfficeAgentStore
 {
     public async Task<OfficeAgentBudget> BudgetAsync(string day, CancellationToken ct)
-        => await db.Set<OfficeAgentBudget>().AsNoTracking().SingleOrDefaultAsync(x => x.DayUtc == day, ct) ?? new() { DayUtc = day };
+        => shared is not null ? await shared.BudgetAsync(day, ct) : await db.Set<OfficeAgentBudget>().AsNoTracking().SingleOrDefaultAsync(x => x.DayUtc == day, ct) ?? new() { DayUtc = day };
     public async Task<IReadOnlyList<OfficeAgentCall>> CallsAsync(int userId, string day, CancellationToken ct)
         => await db.Set<OfficeAgentCall>().AsNoTracking().Where(x => x.UserId == userId && x.DayUtc == day).OrderBy(x => x.CreatedAt).Take(500).ToListAsync(ct);
     public async Task<IReadOnlyList<OfficeAgentRun>> RunsAsync(int userId, Guid? walletId, CancellationToken ct)
@@ -60,6 +60,14 @@ public sealed class OfficeAgentStore(AppDbContext db) : IOfficeAgentStore
         var day = OfficeAgentPolicy.Day(now);
         // Avoid starting a billable request across the UTC daily boundary.
         if (DateTimeOffset.FromUnixTimeMilliseconds(now).TimeOfDay > TimeSpan.FromHours(24) - TimeSpan.FromMinutes(1)) return null;
+        if (shared is not null) {
+            var reservation = new OfficeAgentCall { RunId = run.Id, UserId = run.UserId, Sequence = sequence, AgentId = agentId, DayUtc = day,
+                CreatedAt = now, ReservedMicros = OfficeAgentPolicy.MaxCallMicros };
+            if (!await shared.ReserveAsync(reservation, run.WalletId, limit, ct)) return null;
+            db.Add(reservation);
+            try { await db.SaveChangesAsync(ct); return reservation; }
+            catch { db.Entry(reservation).State = EntityState.Detached; await shared.UnknownAsync(reservation.Id, CancellationToken.None); throw; }
+        }
         if (!await db.Set<OfficeAgentBudget>().AnyAsync(x => x.DayUtc == day, ct)) {
             var budget = new OfficeAgentBudget { DayUtc = day }; db.Add(budget);
             try { await db.SaveChangesAsync(ct); }
@@ -76,19 +84,20 @@ public sealed class OfficeAgentStore(AppDbContext db) : IOfficeAgentStore
         try { await db.SaveChangesAsync(ct); await transaction.CommitAsync(ct); return call; }
         catch { db.Entry(call).State = EntityState.Detached; throw; }
     }
-    public async Task SentAsync(OfficeAgentCall call, CancellationToken ct) { call.State = "Sent"; await db.SaveChangesAsync(ct); }
+    public async Task SentAsync(OfficeAgentCall call, CancellationToken ct) { if (shared is not null) await shared.SentAsync(call.Id, ct); call.State = "Sent"; await db.SaveChangesAsync(ct); }
     public async Task SettleAsync(OfficeAgentCall call, OfficeAgentCompletion result, CancellationToken ct)
     {
         if (result.InputTokens < 0 || result.OutputTokens < 0) throw new TradingValidationException("Uso negativo de tokens recusado.");
         var cost = OfficeAgentPolicy.Cost(result.InputTokens, result.OutputTokens);
         var violation = result.InputTokens > OfficeAgentPolicy.MaxInputTokens || result.OutputTokens > OfficeAgentPolicy.MaxOutputTokens || cost > call.ReservedMicros;
+        if (shared is not null) await shared.SettleAsync(call, cost, violation ? "BudgetReview" : result.Valid ? "Succeeded" : "Rejected", violation, ct);
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
         // Only a currently Sent call can settle once; no double release on replay.
         var settled = await db.Set<OfficeAgentCall>().Where(x => x.Id == call.Id && x.State == "Sent")
             .ExecuteUpdateAsync(x => x.SetProperty(c => c.State, violation ? "BudgetReview" : result.Valid ? "Succeeded" : "Rejected")
                 .SetProperty(c => c.ActualMicros, cost).SetProperty(c => c.InputTokens, result.InputTokens).SetProperty(c => c.OutputTokens, result.OutputTokens)
                 .SetProperty(c => c.ProviderRequestId, result.RequestId), ct);
-        if (settled == 1) await db.Set<OfficeAgentBudget>().Where(x => x.DayUtc == call.DayUtc)
+        if (settled == 1 && shared is null) await db.Set<OfficeAgentBudget>().Where(x => x.DayUtc == call.DayUtc)
             .ExecuteUpdateAsync(x => x.SetProperty(b => b.ReservedMicros, b => b.ReservedMicros - call.ReservedMicros)
                 .SetProperty(b => b.SpentMicros, b => b.SpentMicros + cost).SetProperty(b => b.Halted, b => b.Halted || violation), ct);
         await transaction.CommitAsync(ct); db.Entry(call).State = EntityState.Detached;
@@ -96,6 +105,7 @@ public sealed class OfficeAgentStore(AppDbContext db) : IOfficeAgentStore
     }
     public async Task UnknownAsync(OfficeAgentCall call, CancellationToken ct)
     {
+        if (shared is not null) await shared.UnknownAsync(call.Id, ct);
         await db.Set<OfficeAgentCall>().Where(x => x.Id == call.Id && (x.State == "Sent" || x.State == "Reserved"))
             .ExecuteUpdateAsync(x => x.SetProperty(c => c.State, "Unknown"), ct);
         db.Entry(call).State = EntityState.Detached;

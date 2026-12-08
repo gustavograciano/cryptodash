@@ -117,7 +117,7 @@ public static class OfficeSpecialists
         var p = Profile(agent, AiPaperDecisionPolicy.Enabled(context), expanded, technical?.State == "Ready");
         if (technical is not null) { root["technical"] = JsonSerializer.SerializeToNode(OfficeTechnicals.Scope(technical, agent)); root["technicalRole"] = agent; }
         root["specialty"] = JsonSerializer.SerializeToNode(p);
-        root["consultationTargets"] = JsonSerializer.SerializeToNode(allowConsultation ? p.Consults.Except(consulted ?? []).ToArray() : []);
+        root["consultationTargets"] = JsonSerializer.SerializeToNode(allowConsultation ? p.Consults.Except(consulted ?? []).Where(target => ParallelPaperPolicy.AllowsConsultation(context, target)).ToArray() : []);
         root["callObservedAt"] = now;
         if (root["knowledge"] is JsonObject knowledge && knowledge["Items"] is JsonArray items) {
             if (expanded) knowledge["Items"] = JsonSerializer.SerializeToNode(OfficeCryptoNews.Select(items.Deserialize<OfficeNewsItem[]>() ?? [], now, agent, p.Sources));

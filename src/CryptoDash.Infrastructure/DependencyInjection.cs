@@ -49,6 +49,19 @@ public static class DependencyInjection
             tentativas: 2, atrasoBase: TimeSpan.FromSeconds(2), timeoutTotal: TimeSpan.FromSeconds(45));
         services.AddHostedService<BinancePaperWorker>();
         var aiPaper = new CryptoDash.Application.Trading.AiPaperOptions(); config.GetSection("AiPaper").Bind(aiPaper); aiPaper.Validate(); services.AddSingleton(aiPaper);
+        var parallel = new CryptoDash.Application.Trading.ParallelPaperOptions(); config.GetSection("ParallelPaper").Bind(parallel); services.AddSingleton(parallel);
+        services.AddScoped<CryptoDash.Application.Trading.IParallelPaperRepository, ParallelPaperRepository>();
+        services.AddSingleton<CryptoDash.Application.Trading.IParallelPaperParent, CryptoDash.Application.Trading.DisabledParallelPaperParent>();
+        if (parallel.Enabled) {
+            if (!provider.Equals("Sqlite", StringComparison.OrdinalIgnoreCase) || parallel.ParentWalletId == Guid.Empty || string.IsNullOrWhiteSpace(parallel.SharedBudgetConnectionString))
+                throw new InvalidOperationException("Paralelo exige SQLite isolado, carteira original e orçamento compartilhado existente.");
+            var ownPath = System.IO.Path.GetFullPath(new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(conn).DataSource);
+            var sharedPath = System.IO.Path.GetFullPath(new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(parallel.SharedBudgetConnectionString).DataSource);
+            if (ownPath.Equals(sharedPath, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("Banco paralelo deve ser separado do banco congelado.");
+            services.AddSingleton(new SharedOfficeBudget(parallel.SharedBudgetConnectionString));
+            services.AddSingleton<CryptoDash.Application.Trading.ISharedOfficeBudget>(sp => sp.GetRequiredService<SharedOfficeBudget>());
+            services.AddSingleton<CryptoDash.Application.Trading.IParallelPaperParent>(sp => sp.GetRequiredService<SharedOfficeBudget>());
+        }
         services.AddScoped<AiPaperRepository>();
         services.AddScoped<CryptoDash.Application.Trading.IAiPaperRepository>(sp => sp.GetRequiredService<AiPaperRepository>());
         services.AddScoped<CryptoDash.Application.Trading.IAiPaperMandateReader>(sp => sp.GetRequiredService<AiPaperRepository>());
@@ -90,6 +103,7 @@ public static class DependencyInjection
             code = new[] { typeof(CryptoDash.Application.Trading.AiPaperPolicy).Assembly, typeof(DependencyInjection).Assembly, typeof(CryptoDash.Domain.Entities.TradingWallet).Assembly }
                 .Select(a => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(a.Location)))).ToArray(),
             paperOptions, aiPaper, knowledge.Enabled,
+            parallel = new { parallel.Enabled, parallel.ParentWalletId, budgetSourceHash = CryptoDash.Application.Trading.AiPaperFrozenProfile.Hash(parallel.SharedBudgetConnectionString), protocol = CryptoDash.Application.Trading.ParallelPaperPolicy.Version },
             agents = new { officeAgents.Enabled, officeAgents.AutoMeetings, officeAgents.Model, officeAgents.OwnerUserId, officeAgents.DailyBudgetUsd },
             accounting = new { CryptoDash.Application.Trading.AiPaperAccounting.UsdBrlRate, CryptoDash.Application.Trading.AiPaperAccounting.FxDate, CryptoDash.Application.Trading.AiPaperAccounting.FxSource },
             realMoneyEnabled = false, testnetEnabled = testnet.Enabled, liveEnabled = testnet.LiveEnabled

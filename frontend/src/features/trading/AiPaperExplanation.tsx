@@ -18,10 +18,10 @@ interface Explanation {
 const agent = (id: string) => ({ orion: 'Orion', aegis: 'Aegis', macro: 'Ceres', nomos: 'Nomos', bit: 'Satoshi', relay: 'Relay', nova: 'Nova', lyra: 'Lyra' }[id] ?? id);
 const state = (value: string) => ({ Completed: 'concluída', NeedsReview: 'exige revisão', Running: 'em andamento', Failed: 'falhou', BudgetExhausted: 'orçamento esgotado' }[value] ?? value);
 const date = (at: number) => new Date(at).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
-export default function AiPaperExplanation({ walletId, runId }: { walletId: string; runId: string }) {
+export default function AiPaperExplanation({ walletId, runId, apiBase = '' }: { walletId: string; runId: string; apiBase?: string }) {
   const [open, setOpen] = useState(false);
-  const query = useQuery({ queryKey: ['ai-paper-explanation', walletId, runId], enabled: open,
-    queryFn: async () => (await apiClient.get<Explanation>(`/trading/ai-paper/${walletId}/decisions/${runId}`)).data });
+  const query = useQuery({ queryKey: ['ai-paper-explanation', apiBase, walletId, runId], enabled: open,
+    queryFn: async () => (await apiClient.get<Explanation>(`${apiBase}/trading/ai-paper/${walletId}/decisions/${runId}`)).data });
   const data = query.data;
   return <div className="ai-explanation"><button className="ai-evidence-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Fechar evidências' : 'Ver notícias, memória e motivo'}</button>
     {open && <div>{query.isPending ? <p role="status">Lendo o registro da reunião…</p> : query.isError ? <p role="alert">Não foi possível consultar as evidências desta reunião.</p> : data && <>

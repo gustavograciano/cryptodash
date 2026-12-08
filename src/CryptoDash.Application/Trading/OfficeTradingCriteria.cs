@@ -41,10 +41,10 @@ public static class OfficeTradingCriteria
     }
     public static string Context(string context, string agent, string recipient, IReadOnlyList<OfficeAgentTurn> priorTurns, long now) {
         if (!Enabled(context) || !(agent is "nova" or "lyra" or "aegis" || agent == "orion" && recipient == "bolt")) return context;
-        var root = JsonNode.Parse(context)!.AsObject(); var technical = OfficeTechnicals.Read(context); var setups = Setups(technical);
+        var root = JsonNode.Parse(context)!.AsObject(); var technical = OfficeTechnicals.Read(context); var selectedAgent = ParallelPaperPolicy.AgentIn(context); var setups = Setups(technical).Where(s => selectedAgent is null || s.AgentId == selectedAgent).ToArray();
         var own = setups.SingleOrDefault(s => s.AgentId == agent);
         // Only accepted, explicitly assessed advice from this meeting can support the coordinator.
-        var peers = priorTurns.Where(t => t.Source == "Anthropic" && t.AgentId is "nova" or "lyra")
+        var peers = priorTurns.Where(t => t.Source == "Anthropic" && t.AgentId is "nova" or "lyra").Where(t => selectedAgent is null || t.AgentId == selectedAgent)
             .GroupBy(t => t.AgentId).Select(g => g.Last()).Select(t => t.Analysis?.Assessment?.Action)
             .Where(a => a is "BUY" or "SELL").Distinct().ToArray();
         var candidate = own?.CandidateAction ?? (peers.Length == 1 ? peers[0]! : "HOLD");

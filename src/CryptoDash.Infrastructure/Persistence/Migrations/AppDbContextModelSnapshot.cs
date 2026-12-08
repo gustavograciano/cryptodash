@@ -885,6 +885,93 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                     b.ToTable("office_news_feeds", (string)null);
                 });
 
+            modelBuilder.Entity("CryptoDash.Domain.Entities.ParallelPaperExperiment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<long>("EndsAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("ends_at");
+
+                    b.Property<Guid>("LyraWalletId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("lyra_wallet_id");
+
+                    b.Property<Guid>("NovaWalletId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("nova_wallet_id");
+
+                    b.Property<string>("ParentRulesHash")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("parent_rules_hash");
+
+                    b.Property<Guid>("ParentWalletId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("parent_wallet_id");
+
+                    b.Property<string>("Protocol")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("protocol");
+
+                    b.Property<long>("StartedAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("started_at");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_parallel_paper_experiments");
+
+                    b.HasIndex("LyraWalletId")
+                        .HasDatabaseName("ix_parallel_paper_experiments_lyra_wallet_id");
+
+                    b.HasIndex("NovaWalletId")
+                        .HasDatabaseName("ix_parallel_paper_experiments_nova_wallet_id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_parallel_paper_experiments_user_id");
+
+                    b.ToTable("parallel_paper_experiments", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.ParallelPaperOrderSlot", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.Property<string>("DayUtc")
+                        .HasColumnType("text")
+                        .HasColumnName("day_utc");
+
+                    b.Property<int>("Slot")
+                        .HasColumnType("integer")
+                        .HasColumnName("slot");
+
+                    b.Property<Guid>("IntentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("intent_id");
+
+                    b.HasKey("UserId", "DayUtc", "Slot")
+                        .HasName("pk_parallel_paper_order_slots");
+
+                    b.HasIndex("IntentId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_parallel_paper_order_slots_intent_id");
+
+                    b.ToTable("parallel_paper_order_slots", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_parallel_slot", "slot >= 0 AND slot < 6");
+                        });
+                });
+
             modelBuilder.Entity("CryptoDash.Domain.Entities.PriceHistory", b =>
                 {
                     b.Property<long>("Id")
@@ -2090,6 +2177,33 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_office_learning_notes_office_agent_run_run_id");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.ParallelPaperExperiment", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.TradingWallet", null)
+                        .WithMany()
+                        .HasForeignKey("LyraWalletId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_parallel_paper_experiments_trading_wallets_lyra_wallet_id");
+
+                    b.HasOne("CryptoDash.Domain.Entities.TradingWallet", null)
+                        .WithMany()
+                        .HasForeignKey("NovaWalletId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_parallel_paper_experiments_trading_wallets_nova_wallet_id");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.ParallelPaperOrderSlot", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.AiPaperIntent", null)
+                        .WithOne()
+                        .HasForeignKey("CryptoDash.Domain.Entities.ParallelPaperOrderSlot", "IntentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_parallel_paper_order_slots_ai_paper_intent_intent_id");
                 });
 
             modelBuilder.Entity("CryptoDash.Domain.Entities.PriceHistory", b =>

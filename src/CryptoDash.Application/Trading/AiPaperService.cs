@@ -4,7 +4,7 @@ using CryptoDash.Domain.Entities;
 namespace CryptoDash.Application.Trading;
 
 public sealed class AiPaperService(IAiPaperRepository repository, ITradingRepository trading, TradingService view,
-    IAiPaperQuoteFeed feed, AiPaperOptions options, OfficeAgentOptions agents, TimeProvider clock, AiPaperFrozenProfile? frozenProfile = null)
+    IAiPaperQuoteFeed feed, AiPaperOptions options, OfficeAgentOptions agents, TimeProvider clock, AiPaperFrozenProfile? frozenProfile = null, ParallelPaperOptions? parallelOptions = null)
 {
     public async Task<AiPaperReport?> CurrentAsync(int userId, CancellationToken ct) {
         var scenario = await repository.FindAsync(userId, null, "brl-1500-v1", ct);
@@ -12,6 +12,7 @@ public sealed class AiPaperService(IAiPaperRepository repository, ITradingReposi
     }
     public async Task<AiPaperReport> StartAsync(int userId, CreateAiPaperRequest request, CancellationToken ct) {
         if (userId != agents.OwnerUserId) throw new KeyNotFoundException();
+        if (parallelOptions?.Enabled == true) throw new TradingValidationException("Esta instância aceita somente ativação conjunta de Nova e Lyra pelo experimento paralelo.");
         if (await repository.FindAsync(userId, null, "brl-1500-v1", ct) is { } existing) return await GetAsync(userId, existing.WalletId, ct);
         if (!options.Enabled) throw new TradingValidationException("Experimento paper IA desabilitado.");
         if ((await trading.ListAsync(userId, ct)).Count >= 20) throw new TradingValidationException("Limite de contas virtuais atingido.");
@@ -100,7 +101,7 @@ public sealed class AiPaperService(IAiPaperRepository repository, ITradingReposi
         var attribution = AiPaperAccounting.Calculate(s, detail, await repository.CostsAsync(userId, walletId, s.StartedAt, cutoff, ct));
         var frozen = await repository.ExtensionAsync(userId, walletId, ct);
         AiPaperFreezeReport? freeze = frozen is null ? null : new(frozen,
-            frozenProfile is not null && frozen.RulesHash == AiPaperFrozenProfile.Hash(frozen.RulesJson) && frozen.RulesJson == frozenProfile.Rules(detail.ParameterVersion) ? "Frozen" : "RulesChanged",
+            frozenProfile is not null && frozen.RulesHash == AiPaperFrozenProfile.Hash(frozen.RulesJson) && frozen.RulesJson == frozenProfile.Rules(detail.ParameterVersion, ParallelPaperPolicy.AgentFor(s)) ? "Frozen" : "RulesChanged",
             AiPaperAccounting.Prospective(frozen, s, attribution, await repository.CostsAsync(userId, walletId, frozen.FrozenAt, cutoff, ct)));
         return new(s, detail, attribution.ConservativeNetBrl, hold, attribution.IncrementalNetBrl, ended,
             fresh ? ended ? "Ended" : "Live" : "Stale", await repository.IntentsAsync(userId, walletId, ct), DailyBudgetUsd: agents.DailyBudgetUsd, Attribution: attribution, Freeze: freeze);

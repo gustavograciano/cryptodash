@@ -19,6 +19,20 @@ public sealed class OfficeAgentWorker(IServiceScopeFactory scopes, OfficeAgentOp
                     nextAuto = DateTimeOffset.UtcNow.AddSeconds(30);
                     var trading = scope.ServiceProvider.GetRequiredService<TradingService>();
                     var wallets = await trading.ListAsync(options.OwnerUserId, ct);
+                    var parallel = scope.ServiceProvider.GetRequiredService<ParallelPaperOptions>();
+                    if (parallel.Enabled) {
+                        var plan = await scope.ServiceProvider.GetRequiredService<IParallelPaperRepository>().FindAsync(options.OwnerUserId, ct);
+                        if (plan is not null) {
+                            var candidates = new List<(Guid Id, OfficeCrewSnapshot Snapshot)>();
+                            foreach (var id in new[] { plan.NovaWalletId, plan.LyraWalletId }) {
+                                if (wallets.Any(w => w.WalletId == id && !w.Paused && w.FeedState == "Ready")) candidates.Add((id, await agents.GetAsync(options.OwnerUserId, id, ct)));
+                            }
+                            foreach (var (id,status) in candidates.OrderBy(x => x.Snapshot.Runs.Count == 0 ? 0 : x.Snapshot.Runs.Max(r => r.CreatedAt)))
+                                if (status.State == "Ready" && status.AutoEvaluation?.State == "Eligible" && status.Knowledge?.Sources.Any(s => s.State == "NeverFetched") != true)
+                                    await agents.RequestAsync(options.OwnerUserId, id, ct);
+                        }
+                        continue;
+                    }
                     var experiment = wallets.FirstOrDefault(w => w.StrategyVersion == AiPaperPolicy.Version);
                     var wallet = experiment is not null ? (!experiment.Paused && experiment.FeedState == "Ready" ? experiment : null) : wallets.FirstOrDefault(w => w.Environment == "Paper" && w.LastOpenTime is not null);
                     if (wallet is not null) {

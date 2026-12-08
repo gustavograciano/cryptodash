@@ -50,14 +50,14 @@ public static class AiPaperAccounting
 public sealed record AiPaperFrozenProfile(string Json)
 {
     public static string Hash(string text) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)));
-    public string Rules(string parameterVersion) => JsonSerializer.Serialize(new { protocol = "paper-seven-day-freeze-v1", runtime = Json, parameterVersion });
+    public string Rules(string parameterVersion, string? strategyAgent = null) => JsonSerializer.Serialize(new { protocol = "paper-seven-day-freeze-v1", runtime = Json, parameterVersion, strategyAgent });
 }
 public interface IAiPaperFreezeGate { Task<string?> IssueAsync(int userId, Guid walletId, string parameterVersion, CancellationToken ct); }
 public sealed class AiPaperFreezeGate(IAiPaperRepository repository, AiPaperFrozenProfile profile) : IAiPaperFreezeGate
 {
     public async Task<string?> IssueAsync(int userId, Guid walletId, string parameterVersion, CancellationToken ct) {
         var f = await repository.ExtensionAsync(userId, walletId, ct);
-        return f is not null && (f.RulesHash != AiPaperFrozenProfile.Hash(f.RulesJson) || f.RulesJson != profile.Rules(parameterVersion))
+        return f is not null && (f.RulesHash != AiPaperFrozenProfile.Hash(f.RulesJson) || f.RulesJson != profile.Rules(parameterVersion, ParallelPaperPolicy.AgentFor(await repository.FindAsync(userId, walletId, null, ct))))
             ? "Regras congeladas divergentes; novas reuniões e intenções bloqueadas. Proteções existentes preservadas." : null;
     }
 }

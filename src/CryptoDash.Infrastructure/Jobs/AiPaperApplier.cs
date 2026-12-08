@@ -56,6 +56,9 @@ public sealed class AiPaperApplier(IServiceScopeFactory scopes, AiPaperOptions o
             if (await sp.GetRequiredService<IAiPaperFreezeGate>().IssueAsync(run.UserId, wallet.Id, parameterVersion, ct) is { } freezeIssue) {
                 action = "HOLD"; reason = freezeIssue;
             }
+            if (ParallelPaperPolicy.AgentFor(scenario) is not null && await sp.GetRequiredService<IParallelPaperRepository>().OrderSlotsAsync(run.UserId, OfficeAgentPolicy.Day(now), ct) >= ParallelPaperPolicy.MaxIntentsPerDay) {
+                action = "HOLD"; reason = "Teto diário conjunto de seis intenções IA de Nova e Lyra atingido; proteções preservadas.";
+            }
             var d = TradingEngine.RecordAiPaper(account, wallet, run.Id, action, session.LastPrice > 0 ? session.LastPrice : scenario.LastPriceBrl, now, reconciled, reason);
             var intent = new AiPaperIntent { Id = run.Id, UserId = run.UserId, WalletId = wallet.Id, CreatedAt = now, RequestedAction = requested,
                 State = d.Orders.Count > 0 ? "PendingExecution" : requested == "HOLD" ? "Hold" : "Rejected", Reason = reason + " " + d.RiskReason,

@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CryptoDash.Infrastructure.Persistence;
 
-public sealed class AiPaperRepository(AppDbContext db) : IAiPaperRepository, IAiPaperMandateReader
+public sealed class AiPaperRepository(AppDbContext db, ISharedOfficeBudget? shared = null) : IAiPaperRepository, IAiPaperMandateReader
 {
     public Task<AiPaperExtension?> ExtensionAsync(int userId, Guid walletId, CancellationToken ct) => db.Set<AiPaperExtension>().AsNoTracking()
         .SingleOrDefaultAsync(x => x.UserId == userId && x.WalletId == walletId, ct);
@@ -17,6 +17,7 @@ public sealed class AiPaperRepository(AppDbContext db) : IAiPaperRepository, IAi
         catch (DbUpdateException) { db.ChangeTracker.Clear(); throw new TradingConflictException("Carteira ou extensão alterada; recarregue sem reiniciar saldos."); }
     }
     public async Task<AiPaperAiCosts> CostsAsync(int userId, Guid walletId, long fromTime, long until, CancellationToken ct) {
+        if (shared is not null) return await shared.CostsAsync(userId, walletId, fromTime, until, ct);
         // All paid attempts count, including rejected answers and failures. No UI page limit.
         var rows = await (from call in db.Set<OfficeAgentCall>().AsNoTracking()
             join run in db.Set<OfficeAgentRun>().AsNoTracking() on call.RunId equals run.Id
@@ -43,6 +44,14 @@ public sealed class AiPaperRepository(AppDbContext db) : IAiPaperRepository, IAi
         .Where(r => r.UserId == userId && r.CompletedAt != null && db.Set<AiPaperScenario>().Any(s => s.UserId == userId && s.WalletId == r.WalletId)
             && !db.Set<AiPaperIntent>().Any(i => i.Id == r.Id)).OrderBy(r => r.CreatedAt).Take(16).ToListAsync(ct);
     public async Task CommitAsync(AiPaperIntent intent, TradingAccount account, CancellationToken ct) {
+        if (ParallelPaperPolicy.AgentFor(account.AiScenario) is not null && account.Wallets.SelectMany(w => w.Decisions)
+            .Where(d => d.Id == intent.DecisionId).SelectMany(d => d.Orders).Any(o => o.Kind == "AiMarket")) {
+            var day = OfficeAgentPolicy.Day(intent.CreatedAt);
+            var used = await db.Set<ParallelPaperOrderSlot>().Where(x => x.UserId == intent.UserId && x.DayUtc == day).Select(x => x.Slot).ToListAsync(ct);
+            var slots = Enumerable.Range(0, ParallelPaperPolicy.MaxIntentsPerDay).Except(used).ToArray();
+            if (slots.Length == 0) throw new TradingConflictException("Teto conjunto de intenções alcançado; releia para registrar espera.");
+            db.Add(new ParallelPaperOrderSlot { UserId = intent.UserId, DayUtc = day, Slot = slots[0], IntentId = intent.Id });
+        }
         db.Add(intent); account.Version = Guid.NewGuid();
         try { await db.SaveChangesAsync(ct); }
         catch (DbUpdateException) { db.ChangeTracker.Clear(); throw new TradingConflictException("Proposta já aplicada ou conta alterada; nova leitura necessária."); }
