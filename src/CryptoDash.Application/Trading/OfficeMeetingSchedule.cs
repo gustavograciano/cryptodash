@@ -11,7 +11,7 @@ public static class OfficeMeetingSchedule
         long now, int cooldownSeconds, string crewState, bool operational, bool ended)
     {
         OfficeAutoEvaluation State(string state, string reason, long? next = null) => new(state, reason, technical?.Interval ?? "", technical?.LastCloseTime, next);
-        if (ended) return State("Ended", "Janela de 24 horas encerrada; sem novas reuniões.");
+        if (ended) return State("Ended", "Período do experimento encerrado; sem novas reuniões.");
         if (crewState != "Ready") return State(crewState, "Chamadas suspensas pela configuração ou pelo orçamento global.");
         if (!operational) return State("OperationalHold", "Pausa, feed ou conciliação impedem nova avaliação operacional.");
         if (technical?.State != "Ready" || technical.LastCloseTime is not { } close || OfficeTechnicals.Period(technical.Interval) == 0 ||

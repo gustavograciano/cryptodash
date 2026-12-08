@@ -38,9 +38,12 @@ public interface IAiPaperRepository
     Task<AiPaperIntent?> IntentAsync(Guid runId, CancellationToken ct);
     Task<IReadOnlyList<OfficeAgentRun>> PendingRunsAsync(int userId, CancellationToken ct);
     Task CommitAsync(AiPaperIntent intent, TradingAccount account, CancellationToken ct);
+    Task<AiPaperExtension?> ExtensionAsync(int userId, Guid walletId, CancellationToken ct);
+    Task ExtendAsync(AiPaperExtension extension, TradingAccount account, CancellationToken ct);
+    Task<AiPaperAiCosts> CostsAsync(int userId, Guid walletId, long from, long until, CancellationToken ct);
     Task<OfficeAgentRun?> RunAsync(int userId, Guid walletId, Guid runId, CancellationToken ct);
 }
 public interface IAiPaperMandateReader { Task<AiPaperScenario?> FindAsync(int userId, Guid walletId, CancellationToken ct); }
 public interface IAiPaperApplier { Task ApplyPendingAsync(CancellationToken ct); }
 public record AiPaperReport(AiPaperScenario Scenario, TradingDetailDto Wallet, decimal ResultBrl, decimal HoldBenchmarkBrl,
-    decimal DifferenceFromHoldBrl, bool Ended, string MarkState, IReadOnlyList<AiPaperIntent> Decisions, bool RealMoneyEnabled = false, decimal DailyBudgetUsd = 0);
+    decimal DifferenceFromHoldBrl, bool Ended, string MarkState, IReadOnlyList<AiPaperIntent> Decisions, bool RealMoneyEnabled = false, decimal DailyBudgetUsd = 0, AiPaperAttribution? Attribution = null, AiPaperFreezeReport? Freeze = null);

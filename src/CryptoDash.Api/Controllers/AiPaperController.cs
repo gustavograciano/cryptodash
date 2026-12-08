@@ -25,6 +25,13 @@ public sealed class AiPaperController(AiPaperService service) : ControllerBase
         catch (TradingValidationException e) { return UnprocessableEntity(new { error = e.Message }); }
         catch (TradingConflictException e) { return Conflict(new { error = e.Message }); }
     }
+    [HttpPost("{walletId:guid}/extend-frozen-7d")]
+    public async Task<IActionResult> ExtendFrozen(Guid walletId, CancellationToken ct) {
+        try { return Ok(await service.ExtendFrozenAsync(UserId, walletId, ct)); }
+        catch (KeyNotFoundException) { return NotFound(); }
+        catch (TradingValidationException e) { return UnprocessableEntity(new { error = e.Message }); }
+        catch (TradingConflictException e) { return Conflict(new { error = e.Message }); }
+    }
     [HttpGet("{walletId:guid}/decisions/{runId:guid}")] public async Task<IActionResult> Explanation(Guid walletId, Guid runId, CancellationToken ct) {
         try { return Ok(await service.ExplainAsync(UserId, walletId, runId, ct)); } catch (KeyNotFoundException) { return NotFound(); }
     }

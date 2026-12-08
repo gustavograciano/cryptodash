@@ -34,7 +34,12 @@ assert w['summary']['symbol'] == 'BTCBRL' and w['dataset']['quoteAsset'] == 'BRL
 assert w['reconciled'] and all(f['commissionAsset'] == 'BRL' for f in fills)
 assert all(f['time'] > s['startedAt'] for f in fills)
 assert abs(s['seedPrice'] * s['seedQuantity'] - 500) < 0.000001
-assert abs(report['resultBrl'] - (s['lastEquityBrl'] - 1500)) < 0.000001
+a = report['attribution']
+assert abs(a['tradingResultBrl'] - (s['lastEquityBrl'] - 1500)) < 0.000001
+assert abs(a['realizedBrl'] + a['unrealizedBrl'] - a['tradingResultBrl']) < 0.000001
+assert abs(report['resultBrl'] - (a['tradingResultBrl'] - a['aiCostBrl'] - a['uncertainAiCostBrl'])) < 0.000001
+assert abs(report['differenceFromHoldBrl'] - (s['lastEquityBrl'] - report['holdBenchmarkBrl'] - a['aiCostBrl'] - a['uncertainAiCostBrl'])) < 0.000001
+assert a['aiCostBrl'] >= 0 and a['uncertainAiCostBrl'] >= 0
 assert abs(report['holdBenchmarkBrl'] - (1000 + s['seedQuantity'] * s['lastPriceBrl'])) < 0.000001
 try:
     request('/trading/ai-paper')

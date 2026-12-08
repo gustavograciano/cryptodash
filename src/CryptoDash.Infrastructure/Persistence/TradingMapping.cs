@@ -54,6 +54,9 @@ public static class TradingMapping
             e.HasIndex(x => new { x.UserId, x.IdempotencyKey }).IsUnique(); e.HasIndex(x => x.WalletId).IsUnique();
             e.HasOne<TradingWallet>().WithMany().HasForeignKey(x => x.WalletId).OnDelete(DeleteBehavior.Restrict);
         });
+        b.Entity<AiPaperExtension>(e => { e.ToTable("ai_paper_extensions"); e.HasKey(x => x.WalletId); e.Property(x => x.WalletId).ValueGeneratedNever();
+            e.HasOne<TradingWallet>().WithOne().HasForeignKey<AiPaperExtension>(x => x.WalletId).OnDelete(DeleteBehavior.Restrict);
+        });
         b.Entity<AiPaperIntent>(e => { e.ToTable("ai_paper_intents"); e.Property(x => x.Id).ValueGeneratedNever();
             e.HasIndex(x => new { x.UserId, x.WalletId, x.CreatedAt });
             e.HasOne<OfficeAgentRun>().WithMany().HasForeignKey(x => x.Id).OnDelete(DeleteBehavior.Restrict);

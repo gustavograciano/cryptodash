@@ -4,7 +4,7 @@ using CryptoDash.Domain.Entities;
 namespace CryptoDash.Application.Trading;
 
 public sealed class AiPaperService(IAiPaperRepository repository, ITradingRepository trading, TradingService view,
-    IAiPaperQuoteFeed feed, AiPaperOptions options, OfficeAgentOptions agents, TimeProvider clock)
+    IAiPaperQuoteFeed feed, AiPaperOptions options, OfficeAgentOptions agents, TimeProvider clock, AiPaperFrozenProfile? frozenProfile = null)
 {
     public async Task<AiPaperReport?> CurrentAsync(int userId, CancellationToken ct) {
         var scenario = await repository.FindAsync(userId, null, "brl-1500-v1", ct);
@@ -63,6 +63,30 @@ public sealed class AiPaperService(IAiPaperRepository repository, ITradingReposi
         await trading.SaveAsync(account, ct);
         return await GetAsync(userId, walletId, ct);
     }
+    public async Task<AiPaperReport> ExtendFrozenAsync(int userId, Guid walletId, CancellationToken ct) {
+        if (userId != agents.OwnerUserId) throw new KeyNotFoundException();
+        var account = await trading.FindWalletAsync(userId, walletId, ct) ?? throw new KeyNotFoundException();
+        var scenario = account.AiScenario ?? throw new KeyNotFoundException();
+        if (await repository.ExtensionAsync(userId, walletId, ct) is not null) return await GetAsync(userId, walletId, ct);
+        var now = clock.GetUtcNow().ToUnixTimeMilliseconds();
+        if (!options.Enabled || frozenProfile is null || now >= scenario.EndsAt || agents.DailyBudgetUsd != 10)
+            throw new TradingValidationException("Extensão exige período ativo, perfil congelável e teto de US$ 10/dia; não reabre períodos encerrados.");
+        var report = await GetAsync(userId, walletId, ct);
+        if (!report.Wallet.Reconciled || report.MarkState != "Live") throw new TradingValidationException("Aguarde uma cotação fresca e a conciliação antes de congelar a extensão.");
+        var w = account.Wallets.Single(x => x.Id == walletId);
+        var rules = frozenProfile.Rules(report.Wallet.ParameterVersion);
+        var extension = new AiPaperExtension { WalletId = walletId, UserId = userId, FrozenAt = now, PreviousEndsAt = scenario.EndsAt,
+            EndsAt = checked(scenario.EndsAt + 7L * 86400000), RulesJson = rules, RulesHash = AiPaperFrozenProfile.Hash(rules),
+            BaselineJson = JsonSerializer.Serialize(new AiPaperBaseline(scenario.LastMarkAt, scenario.LastEquityBrl, scenario.LastPriceBrl,
+                w.Quantity + w.LockedQuantity, report.Attribution!.RealizedBrl)) };
+        scenario.EndsAt = extension.EndsAt;
+        w.Decisions.Add(new TradingDecision { WalletId = walletId, OpenTime = now, CloseTime = now, Signal = "REGRAS_CONGELADAS_7D",
+            Equity = scenario.LastEquityBrl, Cash = w.Cash + w.LockedCash, Quantity = w.Quantity + w.LockedQuantity,
+            Benchmark = report.HoldBenchmarkBrl, Reason = $"Mais sete dias, sem reiniciar saldos ou orçamento. SHA256 {extension.RulesHash}.",
+            RiskReason = "Paper somente; regras e custo contábil congelados. Notícias e memória continuam evoluindo como entradas." });
+        await repository.ExtendAsync(extension, account, ct);
+        return await GetAsync(userId, walletId, ct);
+    }
     public async Task<AiPaperExplanation> ExplainAsync(int userId, Guid walletId, Guid runId, CancellationToken ct) {
         _ = await repository.FindAsync(userId, walletId, null, ct) ?? throw new KeyNotFoundException();
         return AiPaperExplanation.From(await repository.RunAsync(userId, walletId, runId, ct) ?? throw new KeyNotFoundException());
@@ -72,7 +96,13 @@ public sealed class AiPaperService(IAiPaperRepository repository, ITradingReposi
         var detail = await view.GetAsync(userId, walletId, ct); var now = clock.GetUtcNow().ToUnixTimeMilliseconds();
         var ended = now >= s.EndsAt; var fresh = (ended ? s.EndsAt : now) - s.LastMarkAt <= 30000;
         var hold = TradingEngine.Money(s.InitialCashBrl + s.SeedQuantity * s.LastPriceBrl);
-        return new(s, detail, TradingEngine.Money(s.LastEquityBrl - 1500), hold, TradingEngine.Money(s.LastEquityBrl - hold), ended,
-            fresh ? ended ? "Ended" : "Live" : "Stale", await repository.IntentsAsync(userId, walletId, ct), DailyBudgetUsd: agents.DailyBudgetUsd);
+        var cutoff = Math.Min(now, s.EndsAt);
+        var attribution = AiPaperAccounting.Calculate(s, detail, await repository.CostsAsync(userId, walletId, s.StartedAt, cutoff, ct));
+        var frozen = await repository.ExtensionAsync(userId, walletId, ct);
+        AiPaperFreezeReport? freeze = frozen is null ? null : new(frozen,
+            frozenProfile is not null && frozen.RulesHash == AiPaperFrozenProfile.Hash(frozen.RulesJson) && frozen.RulesJson == frozenProfile.Rules(detail.ParameterVersion) ? "Frozen" : "RulesChanged",
+            AiPaperAccounting.Prospective(frozen, s, attribution, await repository.CostsAsync(userId, walletId, frozen.FrozenAt, cutoff, ct)));
+        return new(s, detail, attribution.ConservativeNetBrl, hold, attribution.IncrementalNetBrl, ended,
+            fresh ? ended ? "Ended" : "Live" : "Stale", await repository.IntentsAsync(userId, walletId, ct), DailyBudgetUsd: agents.DailyBudgetUsd, Attribution: attribution, Freeze: freeze);
     }
 }

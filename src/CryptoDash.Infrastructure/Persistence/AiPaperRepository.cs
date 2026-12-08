@@ -6,6 +6,26 @@ namespace CryptoDash.Infrastructure.Persistence;
 
 public sealed class AiPaperRepository(AppDbContext db) : IAiPaperRepository, IAiPaperMandateReader
 {
+    public Task<AiPaperExtension?> ExtensionAsync(int userId, Guid walletId, CancellationToken ct) => db.Set<AiPaperExtension>().AsNoTracking()
+        .SingleOrDefaultAsync(x => x.UserId == userId && x.WalletId == walletId, ct);
+    public async Task ExtendAsync(AiPaperExtension extension, TradingAccount account, CancellationToken ct) {
+        db.Add(extension); await CommitAccountAsync(account, ct);
+    }
+    private async Task CommitAccountAsync(TradingAccount account, CancellationToken ct) {
+        account.Version = Guid.NewGuid();
+        try { await db.SaveChangesAsync(ct); }
+        catch (DbUpdateException) { db.ChangeTracker.Clear(); throw new TradingConflictException("Carteira ou extensão alterada; recarregue sem reiniciar saldos."); }
+    }
+    public async Task<AiPaperAiCosts> CostsAsync(int userId, Guid walletId, long fromTime, long until, CancellationToken ct) {
+        // All paid attempts count, including rejected answers and failures. No UI page limit.
+        var rows = await (from call in db.Set<OfficeAgentCall>().AsNoTracking()
+            join run in db.Set<OfficeAgentRun>().AsNoTracking() on call.RunId equals run.Id
+            where call.UserId == userId && run.UserId == userId && run.WalletId == walletId && call.CreatedAt >= fromTime && call.CreatedAt <= until
+            select new { call.ActualMicros, call.ReservedMicros, call.State }).ToListAsync(ct);
+        var unresolved = rows.Where(x => x.State is "Reserved" or "Sent" or "Unknown").ToArray();
+        return new(rows.Sum(x => (decimal)x.ActualMicros) / 1000000m,
+            unresolved.Sum(x => (decimal)Math.Max(0, x.ReservedMicros - x.ActualMicros)) / 1000000m, unresolved.Length);
+    }
     public Task<OfficeAgentRun?> RunAsync(int userId, Guid walletId, Guid runId, CancellationToken ct) => db.Set<OfficeAgentRun>().AsNoTracking()
         .SingleOrDefaultAsync(r => r.UserId == userId && r.WalletId == walletId && r.Id == runId, ct);
     public Task<AiPaperScenario?> FindAsync(int userId, Guid walletId, CancellationToken ct) => FindAsync(userId, walletId, null, ct);

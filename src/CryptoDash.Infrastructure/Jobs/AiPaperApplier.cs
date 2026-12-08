@@ -52,6 +52,10 @@ public sealed class AiPaperApplier(IServiceScopeFactory scopes, AiPaperOptions o
                 now - last < -5000 || now - last > paperOptions.MaxEventAgeSeconds * 1000L || clock is IPaperClockCalibration { IsSynchronized: false } || session.LastPrice <= 0) {
                 action = "HOLD"; reason = "Período encerrado, conta pausada, feed vencido ou razão divergente; proposta não aplicada.";
             }
+            var parameterVersion = AiPaperFrozenProfile.Hash(wallet.ParametersJson);
+            if (await sp.GetRequiredService<IAiPaperFreezeGate>().IssueAsync(run.UserId, wallet.Id, parameterVersion, ct) is { } freezeIssue) {
+                action = "HOLD"; reason = freezeIssue;
+            }
             var d = TradingEngine.RecordAiPaper(account, wallet, run.Id, action, session.LastPrice > 0 ? session.LastPrice : scenario.LastPriceBrl, now, reconciled, reason);
             var intent = new AiPaperIntent { Id = run.Id, UserId = run.UserId, WalletId = wallet.Id, CreatedAt = now, RequestedAction = requested,
                 State = d.Orders.Count > 0 ? "PendingExecution" : requested == "HOLD" ? "Hold" : "Rejected", Reason = reason + " " + d.RiskReason,

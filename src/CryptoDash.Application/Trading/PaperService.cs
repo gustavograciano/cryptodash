@@ -3,7 +3,7 @@ using CryptoDash.Domain.Entities;
 
 namespace CryptoDash.Application.Trading;
 
-public sealed class PaperService(ITradingRepository trading, IPaperRepository repository, TimeProvider clock, PaperOptions options)
+public sealed class PaperService(ITradingRepository trading, IPaperRepository repository, TimeProvider clock, PaperOptions options, IAiPaperFreezeGate? frozenGate = null)
 {
     public async Task<TradingAccount> CreateAsync(int userId, CreatePaperRequest request, CancellationToken ct)
     {
@@ -143,6 +143,12 @@ public sealed class PaperService(ITradingRepository trading, IPaperRepository re
         if (a.AiScenario is { } expired && e.EventTime >= expired.EndsAt) {
             a.Paused = true;
             foreach (var w in a.Wallets) TradingEngine.CancelAiPaperIntents(w);
+        }
+        if (a.AiScenario is not null && frozenGate is not null) {
+            foreach (var wallet in a.Wallets)
+                if (await frozenGate.IssueAsync(a.UserId, wallet.Id, AiPaperFrozenProfile.Hash(wallet.ParametersJson), ct) is not null) {
+                    a.Paused = true; TradingEngine.CancelAiPaperIntents(wallet);
+                }
         }
         var traced = false;
         if (reconciled && session.State != "Conflict")

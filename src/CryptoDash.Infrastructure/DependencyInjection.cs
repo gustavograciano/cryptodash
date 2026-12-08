@@ -86,6 +86,15 @@ public static class DependencyInjection
         services.AddHostedService<OfficeLearningWorker>();
         var knowledge = new CryptoDash.Application.Trading.OfficeKnowledgeOptions();
         config.GetSection("OfficeKnowledge").Bind(knowledge); services.AddSingleton(knowledge);
+        services.AddSingleton(new CryptoDash.Application.Trading.AiPaperFrozenProfile(System.Text.Json.JsonSerializer.Serialize(new {
+            code = new[] { typeof(CryptoDash.Application.Trading.AiPaperPolicy).Assembly, typeof(DependencyInjection).Assembly, typeof(CryptoDash.Domain.Entities.TradingWallet).Assembly }
+                .Select(a => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(a.Location)))).ToArray(),
+            paperOptions, aiPaper, knowledge.Enabled,
+            agents = new { officeAgents.Enabled, officeAgents.AutoMeetings, officeAgents.Model, officeAgents.OwnerUserId, officeAgents.DailyBudgetUsd },
+            accounting = new { CryptoDash.Application.Trading.AiPaperAccounting.UsdBrlRate, CryptoDash.Application.Trading.AiPaperAccounting.FxDate, CryptoDash.Application.Trading.AiPaperAccounting.FxSource },
+            realMoneyEnabled = false, testnetEnabled = testnet.Enabled, liveEnabled = testnet.LiveEnabled
+        })));
+        services.AddScoped<CryptoDash.Application.Trading.IAiPaperFreezeGate, CryptoDash.Application.Trading.AiPaperFreezeGate>();
         services.AddHttpClient<CryptoDash.Application.Trading.IOfficeKnowledge, OfficeKnowledge>(c => c.Timeout = TimeSpan.FromSeconds(15))
             .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
         services.AddHostedService<OfficeKnowledgeWorker>();

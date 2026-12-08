@@ -75,6 +75,49 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                     b.ToTable("ai_digests", (string)null);
                 });
 
+            modelBuilder.Entity("CryptoDash.Domain.Entities.AiPaperExtension", b =>
+                {
+                    b.Property<Guid>("WalletId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("wallet_id");
+
+                    b.Property<string>("BaselineJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("baseline_json");
+
+                    b.Property<long>("EndsAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("ends_at");
+
+                    b.Property<long>("FrozenAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("frozen_at");
+
+                    b.Property<long>("PreviousEndsAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("previous_ends_at");
+
+                    b.Property<string>("RulesHash")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("rules_hash");
+
+                    b.Property<string>("RulesJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("rules_json");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("WalletId")
+                        .HasName("pk_ai_paper_extensions");
+
+                    b.ToTable("ai_paper_extensions", (string)null);
+                });
+
             modelBuilder.Entity("CryptoDash.Domain.Entities.AiPaperIntent", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1959,6 +2002,16 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("ix_users_email");
 
                     b.ToTable("users", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.AiPaperExtension", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.TradingWallet", null)
+                        .WithOne()
+                        .HasForeignKey("CryptoDash.Domain.Entities.AiPaperExtension", "WalletId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_ai_paper_extensions_trading_wallets_wallet_id");
                 });
 
             modelBuilder.Entity("CryptoDash.Domain.Entities.AiPaperIntent", b =>

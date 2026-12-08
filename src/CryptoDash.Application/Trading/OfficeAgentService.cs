@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 namespace CryptoDash.Application.Trading;
 
 public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeAgentModel model, OfficeAgentOptions options,
-    TradingService trading, IResearchStudy research, OfficeAgentClock clock, ILogger<OfficeAgentService>? logger = null, IOfficeKnowledge? knowledge = null, IOfficeLearning? learning = null, IAiPaperMandateReader? mandates = null, AiPaperOptions? paperOptions = null, IOfficeIntradayFeed? intraday = null)
+    TradingService trading, IResearchStudy research, OfficeAgentClock clock, ILogger<OfficeAgentService>? logger = null, IOfficeKnowledge? knowledge = null, IOfficeLearning? learning = null, IAiPaperMandateReader? mandates = null, AiPaperOptions? paperOptions = null, IOfficeIntradayFeed? intraday = null, IAiPaperFreezeGate? frozenGate = null)
 {
     public static IReadOnlyList<(string Id, string Name, string Role, int Floor, string Color, bool Ai)> Roster { get; } = new[] {
         ("atlas", "Atlas", "Central de dados", 2, "#54bad1", false), ("sigma", "Sigma", "Pesquisa quantitativa", 3, "#ae89d0", false),
@@ -68,6 +68,8 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
         var hourly = detail?.Summary.StrategyVersion == AiPaperPolicy.Version ? OfficeTechnicals.Compute(detail.Dataset, detail.Parameters, detail.ParameterVersion, clock.Now) : null;
         var technical = detail is null || hourly is null ? null : await TechnicalAsync(detail, ct);
         var mandate = selected is null || mandates is null ? null : await mandates.FindAsync(userId, selected.WalletId, ct);
+        var freezeIssue = detail is null || frozenGate is null ? null : await frozenGate.IssueAsync(userId, detail.Summary.WalletId, detail.ParameterVersion, ct);
+        if (freezeIssue is not null) { state = "RulesChanged"; reason = freezeIssue; }
         var schedule = technical is null ? null : OfficeMeetingSchedule.Assess(technical, runs.Select(Dto).ToArray(), clock.Now,
             paperOptions?.TriggerCooldownSeconds ?? 120, state, detail is not null && !detail.Summary.Paused && detail.Reconciled && detail.Summary.FeedState == "Ready",
             mandate is not null && clock.Now >= mandate.EndsAt);
@@ -142,6 +144,16 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
             run.State = "NeedsReview"; run.ActiveAgentId = null; run.CompletedAt = clock.Now;
             await store.SaveAsync(run, ct); return true; // Never continue a superseded free-form meeting.
         }
+        var currentMandate = mandates is null ? null : await mandates.FindAsync(run.UserId, run.WalletId, ct);
+        if (currentMandate is not null && clock.Now >= currentMandate.EndsAt) {
+            run.State = "WindowEnded"; run.CompletedAt = clock.Now; run.ActiveAgentId = null; await store.SaveAsync(run, ct); return true;
+        }
+        if (frozenGate is not null) {
+            var current = await trading.GetAsync(run.UserId, run.WalletId, ct);
+            if (await frozenGate.IssueAsync(run.UserId, run.WalletId, current.ParameterVersion, ct) is not null) {
+                run.State = "RulesChanged"; run.CompletedAt = clock.Now; run.ActiveAgentId = null; await store.SaveAsync(run, ct); return true;
+            }
+        }
         var turns = Turns(run).ToList(); var rejected = false;
         var modern = OfficeSpecialists.IsNew(run.ContextJson);
         var steps = (modern ? OfficeSpecialists.Steps : [("orion", "equipe"), ("nova", "orion"), ("lyra", "orion"), ("aegis", "orion"), ("orion", "bolt")])
@@ -150,6 +162,7 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
         try {
             for (var stepIndex = 0; stepIndex < steps.Count; stepIndex++) {
                 var (agentId, recipient, allowConsultation, consultationId) = steps[stepIndex];
+                if (currentMandate is not null && clock.Now >= currentMandate.EndsAt) { run.State = "WindowEnded"; break; }
                 run.ActiveAgentId = agentId; run.LeaseUntil = clock.Now + 120000; await store.SaveAsync(run, ct);
                 var call = await store.ReserveAsync(run, turns.Count, agentId, clock.Now, OfficeAgentPolicy.Limit(options), ct);
                 if (call is null) { run.State = "BudgetExhausted"; break; }
