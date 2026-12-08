@@ -28,8 +28,21 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
         if (OfficeLearningPolicy.Enabled(scoped)) scoped = OfficeLearningPolicy.Context(scoped, agent);
         return OfficeTradingCriteria.Context(scoped, agent, recipient, turns, now);
     }
-    public static bool NeedsReview(OfficeAgentRun run) => OfficeSpecialists.LegacyUnverified(run.ContextJson) || Turns(run).Any(t => t.Source == "AnthropicRejected" || t.Source == "Anthropic" &&
-        (AiPaperDecisionPolicy.AnalysisIssue(t.Analysis, run.ContextJson) != "" || !OfficeAgentTextPolicy.Valid(t.Text, t.ReasonCode, run.ContextJson, t.Stance) || OfficeSpecialists.IsNew(run.ContextJson) && !OfficeSpecialists.ValidRecommendation(t.AgentId, t.Text, run.ContextJson)));
+    public static bool NeedsReview(OfficeAgentRun run) {
+        if (OfficeSpecialists.LegacyUnverified(run.ContextJson)) return true;
+        var turns = Turns(run);
+        foreach (var turn in turns) {
+            if (turn.Source == "AnthropicRejected") return true;
+            if (turn.Source != "Anthropic") continue;
+            var criteria = OfficeTradingCriteria.Enabled(run.ContextJson);
+            var context = criteria ? CallContext(run.ContextJson, turn.AgentId, turn.RecipientId, false, turn.CreatedAt,
+                turns.Where(t => t.Sequence < turn.Sequence).ToArray()) : run.ContextJson;
+            if (AiPaperDecisionPolicy.AnalysisIssue(turn.Analysis, context) != "" || !OfficeAgentTextPolicy.Valid(turn.Text, turn.ReasonCode, context, turn.Stance) ||
+                OfficeSpecialists.IsNew(context) && !OfficeSpecialists.ValidRecommendation(turn.AgentId, turn.Text, context) || criteria &&
+                (!OfficeLearningPolicy.Valid(turn.Analysis, context) || !OfficeTradingCriteria.ValidMessage(turn.Analysis, turn.ReasonCode, context))) return true;
+        }
+        return false;
+    }
     public static OfficeAgentRunDto Dto(OfficeAgentRun run) {
         using var doc = JsonDocument.Parse(run.ContextJson);
         var news = doc.RootElement.TryGetProperty("knowledge", out var k) && k.ValueKind == JsonValueKind.Object ? k.Deserialize<OfficeKnowledgeSnapshot>() : null;
@@ -136,7 +149,8 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
                         (asks ? validQuestion : OfficeAgentTextPolicy.Valid(result.Text, result.ReasonCode, context, result.Stance) &&
                             (!modern || OfficeSpecialists.ValidRecommendation(agentId, result.Text, context)) &&
                             (!OfficeLearningPolicy.Enabled(context) || OfficeLearningPolicy.Valid(result.Analysis, context)) &&
-                            AiPaperDecisionPolicy.Valid(result.PaperProposal, context, result.Analysis, agentId, recipient)) };
+                            AiPaperDecisionPolicy.Valid(result.PaperProposal, context, result.Analysis, agentId, recipient) &&
+                            OfficeTradingCriteria.ValidMessage(result.Analysis, result.ReasonCode, context)) };
                     await store.SettleAsync(call, result, ct);
                     if (!result.Valid) {
                         rejected = true;

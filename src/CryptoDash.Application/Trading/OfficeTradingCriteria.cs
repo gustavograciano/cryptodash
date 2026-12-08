@@ -90,4 +90,24 @@ public static class OfficeTradingCriteria
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)) return false;
         return true;
     }
+    public static bool ValidMessage(OfficeAnalysis? analysis, string reason, string context) => Read(context) is null || analysis?.Assessment?.ReasonCode == reason;
+    public static string Reason(string code) => code switch {
+        "NoTechnicalTrigger" => "Sem gatilho técnico no fechamento registrado.",
+        "TechnicalUnavailable" => "Indicadores indisponíveis, atrasados ou janela inválida.",
+        "NoEligibleSetup" => "Nenhum parecer especializado liberou uma proposta elegível nesta reunião; consulte os critérios e as avaliações individuais.",
+        "ConflictingSetups" => "Os pareceres especializados propõem ações opostas na mesma carteira.",
+        "OperationalRisk" => "Estado operacional, feed ou conciliação exige revisão.",
+        "RiskVeto" => "Aegis não permitiu a proposta nesta reunião.",
+        "NoRelevantNews" => "Não há notícia pertinente de Bitcoin disponível para citação.",
+        "MemoryUnavailable" => "Não há caso próprio anterior disponível para esta proposta.",
+        "NewsConflict" => "A notícia citada foi avaliada como contrária à proposta técnica.",
+        "AdverseReviewedMemory" => "O caso próprio citado tem resultado direcional revisado incompatível.",
+        "CriteriaMet" => "Gatilho especializado, notícia compatível ou neutra e memória própria citada conferidos; revisão de risco e limites do motor continuam obrigatórios.",
+        "RiskAllowed" => "Aegis permite o experimento paper, sujeito à validação financeira do motor.",
+        _ => "Critério sem classificação conhecida."
+    };
+    public static string? DecisionReason(OfficeAnalysis? analysis, string context) => Enabled(context) && analysis?.Assessment is { } a ? Reason(a.ReasonCode) : null;
+    public static bool MentionsFedDependency(OfficeAnalysis analysis) => Regex.IsMatch(analysis.Hypothesis + " " + analysis.Uncertainty + " " + analysis.NextLesson,
+        @"\b(?:aguardar|esperar|faltam?|aus[eê]ncia|enquanto|at[eé])\b.{0,80}\b(?:Fed|juros)\b|\bFed\b.{0,35}n[aã]o.{0,30}pronunci",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 }

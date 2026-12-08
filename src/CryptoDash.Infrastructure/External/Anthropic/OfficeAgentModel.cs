@@ -54,7 +54,8 @@ public sealed class OfficeAgentModel(HttpClient http, OfficeAgentOptions options
         var initialTriage = agentId == "orion" && targets.Length > 0 && !conversation.Any(t => t.Source.StartsWith("Anthropic", StringComparison.Ordinal));
         var input = JsonSerializer.Serialize(new { snapshot = contextDocument.RootElement,
             conversation = conversation.Where(t => t.Source != "AnthropicRejected").TakeLast(16).Select(t => new { from = t.AgentId, to = t.RecipientId, t.Text, t.Source, t.EvidenceIds, t.ConsultationId, t.Analysis }),
-            task = agentId == "orion" && conversation.Any(t => t.Source == "Anthropic") ? "Conclua o alinhamento com a equipe e explique o próximo passo permitido." : "Analise sua área e responda à equipe com uma justificativa baseada na evidência." });
+            task = criteria is not null ? $"Avalie o critério de {agentId}. O motivo principal deve ser um de: {string.Join(", ", criteria.AllowedReasons)}. Use o MESMO código em reason_code e analysis.assessment.reason_code. Explique primeiro o indicador ou o motivo de risco correspondente, depois a relação da notícia e da memória. Não repita a espera pelo Fed das análises antigas; a próxima condição está em tradeCriteria.Setups. Seja breve e específico sobre sua função."
+                : agentId == "orion" && conversation.Any(t => t.Source == "Anthropic") ? "Conclua o alinhamento com a equipe e explique o próximo passo permitido." : "Analise sua área e responda à equipe com uma justificativa baseada na evidência." });
         if (Encoding.UTF8.GetByteCount(input) > 64000) throw new TradingValidationException("Contexto dos agentes excedeu o limite local.");
         object messageTool = new { name = "register_message", description = "Registra uma fala consultiva para outro agente; não executa ordens ou ações externas.",
             input_schema = new { type = "object", properties = new {
@@ -197,6 +198,7 @@ public sealed class OfficeAgentModel(HttpClient http, OfficeAgentOptions options
             catch (Exception e) when (e is JsonException or InvalidOperationException or KeyNotFoundException) { return result; }
         }
         valid &= AiPaperDecisionPolicy.Valid(proposal, context, analysis, agentId, recipient);
+        valid &= OfficeTradingCriteria.ValidMessage(analysis, reasonCode, context);
         return result with { Valid = valid && refs.Distinct().Count() == refs.Length && refs.All(evidence.Contains) && (!learns || OfficeLearningPolicy.Valid(analysis, context)),
             Text = body[..Math.Min(body.Length, 3000)], Stance = state ?? "Blocked", ReasonCode = reasonCode, EvidenceIds = refs, Analysis = analysis, PaperProposal = proposal };
     }

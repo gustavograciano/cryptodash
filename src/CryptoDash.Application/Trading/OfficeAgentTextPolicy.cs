@@ -5,10 +5,11 @@ namespace CryptoDash.Application.Trading;
 
 public static partial class OfficeAgentTextPolicy
 {
-    public const string Version = "office-agents-v9";
+    public const string Version = "office-agents-v10";
     public const int MaxLength = 640;
     public static IReadOnlyList<string> Reasons(string context)
     {
+        if (OfficeTradingCriteria.Read(context) is { } criteria) return criteria.AllowedReasons;
         using var json = JsonDocument.Parse(context); var root = json.RootElement;
         var reasons = new List<string> { "IndependentStrategies" };
         if (root.TryGetProperty("research", out var research) && research.EnumerateArray().Any(s => s.GetProperty("Verdict").GetString() == "Rejected")) reasons.Add("ResearchRejected");

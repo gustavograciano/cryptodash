@@ -33,9 +33,9 @@ public sealed class OfficeTradingCriteriaTests
         news == "Unavailable" ? [] : [new(News.Id, News.Title)], memory == "Unavailable" ? [] : [Case(agent).ToString()],
         [agent == "lyra" ? "fixture/bands" : "fixture/sma"], new(action, news, memory, reason));
     static OfficeAgentTurn Peer(int sequence, string agent, string action, string reason) => new(sequence, agent, "orion", "Anthropic", "Recorded", OfficeSpecialists.Recommendations["ObserveStrategy"], "Wait", Now,
-        ReasonCode: "IndependentStrategies", Analysis: Analysis(agent, action, reason));
+        ReasonCode: reason, Analysis: Analysis(agent, action, reason));
     static OfficeAgentTurn Risk(int sequence, string reason = "RiskAllowed") => new(sequence, "aegis", "orion", "Anthropic", "Recorded", OfficeSpecialists.Recommendations["ReviewLimits"], "Wait", Now,
-        ReasonCode: "IndependentStrategies", Analysis: Analysis("aegis", "HOLD", reason), PaperProposal: new("HOLD", [], [], reason == "RiskAllowed" ? "AllowPaperExperiment" : "Veto"));
+        ReasonCode: reason, Analysis: Analysis("aegis", "HOLD", reason), PaperProposal: new("HOLD", [], [], reason == "RiskAllowed" ? "AllowPaperExperiment" : "Veto"));
 
     [Theory] [InlineData("CrossedAbove", "BUY")] [InlineData("CrossedBelow", "SELL")] [InlineData("None", "HOLD")]
     public void Nova_requires_a_new_cross_instead_of_merely_being_above_or_below(string cross, string action) {
@@ -54,6 +54,19 @@ public sealed class OfficeTradingCriteriaTests
         Assert.True(OfficeLearningPolicy.Valid(Analysis("nova", "BUY", "CriteriaMet"), context));
         Assert.False(OfficeLearningPolicy.Valid(Analysis("nova", "HOLD", "AdverseReviewedMemory", memory: "AdverseReviewed"), context));
         Assert.False(OfficeLearningPolicy.Valid(Analysis("nova", "BUY", "CriteriaMet") with { MemoryIds = [] }, context));
+    }
+    [Fact] public void The_public_message_reason_accepts_the_same_typed_criterion_reason_as_the_review() {
+        var context = Scope(Context(Technical("None")), "nova");
+        Assert.True(OfficeAgentTextPolicy.Valid(OfficeSpecialists.Recommendations["ObserveStrategy"], "NoTechnicalTrigger", context, "Wait"));
+        Assert.False(OfficeAgentTextPolicy.Valid(OfficeSpecialists.Recommendations["ObserveStrategy"], "CriteriaMet", context, "Wait"));
+    }
+    [Fact] public void Executable_reason_is_separate_from_a_biased_free_text_and_the_bias_remains_visible_in_audit() {
+        var context = Context(Technical("None")); var analysis = Analysis("orion", "HOLD", "NoEligibleSetup") with { Hypothesis = "Enquanto o Fed não se pronunciar, a análise antiga sugere aguardar." };
+        var final = new OfficeAgentTurn(0, "orion", "bolt", "Anthropic", "Recorded", OfficeSpecialists.Recommendations["ObserveStrategy"], "Wait", Now,
+            ReasonCode: "NoEligibleSetup", Analysis: analysis, PaperProposal: new("HOLD", [], []));
+        var run = new OfficeAgentRun { State = "Completed", CreatedAt = Now, CompletedAt = Now, ContextJson = context, TurnsJson = JsonSerializer.Serialize(new[] { final }) };
+        var explanation = AiPaperExplanation.From(run); Assert.DoesNotContain("Fed", explanation.CriterionReason!); Assert.Contains(explanation.AuditWarnings, w => w.Contains("texto livre sugere espera pelo Fed"));
+        Assert.Equal(analysis.Hypothesis, explanation.FinalAnalysis!.Hypothesis); Assert.DoesNotContain("Fed", AiPaperDecisionPolicy.Evaluate(run, Now + 1000, new(true, Now, 120, 600, [], [News])).Reason);
     }
     [Fact] public void Conflicting_news_can_veto_but_missing_a_fed_statement_cannot_be_used_as_conflict() {
         var context = Scope(Context(), "nova"); var analysis = Analysis("nova", "HOLD", "NewsConflict", news: "Conflicts");
@@ -80,7 +93,7 @@ public sealed class OfficeTradingCriteriaTests
         var turns = peers.Append(Risk(2)).ToArray(); var finalContext = Scope(context, "orion", turns); var analysis = Analysis("orion", "BUY", "CriteriaMet");
         Assert.True(OfficeLearningPolicy.Valid(analysis, finalContext)); Assert.False(OfficeLearningPolicy.Valid(Analysis("orion", "SELL", "CriteriaMet"), finalContext));
         var proposal = new AiPaperProposal("BUY", [News.Id], [Case("orion").ToString()]); Assert.True(AiPaperDecisionPolicy.Valid(proposal, finalContext, analysis, "orion", "bolt"));
-        var final = new OfficeAgentTurn(3, "orion", "bolt", "Anthropic", "Recorded", OfficeSpecialists.Recommendations["ObserveStrategy"], "Wait", Now, ReasonCode: "IndependentStrategies", Analysis: analysis, PaperProposal: proposal);
+        var final = new OfficeAgentTurn(3, "orion", "bolt", "Anthropic", "Recorded", OfficeSpecialists.Recommendations["ObserveStrategy"], "Wait", Now, ReasonCode: "CriteriaMet", Analysis: analysis, PaperProposal: proposal);
         var run = new OfficeAgentRun { State = "Completed", CreatedAt = Now, CompletedAt = Now, ContextJson = context, TurnsJson = JsonSerializer.Serialize(turns.Append(final)) };
         Assert.Equal("BUY", AiPaperDecisionPolicy.Evaluate(run, Now + 1000, new(true, Now, 120, 600, [], [News])).Action);
         Assert.False(OfficeLearningPolicy.Valid(Analysis("orion", "HOLD", "NoEligibleSetup"), finalContext));
@@ -97,7 +110,7 @@ public sealed class OfficeTradingCriteriaTests
         var context = Context(Technical(cross)); var turns = new[] { Peer(0, "nova", action, "CriteriaMet"), Peer(1, "lyra", "HOLD", "NoTechnicalTrigger"), Risk(2) };
         var analysis = Analysis("orion", action, "CriteriaMet");
         var final = new OfficeAgentTurn(3, "orion", "bolt", "Anthropic", "Recorded", OfficeSpecialists.Recommendations["ObserveStrategy"], "Wait", Now,
-            ReasonCode: "IndependentStrategies", Analysis: analysis, PaperProposal: new(action, [News.Id], [Case("orion").ToString()]));
+            ReasonCode: "CriteriaMet", Analysis: analysis, PaperProposal: new(action, [News.Id], [Case("orion").ToString()]));
         var run = new OfficeAgentRun { State = "Completed", CreatedAt = Now, CompletedAt = Now, ContextJson = context, TurnsJson = JsonSerializer.Serialize(turns.Append(final)) };
         var current = new OfficeKnowledgeSnapshot(true, Now, 120, 600, [], [News]);
         Assert.Equal(action, AiPaperDecisionPolicy.Evaluate(run, Now + 1000, current).Action);
@@ -121,10 +134,25 @@ public sealed class OfficeTradingCriteriaTests
     }
     sealed class Capture : HttpMessageHandler {
         public string Body = "";
+        public string Response = "{\"id\":\"fixture\",\"usage\":{\"input_tokens\":10,\"output_tokens\":5},\"stop_reason\":\"end_turn\",\"content\":[]}";
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct) {
             Body = await request.Content!.ReadAsStringAsync(ct);
-            return new(HttpStatusCode.OK) { Content = new StringContent("{\"id\":\"fixture\",\"usage\":{\"input_tokens\":10,\"output_tokens\":5},\"stop_reason\":\"end_turn\",\"content\":[]}") };
+            return new(HttpStatusCode.OK) { Content = new StringContent(Response) };
         }
+    }
+    [Fact] public async Task Typed_hold_reason_survives_the_actual_provider_response_parser_and_mismatched_reason_is_rejected() {
+        var context = Scope(Context(Technical("None")), "nova"); var analysis = Analysis("nova", "HOLD", "NoTechnicalTrigger");
+        var input = new { recommendation_code = "ObserveStrategy", recipient = "orion", reason_code = "NoTechnicalTrigger", evidence_ids = new[] { News.Id }, stance = "Wait",
+            analysis = new { hypothesis = analysis.Hypothesis, uncertainty = analysis.Uncertainty, next_lesson = analysis.NextLesson, direction = analysis.Direction,
+                evidence = analysis.Evidence.Select(q => new { evidence_id = q.EvidenceId, quote = q.Quote }), memory_ids = analysis.MemoryIds, technical_ids = analysis.TechnicalIds,
+                assessment = new { action = "HOLD", news_effect = "Neutral", memory_effect = "Considered", reason_code = "NoTechnicalTrigger" } } };
+        var response = JsonSerializer.Serialize(new { id = "fixture", usage = new { input_tokens = 10, output_tokens = 10 }, stop_reason = "tool_use",
+            content = new[] { new { type = "tool_use", name = "register_message", input } } });
+        var capture = new Capture { Response = response }; var model = new OfficeAgentModel(new(capture), new() { ApiKey = "isolated-fixture" });
+        var completion = await model.CompleteAsync("nova", "Tendência", "orion", context, [], default);
+        Assert.True(completion.Valid); Assert.Equal("NoTechnicalTrigger", completion.ReasonCode); Assert.Equal(completion.ReasonCode, completion.Analysis!.Assessment!.ReasonCode);
+        var wrong = JsonNode.Parse(response)!; wrong["content"]![0]!["input"]!["reason_code"] = "IndependentStrategies"; capture.Response = wrong.ToJsonString();
+        Assert.False((await model.CompleteAsync("nova", "Tendência", "orion", context, [], default)).Valid);
     }
     [Fact] public async Task Provider_schema_exposes_only_current_news_memory_actions_and_reason_codes() {
         var context = Scope(Context(), "nova"); var capture = new Capture(); await new OfficeAgentModel(new(capture), new() { ApiKey = "isolated-fixture" }).CompleteAsync("nova", "Tendência", "orion", context, [], default);

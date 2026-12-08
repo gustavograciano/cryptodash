@@ -51,7 +51,7 @@ public static class AiPaperDecisionPolicy
             turns.Where(t => t.Sequence < final.Sequence).ToArray());
         if (!Valid(p, scopedContext, final.Analysis, "orion", "bolt")) return ("HOLD", "Proposta ou vínculo com notícia e memória inválido.");
         if (!OfficeLearningPolicy.Valid(final.Analysis, scopedContext)) return ("HOLD", "Análise final sem vínculo verificável com as fontes e a memória.");
-        if (p.Action == "HOLD") return ("HOLD", final.Analysis?.Hypothesis ?? "Analista decidiu aguardar.");
+        if (p.Action == "HOLD") return ("HOLD", OfficeTradingCriteria.DecisionReason(final.Analysis, run.ContextJson) ?? final.Analysis?.Hypothesis ?? "Analista decidiu aguardar.");
         if (turns.LastOrDefault(t => t.AgentId == "aegis" && t.Source == "Anthropic")?.PaperProposal?.RiskStance != "AllowPaperExperiment") return ("HOLD", "Revisor de risco vetou o experimento nesta reunião.");
         using var doc = JsonDocument.Parse(run.ContextJson);
         var news = doc.RootElement.GetProperty("knowledge").Deserialize<OfficeKnowledgeSnapshot>()!;
@@ -59,6 +59,6 @@ public static class AiPaperDecisionPolicy
             !current.Items.Any(x => x.Id == id && x.ExpiresAt > now && x.FetchedAt + 600000 >= now))) return ("HOLD", "Notícia citada indisponível, futura ou vencida.");
         var memories = doc.RootElement.GetProperty("memory").Deserialize<OfficeMemory[]>() ?? [];
         if (p.MemoryIds.Any(id => !memories.Any(m => m.Id.ToString() == id && m.AgentId == "orion" && m.CreatedAt < run.CreatedAt))) return ("HOLD", "Memória anterior do analista não encontrada.");
-        return (p.Action, final.Analysis!.Hypothesis);
+        return (p.Action, OfficeTradingCriteria.DecisionReason(final.Analysis, run.ContextJson) ?? final.Analysis!.Hypothesis);
     }
 }

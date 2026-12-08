@@ -11,7 +11,7 @@ public record AiPaperExplanation(Guid RunId, long CreatedAt, long? CompletedAt, 
     IReadOnlyList<AiPaperNewsUse> NewsCited, IReadOnlyList<AiPaperMemoryUse> MemoriesCited,
     IReadOnlyList<OfficeNewsItem> AvailableNews, IReadOnlyList<OfficeNewsSource> Sources, string[] AuditWarnings,
     OfficeTechnicalSnapshot? Technical = null, IReadOnlyList<AiPaperTechnicalUse>? TechnicalCited = null,
-    IReadOnlyList<OfficeTradeSetup>? TradeSetups = null, IReadOnlyList<OfficeCriterionUse>? CriterionReviews = null)
+    IReadOnlyList<OfficeTradeSetup>? TradeSetups = null, IReadOnlyList<OfficeCriterionUse>? CriterionReviews = null, string? CriterionReason = null)
 {
     public static AiPaperExplanation From(OfficeAgentRun run) {
         if (!AiPaperDecisionPolicy.Enabled(run.ContextJson)) throw new KeyNotFoundException();
@@ -25,6 +25,8 @@ public record AiPaperExplanation(Guid RunId, long CreatedAt, long? CompletedAt, 
             .Select(id => new AiPaperTechnicalUse(t.AgentId, id, id == technical?.Sma?.Id ? "SMA" : "Bands"))).Distinct().ToArray();
         var newsUses = new List<AiPaperNewsUse>(); var memoryUses = new List<AiPaperMemoryUse>(); var warnings = new List<string>();
         foreach (var turn in turns) {
+            if (OfficeTradingCriteria.Enabled(run.ContextJson) && turn.Analysis?.Assessment is not null && OfficeTradingCriteria.MentionsFedDependency(turn.Analysis))
+                warnings.Add($"{turn.AgentId}: o texto livre sugere espera pelo Fed; essa dependência não pertence aos critérios executáveis. Consulte o motivo verificável e os gatilhos registrados.");
             var issue = AiPaperDecisionPolicy.AnalysisIssue(turn.Analysis, run.ContextJson);
             if (issue != "") warnings.Add($"{turn.AgentId}: {issue}");
             foreach (var q in turn.Analysis?.Evidence ?? []) {
@@ -45,6 +47,7 @@ public record AiPaperExplanation(Guid RunId, long CreatedAt, long? CompletedAt, 
             final?.Analysis, final?.Analysis?.Evidence.Select(q => q.EvidenceId).Distinct().ToArray() ?? [], final?.Analysis?.MemoryIds ?? [],
             newsUses.Distinct().ToArray(), memoryUses.DistinctBy(m => (m.AgentId, m.Case.Id)).ToArray(), knowledge.Items, knowledge.Sources, warnings.Distinct().ToArray(), technical, technicalUses,
             OfficeTradingCriteria.Enabled(run.ContextJson) ? OfficeTradingCriteria.Setups(technical) : null,
-            turns.Where(t => t.Analysis?.Assessment is not null).Select(t => new OfficeCriterionUse(t.AgentId, t.Analysis!.Assessment!)).ToArray());
+            turns.Where(t => t.Analysis?.Assessment is not null).Select(t => new OfficeCriterionUse(t.AgentId, t.Analysis!.Assessment!)).ToArray(),
+            OfficeTradingCriteria.DecisionReason(final?.Analysis, run.ContextJson));
     }
 }

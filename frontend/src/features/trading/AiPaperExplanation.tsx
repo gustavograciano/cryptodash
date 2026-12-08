@@ -7,7 +7,7 @@ import { apiClient } from '@/lib/apiClient';
 type Analysis = { hypothesis: string; uncertainty: string; nextLesson: string; direction: string };
 type News = { sourceId: string; title: string; url: string; publishedAt: number; kind?: string; topics?: string[] };
 interface Explanation {
-  tradeSetups?: TradeSetup[] | null; criterionReviews?: CriterionUse[] | null;
+  tradeSetups?: TradeSetup[] | null; criterionReviews?: CriterionUse[] | null; criterionReason?: string | null;
   technical?: TechnicalSnapshot | null; technicalCited?: { agentId: string; evidenceId: string; kind: string }[];
   recordedState: string; reviewState: string; action: string; riskStance: string; finalAnalysis: Analysis | null;
   finalEvidenceIds: string[]; finalMemoryIds: string[]; auditWarnings: string[];
@@ -26,7 +26,8 @@ export default function AiPaperExplanation({ walletId, runId }: { walletId: stri
   return <div className="ai-explanation"><button className="ai-evidence-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Fechar evidências' : 'Ver notícias, memória e motivo'}</button>
     {open && <div>{query.isPending ? <p role="status">Lendo o registro da reunião…</p> : query.isError ? <p role="alert">Não foi possível consultar as evidências desta reunião.</p> : data && <>
       <h3>Decisão e revisão</h3><p>Proposta: <strong>{({ HOLD: 'aguardar', BUY: 'comprar', SELL: 'vender' } as Record<string, string>)[data.action] ?? data.action}</strong>. Aegis: <strong>{data.riskStance === 'Veto' ? 'veto à operação' : 'permite experimento, sujeito aos limites'}</strong>.</p>
-      {data.finalAnalysis && <><p><strong>Hipótese do analista — não verificada:</strong> {data.finalAnalysis.hypothesis}</p><p><strong>Incerteza declarada:</strong> {data.finalAnalysis.uncertainty}</p></>}
+      {data.criterionReason && <p><strong>Motivo verificável dos critérios:</strong> {data.criterionReason}</p>}
+      {data.finalAnalysis && (data.criterionReason ? <details><summary>Interpretação livre da IA — não verificada</summary><p>{data.finalAnalysis.hypothesis}</p><p><strong>Incerteza declarada:</strong> {data.finalAnalysis.uncertainty}</p></details> : <><p><strong>Hipótese do analista — não verificada:</strong> {data.finalAnalysis.hypothesis}</p><p><strong>Incerteza declarada:</strong> {data.finalAnalysis.uncertainty}</p></>)}
       <p>Referências explícitas de Orion na análise final: {data.finalEvidenceIds.length} notícias e {data.finalMemoryIds.length} memórias. Os itens abaixo foram citados pela equipe; estarem no contexto não comprova que cada agente os utilizou.</p>
       {data.auditWarnings.length > 0 && <section className="ai-explanation-audit" aria-label="Alertas da auditoria"><h3>O que a auditoria encontrou</h3><ul>{data.auditWarnings.map(w => <li key={w}>{w}</li>)}</ul><p>Histórico preservado. Registro original: {state(data.recordedState)}; revisão atual: {state(data.reviewState)}. A validação de formato e citação não certifica a interpretação econômica da IA.</p></section>}
       <TechnicalPanel snapshot={data.technical} />

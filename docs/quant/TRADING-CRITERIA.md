@@ -39,3 +39,13 @@ O schema restringe ações, motivos e referências. Resposta incompleta, referê
 Contrato opt-in por reunião. Contextos antigos sem `criteriaProtocol` mantêm a interpretação anterior. A recuperação e revisão de memória reconstroem o contexto da chamada com os pareceres anteriores ao turno, sem trazer decisões posteriores. O diário de reuniões não é reescrito. A interface separa o candidato técnico, os critérios de confirmação/invalidação e os pareceres efetivamente aceitos.
 
 Sem alteração do saldo inicial de R$ 500 em BTC + R$ 1.000 virtuais, parâmetros financeiros, benchmark, abertura ou fim. O período continua 07/12/2026 17h49:19 → 08/12/2026 17h49:19 de São Paulo. O teto permanece US$ 10/dia UTC, com gastos e reservas duráveis preservados; uma virada de dia UTC não apaga o consumo do dia anterior. Modelo, reserva conservadora, saída de 1.024 tokens e ausência de retry automático de POST pago desconhecido permanecem iguais. Coleta nominal a cada dois minutos e reuniões automáticas ordinárias de uma em uma hora. Dinheiro real e Testnet continuam desabilitados. A observação de 24h contém mudanças de software e não valida rentabilidade ou aprendizado.
+
+## Motivo executável e texto livre
+
+O motivo principal de novas intenções vem do código de critério validado pelo backend. A hipótese livre da IA permanece preservada e acessível separadamente, com alerta quando sugere uma dependência genérica do Fed ausente das regras. Esse alerta é uma checagem estreita, não uma verificação semântica completa. Não há reescrita de intenções antigas ou promoção de uma reunião recusada. O texto de uma hipótese não pode substituir o gatilho, a revisão de notícias/memória e os controles do motor.
+
+Uma validação inicial foi recusada porque o filtro de falas antigo não reconhecia os novos códigos de motivo. A correção unificou schema, análise e fala pública por contexto da chamada, com regressão no parser HTTP simulado. A reunião anterior permanece NeedsReview e seu custo continua no orçamento.
+
+## Verificação local concluída
+
+Na reunião de validação concluída, Nova e Lyra registraram NoTechnicalTrigger, notícias Neutral e memória própria Considered. Aegis e Orion registraram NoEligibleSetup, com citações próprias. A decisão permaneceu HOLD e não criou ordem. A hipótese livre ainda trouxe dependências genéricas do Fed; os alertas mostram essa divergência e o motivo principal é calculado do código validado. Não se afirma que a qualidade semântica da IA tenha sido resolvida. A abertura, parâmetros e prazo foram comparados com o estado anterior; os gastos dos dias UTC anteriores continuam presentes. [Evidência sanitizada](trading-criteria-live-verification.json).
