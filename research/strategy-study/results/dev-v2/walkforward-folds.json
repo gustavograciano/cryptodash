@@ -1,0 +1,1741 @@
+[
+  {
+    "folds": [
+      {
+        "selected": "donchian:20/10",
+        "test_end_exclusive": "2020-09-02 00:00:00+00:00",
+        "test_start": "2020-03-04 00:00:00+00:00",
+        "train_start": "2018-03-05 00:00:00+00:00",
+        "training_last_close": "2020-03-03 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 0.5395311818947801,
+          "donchian:20/10": 0.963455751350823,
+          "donchian:55/20": 0.7971420694164882
+        }
+      },
+      {
+        "selected": "donchian:20/10",
+        "test_end_exclusive": "2021-03-03 00:00:00+00:00",
+        "test_start": "2020-09-02 00:00:00+00:00",
+        "train_start": "2018-09-03 00:00:00+00:00",
+        "training_last_close": "2020-09-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 0.5658176691207991,
+          "donchian:20/10": 1.075708496605788,
+          "donchian:55/20": 1.0542900447284986
+        }
+      },
+      {
+        "selected": "donchian:20/10",
+        "test_end_exclusive": "2021-09-01 00:00:00+00:00",
+        "test_start": "2021-03-03 00:00:00+00:00",
+        "train_start": "2019-03-04 00:00:00+00:00",
+        "training_last_close": "2021-03-02 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 1.4415514922726442,
+          "donchian:20/10": 2.1414877889418626,
+          "donchian:55/20": 1.897320441808921
+        }
+      },
+      {
+        "selected": "donchian:20/10",
+        "test_end_exclusive": "2022-03-02 00:00:00+00:00",
+        "test_start": "2021-09-01 00:00:00+00:00",
+        "train_start": "2019-09-02 00:00:00+00:00",
+        "training_last_close": "2021-08-31 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 1.0203965706644313,
+          "donchian:20/10": 1.870037798526109,
+          "donchian:55/20": 1.1698972859292391
+        }
+      },
+      {
+        "selected": "donchian:20/10",
+        "test_end_exclusive": "2022-08-31 00:00:00+00:00",
+        "test_start": "2022-03-02 00:00:00+00:00",
+        "train_start": "2020-03-02 00:00:00+00:00",
+        "training_last_close": "2022-03-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 1.0944932074636369,
+          "donchian:20/10": 1.696978876993582,
+          "donchian:55/20": 1.1382644829467932
+        }
+      },
+      {
+        "selected": "donchian:20/10",
+        "test_end_exclusive": "2023-03-01 00:00:00+00:00",
+        "test_start": "2022-08-31 00:00:00+00:00",
+        "train_start": "2020-08-31 00:00:00+00:00",
+        "training_last_close": "2022-08-30 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 1.1327997462552108,
+          "donchian:20/10": 1.6029412870786284,
+          "donchian:55/20": 1.0510178833864012
+        }
+      },
+      {
+        "selected": "donchian:20/10",
+        "test_end_exclusive": "2023-08-30 00:00:00+00:00",
+        "test_start": "2023-03-01 00:00:00+00:00",
+        "train_start": "2021-03-01 00:00:00+00:00",
+        "training_last_close": "2023-02-28 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": -0.03615517182511501,
+          "donchian:20/10": 0.1390221031600094,
+          "donchian:55/20": 0.07637833315937757
+        }
+      },
+      {
+        "selected": "donchian:20/10",
+        "test_end_exclusive": "2024-02-28 00:00:00+00:00",
+        "test_start": "2023-08-30 00:00:00+00:00",
+        "train_start": "2021-08-30 00:00:00+00:00",
+        "training_last_close": "2023-08-29 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": -0.3628712574610111,
+          "donchian:20/10": -0.008246393026631748,
+          "donchian:55/20": -0.35299075711773303
+        }
+      },
+      {
+        "selected": "donchian:100/50",
+        "test_end_exclusive": "2024-08-28 00:00:00+00:00",
+        "test_start": "2024-02-28 00:00:00+00:00",
+        "train_start": "2022-02-28 00:00:00+00:00",
+        "training_last_close": "2024-02-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 0.9553965825367491,
+          "donchian:20/10": 0.9522787276621023,
+          "donchian:55/20": 0.46295303618394157
+        }
+      },
+      {
+        "selected": "donchian:20/10",
+        "test_end_exclusive": "2025-01-01 00:00:00+00:00",
+        "test_start": "2024-08-28 00:00:00+00:00",
+        "train_start": "2022-08-29 00:00:00+00:00",
+        "training_last_close": "2024-08-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 0.6765523974676104,
+          "donchian:20/10": 0.9485739556827278,
+          "donchian:55/20": 0.533812271755032
+        }
+      }
+    ],
+    "trial_id": "walkforward:BTCUSDT:donchian"
+  },
+  {
+    "folds": [
+      {
+        "selected": "meanrev:RSI2<10",
+        "test_end_exclusive": "2020-09-02 00:00:00+00:00",
+        "test_start": "2020-03-04 00:00:00+00:00",
+        "train_start": "2018-03-05 00:00:00+00:00",
+        "training_last_close": "2020-03-03 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": -0.29197328781110476,
+          "meanrev:RSI2<20": -0.3730905448001977,
+          "meanrev:RSI2<5": -0.5421009320526272
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<20",
+        "test_end_exclusive": "2021-03-03 00:00:00+00:00",
+        "test_start": "2020-09-02 00:00:00+00:00",
+        "train_start": "2018-09-03 00:00:00+00:00",
+        "training_last_close": "2020-09-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": 0.3076576850018648,
+          "meanrev:RSI2<20": 0.34639091379044595,
+          "meanrev:RSI2<5": -0.05491905450236697
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<10",
+        "test_end_exclusive": "2021-09-01 00:00:00+00:00",
+        "test_start": "2021-03-03 00:00:00+00:00",
+        "train_start": "2019-03-04 00:00:00+00:00",
+        "training_last_close": "2021-03-02 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": 0.8242368607636228,
+          "meanrev:RSI2<20": 0.8206475335924535,
+          "meanrev:RSI2<5": 0.39427910546030714
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<10",
+        "test_end_exclusive": "2022-03-02 00:00:00+00:00",
+        "test_start": "2021-09-01 00:00:00+00:00",
+        "train_start": "2019-09-02 00:00:00+00:00",
+        "training_last_close": "2021-08-31 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": 0.24934063445624038,
+          "meanrev:RSI2<20": 0.23953817182597092,
+          "meanrev:RSI2<5": -0.17127408950044273
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<20",
+        "test_end_exclusive": "2022-08-31 00:00:00+00:00",
+        "test_start": "2022-03-02 00:00:00+00:00",
+        "train_start": "2020-03-02 00:00:00+00:00",
+        "training_last_close": "2022-03-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": 0.3486819471612138,
+          "meanrev:RSI2<20": 0.9809037697523368,
+          "meanrev:RSI2<5": 0.5590572956450809
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<20",
+        "test_end_exclusive": "2023-03-01 00:00:00+00:00",
+        "test_start": "2022-08-31 00:00:00+00:00",
+        "train_start": "2020-08-31 00:00:00+00:00",
+        "training_last_close": "2022-08-30 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": -0.075897648901145,
+          "meanrev:RSI2<20": 0.608523494704091,
+          "meanrev:RSI2<5": 0.30175687502197146
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<5",
+        "test_end_exclusive": "2023-08-30 00:00:00+00:00",
+        "test_start": "2023-03-01 00:00:00+00:00",
+        "train_start": "2021-03-01 00:00:00+00:00",
+        "training_last_close": "2023-02-28 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": -0.477998922132558,
+          "meanrev:RSI2<20": 0.16510955909044484,
+          "meanrev:RSI2<5": 0.27400854040022765
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<5",
+        "test_end_exclusive": "2024-02-28 00:00:00+00:00",
+        "test_start": "2023-08-30 00:00:00+00:00",
+        "train_start": "2021-08-30 00:00:00+00:00",
+        "training_last_close": "2023-08-29 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": 0.2839780951944175,
+          "meanrev:RSI2<20": 0.8291031806339485,
+          "meanrev:RSI2<5": 0.9236344527272684
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<10",
+        "test_end_exclusive": "2024-08-28 00:00:00+00:00",
+        "test_start": "2024-02-28 00:00:00+00:00",
+        "train_start": "2022-02-28 00:00:00+00:00",
+        "training_last_close": "2024-02-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": 1.0864579781465753,
+          "meanrev:RSI2<20": 0.923849107304585,
+          "meanrev:RSI2<5": 0.755517566924168
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<10",
+        "test_end_exclusive": "2025-01-01 00:00:00+00:00",
+        "test_start": "2024-08-28 00:00:00+00:00",
+        "train_start": "2022-08-29 00:00:00+00:00",
+        "training_last_close": "2024-08-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": 0.8735702434471645,
+          "meanrev:RSI2<20": 0.11723436297981892,
+          "meanrev:RSI2<5": 0.5893739457613093
+        }
+      }
+    ],
+    "trial_id": "walkforward:BTCUSDT:meanrev"
+  },
+  {
+    "folds": [
+      {
+        "selected": "regime:SMA200&breadth>0.6",
+        "test_end_exclusive": "2020-09-02 00:00:00+00:00",
+        "test_start": "2020-03-04 00:00:00+00:00",
+        "train_start": "2018-03-05 00:00:00+00:00",
+        "training_last_close": "2020-03-03 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 0.5981571272479933,
+          "regime:SMA200&breadth>0.5": 0.6805934421076171,
+          "regime:SMA200&breadth>0.6": 0.7483557464882657
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.6",
+        "test_end_exclusive": "2021-03-03 00:00:00+00:00",
+        "test_start": "2020-09-02 00:00:00+00:00",
+        "train_start": "2018-09-03 00:00:00+00:00",
+        "training_last_close": "2020-09-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 0.7781104101756539,
+          "regime:SMA200&breadth>0.5": 0.8627818207853861,
+          "regime:SMA200&breadth>0.6": 0.9521831786794962
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.6",
+        "test_end_exclusive": "2021-09-01 00:00:00+00:00",
+        "test_start": "2021-03-03 00:00:00+00:00",
+        "train_start": "2019-03-04 00:00:00+00:00",
+        "training_last_close": "2021-03-02 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 1.6121988487816092,
+          "regime:SMA200&breadth>0.5": 1.6866579963103747,
+          "regime:SMA200&breadth>0.6": 1.7938128288340676
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.5",
+        "test_end_exclusive": "2022-03-02 00:00:00+00:00",
+        "test_start": "2021-09-01 00:00:00+00:00",
+        "train_start": "2019-09-02 00:00:00+00:00",
+        "training_last_close": "2021-08-31 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 0.7997312542470552,
+          "regime:SMA200&breadth>0.5": 0.8263312206257447,
+          "regime:SMA200&breadth>0.6": 0.8237813084522351
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.6",
+        "test_end_exclusive": "2022-08-31 00:00:00+00:00",
+        "test_start": "2022-03-02 00:00:00+00:00",
+        "train_start": "2020-03-02 00:00:00+00:00",
+        "training_last_close": "2022-03-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 0.690739813650773,
+          "regime:SMA200&breadth>0.5": 0.6759297202665125,
+          "regime:SMA200&breadth>0.6": 0.7713610115900401
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.6",
+        "test_end_exclusive": "2023-03-01 00:00:00+00:00",
+        "test_start": "2022-08-31 00:00:00+00:00",
+        "train_start": "2020-08-31 00:00:00+00:00",
+        "training_last_close": "2022-08-30 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 0.7231425377583851,
+          "regime:SMA200&breadth>0.5": 0.7091201926328067,
+          "regime:SMA200&breadth>0.6": 0.7993771985372594
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.4",
+        "test_end_exclusive": "2023-08-30 00:00:00+00:00",
+        "test_start": "2023-03-01 00:00:00+00:00",
+        "train_start": "2021-03-01 00:00:00+00:00",
+        "training_last_close": "2023-02-28 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": -0.5601875078912024,
+          "regime:SMA200&breadth>0.5": -1.148404255083704,
+          "regime:SMA200&breadth>0.6": -1.0467659433321943
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.4",
+        "test_end_exclusive": "2024-02-28 00:00:00+00:00",
+        "test_start": "2023-08-30 00:00:00+00:00",
+        "train_start": "2021-08-30 00:00:00+00:00",
+        "training_last_close": "2023-08-29 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": -0.7721980307063674,
+          "regime:SMA200&breadth>0.5": -1.3172522061016025,
+          "regime:SMA200&breadth>0.6": -0.9549449274846465
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.4",
+        "test_end_exclusive": "2024-08-28 00:00:00+00:00",
+        "test_start": "2024-02-28 00:00:00+00:00",
+        "train_start": "2022-02-28 00:00:00+00:00",
+        "training_last_close": "2024-02-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 0.7967857674696524,
+          "regime:SMA200&breadth>0.5": 0.5199895878268994,
+          "regime:SMA200&breadth>0.6": 0.7341381279004718
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.4",
+        "test_end_exclusive": "2025-01-01 00:00:00+00:00",
+        "test_start": "2024-08-28 00:00:00+00:00",
+        "train_start": "2022-08-29 00:00:00+00:00",
+        "training_last_close": "2024-08-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 0.6882983413196986,
+          "regime:SMA200&breadth>0.5": 0.48746525734883295,
+          "regime:SMA200&breadth>0.6": 0.6210101502615766
+        }
+      }
+    ],
+    "trial_id": "walkforward:BTCUSDT:regime"
+  },
+  {
+    "folds": [
+      {
+        "selected": "trend_sma:X20/100",
+        "test_end_exclusive": "2020-09-02 00:00:00+00:00",
+        "test_start": "2020-03-04 00:00:00+00:00",
+        "train_start": "2018-03-05 00:00:00+00:00",
+        "training_last_close": "2020-03-03 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 0.74219065892721,
+          "trend_sma:SMA150": 0.6965764788330288,
+          "trend_sma:SMA200": 0.36178867463513115,
+          "trend_sma:SMA50": 0.805733985149651,
+          "trend_sma:X20/100": 0.8517873774172989,
+          "trend_sma:X50/200": 0.2730586772274102
+        }
+      },
+      {
+        "selected": "trend_sma:SMA50",
+        "test_end_exclusive": "2021-03-03 00:00:00+00:00",
+        "test_start": "2020-09-02 00:00:00+00:00",
+        "train_start": "2018-09-03 00:00:00+00:00",
+        "training_last_close": "2020-09-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 0.8768768036177043,
+          "trend_sma:SMA150": 0.7912051081484337,
+          "trend_sma:SMA200": 0.5390535219512913,
+          "trend_sma:SMA50": 1.1835106370902544,
+          "trend_sma:X20/100": 0.9852856845658362,
+          "trend_sma:X50/200": 0.4715750737231957
+        }
+      },
+      {
+        "selected": "trend_sma:SMA50",
+        "test_end_exclusive": "2021-09-01 00:00:00+00:00",
+        "test_start": "2021-03-03 00:00:00+00:00",
+        "train_start": "2019-03-04 00:00:00+00:00",
+        "training_last_close": "2021-03-02 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 1.892962180210473,
+          "trend_sma:SMA150": 1.502028064518713,
+          "trend_sma:SMA200": 1.4053171785129075,
+          "trend_sma:SMA50": 2.0810259624457417,
+          "trend_sma:X20/100": 1.7741456309599422,
+          "trend_sma:X50/200": 1.4477129946232163
+        }
+      },
+      {
+        "selected": "trend_sma:SMA50",
+        "test_end_exclusive": "2022-03-02 00:00:00+00:00",
+        "test_start": "2021-09-01 00:00:00+00:00",
+        "train_start": "2019-09-02 00:00:00+00:00",
+        "training_last_close": "2021-08-31 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 1.4797528393099804,
+          "trend_sma:SMA150": 1.0960280578341213,
+          "trend_sma:SMA200": 0.7421967502241211,
+          "trend_sma:SMA50": 1.9055369259637998,
+          "trend_sma:X20/100": 1.0843539116662009,
+          "trend_sma:X50/200": 0.7257569656385546
+        }
+      },
+      {
+        "selected": "trend_sma:SMA50",
+        "test_end_exclusive": "2022-08-31 00:00:00+00:00",
+        "test_start": "2022-03-02 00:00:00+00:00",
+        "train_start": "2020-03-02 00:00:00+00:00",
+        "training_last_close": "2022-03-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 1.4993990623072004,
+          "trend_sma:SMA150": 1.0899737355944843,
+          "trend_sma:SMA200": 0.690739813650773,
+          "trend_sma:SMA50": 1.846732558728588,
+          "trend_sma:X20/100": 1.042351119803116,
+          "trend_sma:X50/200": 0.748333609030169
+        }
+      },
+      {
+        "selected": "trend_sma:SMA50",
+        "test_end_exclusive": "2023-03-01 00:00:00+00:00",
+        "test_start": "2022-08-31 00:00:00+00:00",
+        "train_start": "2020-08-31 00:00:00+00:00",
+        "training_last_close": "2022-08-30 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 1.456462582513001,
+          "trend_sma:SMA150": 1.091771963508706,
+          "trend_sma:SMA200": 0.7231425377583851,
+          "trend_sma:SMA50": 1.6481841128267325,
+          "trend_sma:X20/100": 1.0578575350482882,
+          "trend_sma:X50/200": 0.8032393385143752
+        }
+      },
+      {
+        "selected": "trend_sma:SMA100",
+        "test_end_exclusive": "2023-08-30 00:00:00+00:00",
+        "test_start": "2023-03-01 00:00:00+00:00",
+        "train_start": "2021-03-01 00:00:00+00:00",
+        "training_last_close": "2023-02-28 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 0.5747374418320264,
+          "trend_sma:SMA150": 0.17937225270367863,
+          "trend_sma:SMA200": -0.3000897230849212,
+          "trend_sma:SMA50": 0.5689208464864679,
+          "trend_sma:X20/100": -0.05427229288902151,
+          "trend_sma:X50/200": -0.216540542905832
+        }
+      },
+      {
+        "selected": "trend_sma:SMA150",
+        "test_end_exclusive": "2024-02-28 00:00:00+00:00",
+        "test_start": "2023-08-30 00:00:00+00:00",
+        "train_start": "2021-08-30 00:00:00+00:00",
+        "training_last_close": "2023-08-29 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 0.15870397680103496,
+          "trend_sma:SMA150": 0.3830324899999288,
+          "trend_sma:SMA200": 0.23954233864588179,
+          "trend_sma:SMA50": 0.27795664066370385,
+          "trend_sma:X20/100": -0.15232008315807413,
+          "trend_sma:X50/200": 0.22377839592184548
+        }
+      },
+      {
+        "selected": "trend_sma:SMA200",
+        "test_end_exclusive": "2024-08-28 00:00:00+00:00",
+        "test_start": "2024-02-28 00:00:00+00:00",
+        "train_start": "2022-02-28 00:00:00+00:00",
+        "training_last_close": "2024-02-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 1.3153217391866987,
+          "trend_sma:SMA150": 1.406330760723105,
+          "trend_sma:SMA200": 1.494140778355332,
+          "trend_sma:SMA50": 1.360464135228226,
+          "trend_sma:X20/100": 1.186889015713069,
+          "trend_sma:X50/200": 1.1401686915946607
+        }
+      },
+      {
+        "selected": "trend_sma:SMA50",
+        "test_end_exclusive": "2025-01-01 00:00:00+00:00",
+        "test_start": "2024-08-28 00:00:00+00:00",
+        "train_start": "2022-08-29 00:00:00+00:00",
+        "training_last_close": "2024-08-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 0.9582840164494743,
+          "trend_sma:SMA150": 1.1460048905141864,
+          "trend_sma:SMA200": 1.09887004340684,
+          "trend_sma:SMA50": 1.4476237533704746,
+          "trend_sma:X20/100": 0.9402156611489989,
+          "trend_sma:X50/200": 0.7958003651969635
+        }
+      }
+    ],
+    "trial_id": "walkforward:BTCUSDT:trend_sma"
+  },
+  {
+    "folds": [
+      {
+        "selected": "tsmom:L90",
+        "test_end_exclusive": "2020-09-02 00:00:00+00:00",
+        "test_start": "2020-03-04 00:00:00+00:00",
+        "train_start": "2018-03-05 00:00:00+00:00",
+        "training_last_close": "2020-03-03 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": -0.14210197559086987,
+          "tsmom:L30": 0.767514275344617,
+          "tsmom:L60": 0.8774201080683165,
+          "tsmom:L90": 0.8918227004330556
+        }
+      },
+      {
+        "selected": "tsmom:L30",
+        "test_end_exclusive": "2021-03-03 00:00:00+00:00",
+        "test_start": "2020-09-02 00:00:00+00:00",
+        "train_start": "2018-09-03 00:00:00+00:00",
+        "training_last_close": "2020-09-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 0.15752961822006764,
+          "tsmom:L30": 1.2161998238466436,
+          "tsmom:L60": 1.0767868702840007,
+          "tsmom:L90": 0.9511340100867479
+        }
+      },
+      {
+        "selected": "tsmom:L30",
+        "test_end_exclusive": "2021-09-01 00:00:00+00:00",
+        "test_start": "2021-03-03 00:00:00+00:00",
+        "train_start": "2019-03-04 00:00:00+00:00",
+        "training_last_close": "2021-03-02 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 1.3178270916123298,
+          "tsmom:L30": 2.1137000194879842,
+          "tsmom:L60": 1.9269074805668551,
+          "tsmom:L90": 1.760167100931217
+        }
+      },
+      {
+        "selected": "tsmom:L30",
+        "test_end_exclusive": "2022-03-02 00:00:00+00:00",
+        "test_start": "2021-09-01 00:00:00+00:00",
+        "train_start": "2019-09-02 00:00:00+00:00",
+        "training_last_close": "2021-08-31 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 0.7392015570229624,
+          "tsmom:L30": 2.079733347196981,
+          "tsmom:L60": 1.6624529154821188,
+          "tsmom:L90": 1.142340724234823
+        }
+      },
+      {
+        "selected": "tsmom:L30",
+        "test_end_exclusive": "2022-08-31 00:00:00+00:00",
+        "test_start": "2022-03-02 00:00:00+00:00",
+        "train_start": "2020-03-02 00:00:00+00:00",
+        "training_last_close": "2022-03-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 0.6912012106316642,
+          "tsmom:L30": 2.0323381144244803,
+          "tsmom:L60": 1.7086173148879462,
+          "tsmom:L90": 1.1280402261318403
+        }
+      },
+      {
+        "selected": "tsmom:L30",
+        "test_end_exclusive": "2023-03-01 00:00:00+00:00",
+        "test_start": "2022-08-31 00:00:00+00:00",
+        "train_start": "2020-08-31 00:00:00+00:00",
+        "training_last_close": "2022-08-30 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 0.7231620771635234,
+          "tsmom:L30": 1.6649703346506468,
+          "tsmom:L60": 1.5370827382932777,
+          "tsmom:L90": 1.0016622931911519
+        }
+      },
+      {
+        "selected": "tsmom:L30",
+        "test_end_exclusive": "2023-08-30 00:00:00+00:00",
+        "test_start": "2023-03-01 00:00:00+00:00",
+        "train_start": "2021-03-01 00:00:00+00:00",
+        "training_last_close": "2023-02-28 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": -0.5930680249913043,
+          "tsmom:L30": 0.6545774154668553,
+          "tsmom:L60": 0.5039179351053472,
+          "tsmom:L90": -0.3161368285809986
+        }
+      },
+      {
+        "selected": "tsmom:L30",
+        "test_end_exclusive": "2024-02-28 00:00:00+00:00",
+        "test_start": "2023-08-30 00:00:00+00:00",
+        "train_start": "2021-08-30 00:00:00+00:00",
+        "training_last_close": "2023-08-29 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": -0.5208873728352217,
+          "tsmom:L30": 0.5356436020344758,
+          "tsmom:L60": 0.39022073738236046,
+          "tsmom:L90": -0.004665619983057264
+        }
+      },
+      {
+        "selected": "tsmom:L30",
+        "test_end_exclusive": "2024-08-28 00:00:00+00:00",
+        "test_start": "2024-02-28 00:00:00+00:00",
+        "train_start": "2022-02-28 00:00:00+00:00",
+        "training_last_close": "2024-02-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 1.4936458137213173,
+          "tsmom:L30": 1.6245295809364735,
+          "tsmom:L60": 1.1324654398108807,
+          "tsmom:L90": 1.0345483958234138
+        }
+      },
+      {
+        "selected": "tsmom:L30",
+        "test_end_exclusive": "2025-01-01 00:00:00+00:00",
+        "test_start": "2024-08-28 00:00:00+00:00",
+        "train_start": "2022-08-29 00:00:00+00:00",
+        "training_last_close": "2024-08-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 0.8617717009119273,
+          "tsmom:L30": 1.5552506598849727,
+          "tsmom:L60": 1.1855335764169654,
+          "tsmom:L90": 1.1678201663597616
+        }
+      }
+    ],
+    "trial_id": "walkforward:BTCUSDT:tsmom"
+  },
+  {
+    "folds": [
+      {
+        "selected": "donchian:55/20",
+        "test_end_exclusive": "2022-07-21 00:00:00+00:00",
+        "test_start": "2022-01-20 00:00:00+00:00",
+        "train_start": "2020-01-21 00:00:00+00:00",
+        "training_last_close": "2022-01-19 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 1.1218446897356906,
+          "donchian:20/10": 0.7586067149240358,
+          "donchian:55/20": 1.1253517800346702
+        }
+      },
+      {
+        "selected": "donchian:100/50",
+        "test_end_exclusive": "2023-01-19 00:00:00+00:00",
+        "test_start": "2022-07-21 00:00:00+00:00",
+        "train_start": "2020-07-21 00:00:00+00:00",
+        "training_last_close": "2022-07-20 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 1.1508705057502304,
+          "donchian:20/10": 0.662665834736264,
+          "donchian:55/20": 1.137797640456623
+        }
+      },
+      {
+        "selected": "donchian:100/50",
+        "test_end_exclusive": "2023-07-20 00:00:00+00:00",
+        "test_start": "2023-01-19 00:00:00+00:00",
+        "train_start": "2021-01-19 00:00:00+00:00",
+        "training_last_close": "2023-01-18 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 0.7455091244567639,
+          "donchian:20/10": 0.47901526255089183,
+          "donchian:55/20": 0.722948672185385
+        }
+      },
+      {
+        "selected": "donchian:20/10",
+        "test_end_exclusive": "2024-01-18 00:00:00+00:00",
+        "test_start": "2023-07-20 00:00:00+00:00",
+        "train_start": "2021-07-20 00:00:00+00:00",
+        "training_last_close": "2023-07-19 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": -0.7894216003672293,
+          "donchian:20/10": -0.27188095802759016,
+          "donchian:55/20": -0.4203216969981597
+        }
+      },
+      {
+        "selected": "donchian:20/10",
+        "test_end_exclusive": "2024-07-18 00:00:00+00:00",
+        "test_start": "2024-01-18 00:00:00+00:00",
+        "train_start": "2022-01-18 00:00:00+00:00",
+        "training_last_close": "2024-01-17 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": -0.4264355763533592,
+          "donchian:20/10": -0.03522082317999867,
+          "donchian:55/20": -0.24798686346730436
+        }
+      },
+      {
+        "selected": "donchian:20/10",
+        "test_end_exclusive": "2025-01-01 00:00:00+00:00",
+        "test_start": "2024-07-18 00:00:00+00:00",
+        "train_start": "2022-07-19 00:00:00+00:00",
+        "training_last_close": "2024-07-17 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 0.08305888520631619,
+          "donchian:20/10": 0.2726932719135924,
+          "donchian:55/20": 0.22023179727925082
+        }
+      }
+    ],
+    "trial_id": "walkforward:DOGEUSDT:donchian"
+  },
+  {
+    "folds": [
+      {
+        "selected": "meanrev:RSI2<10",
+        "test_end_exclusive": "2022-07-21 00:00:00+00:00",
+        "test_start": "2022-01-20 00:00:00+00:00",
+        "train_start": "2020-01-21 00:00:00+00:00",
+        "training_last_close": "2022-01-19 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": 0.7945426833011439,
+          "meanrev:RSI2<20": 0.7352673676063914,
+          "meanrev:RSI2<5": 0.72307662685833
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<5",
+        "test_end_exclusive": "2023-01-19 00:00:00+00:00",
+        "test_start": "2022-07-21 00:00:00+00:00",
+        "train_start": "2020-07-21 00:00:00+00:00",
+        "training_last_close": "2022-07-20 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": 0.7090642070541295,
+          "meanrev:RSI2<20": 0.667734735078455,
+          "meanrev:RSI2<5": 0.7345159312327244
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<5",
+        "test_end_exclusive": "2023-07-20 00:00:00+00:00",
+        "test_start": "2023-01-19 00:00:00+00:00",
+        "train_start": "2021-01-19 00:00:00+00:00",
+        "training_last_close": "2023-01-18 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": 0.613364928651568,
+          "meanrev:RSI2<20": 0.5808676111283751,
+          "meanrev:RSI2<5": 0.6674878842692459
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<5",
+        "test_end_exclusive": "2024-01-18 00:00:00+00:00",
+        "test_start": "2023-07-20 00:00:00+00:00",
+        "train_start": "2021-07-20 00:00:00+00:00",
+        "training_last_close": "2023-07-19 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": -0.17950851411947,
+          "meanrev:RSI2<20": -0.5286324245009362,
+          "meanrev:RSI2<5": 0.07260496295105198
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<10",
+        "test_end_exclusive": "2024-07-18 00:00:00+00:00",
+        "test_start": "2024-01-18 00:00:00+00:00",
+        "train_start": "2022-01-18 00:00:00+00:00",
+        "training_last_close": "2024-01-17 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": -0.14345442519189064,
+          "meanrev:RSI2<20": -0.17264533976678986,
+          "meanrev:RSI2<5": -0.29255394490562825
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<10",
+        "test_end_exclusive": "2025-01-01 00:00:00+00:00",
+        "test_start": "2024-07-18 00:00:00+00:00",
+        "train_start": "2022-07-19 00:00:00+00:00",
+        "training_last_close": "2024-07-17 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": -0.013620555558546731,
+          "meanrev:RSI2<20": -0.10462348941031317,
+          "meanrev:RSI2<5": -0.29684159797265847
+        }
+      }
+    ],
+    "trial_id": "walkforward:DOGEUSDT:meanrev"
+  },
+  {
+    "folds": [
+      {
+        "selected": "regime:SMA200&breadth>0.6",
+        "test_end_exclusive": "2022-07-21 00:00:00+00:00",
+        "test_start": "2022-01-20 00:00:00+00:00",
+        "train_start": "2020-01-21 00:00:00+00:00",
+        "training_last_close": "2022-01-19 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 1.3541627328590358,
+          "regime:SMA200&breadth>0.5": 1.3273932772262882,
+          "regime:SMA200&breadth>0.6": 1.5356141941364227
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.6",
+        "test_end_exclusive": "2023-01-19 00:00:00+00:00",
+        "test_start": "2022-07-21 00:00:00+00:00",
+        "train_start": "2020-07-21 00:00:00+00:00",
+        "training_last_close": "2022-07-20 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 1.352502361048532,
+          "regime:SMA200&breadth>0.5": 1.325681878325057,
+          "regime:SMA200&breadth>0.6": 1.5391604745726155
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.6",
+        "test_end_exclusive": "2023-07-20 00:00:00+00:00",
+        "test_start": "2023-01-19 00:00:00+00:00",
+        "train_start": "2021-01-19 00:00:00+00:00",
+        "training_last_close": "2023-01-18 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 0.7768536511573026,
+          "regime:SMA200&breadth>0.5": 0.7408285637293603,
+          "regime:SMA200&breadth>0.6": 1.050751360586222
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.4",
+        "test_end_exclusive": "2024-01-18 00:00:00+00:00",
+        "test_start": "2023-07-20 00:00:00+00:00",
+        "train_start": "2021-07-20 00:00:00+00:00",
+        "training_last_close": "2023-07-19 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": -0.5513764766875207,
+          "regime:SMA200&breadth>0.5": -1.3407414045930475,
+          "regime:SMA200&breadth>0.6": -1.6326637872454641
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.6",
+        "test_end_exclusive": "2024-07-18 00:00:00+00:00",
+        "test_start": "2024-01-18 00:00:00+00:00",
+        "train_start": "2022-01-18 00:00:00+00:00",
+        "training_last_close": "2024-01-17 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": -0.40526323463070035,
+          "regime:SMA200&breadth>0.5": -0.6031772895465798,
+          "regime:SMA200&breadth>0.6": -0.39388680754313243
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.6",
+        "test_end_exclusive": "2025-01-01 00:00:00+00:00",
+        "test_start": "2024-07-18 00:00:00+00:00",
+        "train_start": "2022-07-19 00:00:00+00:00",
+        "training_last_close": "2024-07-17 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 0.22465521299848928,
+          "regime:SMA200&breadth>0.5": 0.25516318826852397,
+          "regime:SMA200&breadth>0.6": 0.45211429714010737
+        }
+      }
+    ],
+    "trial_id": "walkforward:DOGEUSDT:regime"
+  },
+  {
+    "folds": [
+      {
+        "selected": "trend_sma:SMA200",
+        "test_end_exclusive": "2022-07-21 00:00:00+00:00",
+        "test_start": "2022-01-20 00:00:00+00:00",
+        "train_start": "2020-01-21 00:00:00+00:00",
+        "training_last_close": "2022-01-19 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 1.3180751225540517,
+          "trend_sma:SMA150": 1.3159819683806477,
+          "trend_sma:SMA200": 1.3264160632408502,
+          "trend_sma:SMA50": 1.128881873440946,
+          "trend_sma:X20/100": 1.2647979489607608,
+          "trend_sma:X50/200": 1.2957314530190778
+        }
+      },
+      {
+        "selected": "trend_sma:SMA200",
+        "test_end_exclusive": "2023-01-19 00:00:00+00:00",
+        "test_start": "2022-07-21 00:00:00+00:00",
+        "train_start": "2020-07-21 00:00:00+00:00",
+        "training_last_close": "2022-07-20 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 1.3097295857735658,
+          "trend_sma:SMA150": 1.3094958243987511,
+          "trend_sma:SMA200": 1.3246923774000523,
+          "trend_sma:SMA50": 1.0922879114874575,
+          "trend_sma:X20/100": 1.2614323094460853,
+          "trend_sma:X50/200": 1.3025816599842135
+        }
+      },
+      {
+        "selected": "trend_sma:X50/200",
+        "test_end_exclusive": "2023-07-20 00:00:00+00:00",
+        "test_start": "2023-01-19 00:00:00+00:00",
+        "train_start": "2021-01-19 00:00:00+00:00",
+        "training_last_close": "2023-01-18 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 0.6827554421830817,
+          "trend_sma:SMA150": 0.7062891272932407,
+          "trend_sma:SMA200": 0.7359172742120526,
+          "trend_sma:SMA50": 0.7467885611602801,
+          "trend_sma:X20/100": 0.8306277509286979,
+          "trend_sma:X50/200": 0.870997051480361
+        }
+      },
+      {
+        "selected": "trend_sma:X50/200",
+        "test_end_exclusive": "2024-01-18 00:00:00+00:00",
+        "test_start": "2023-07-20 00:00:00+00:00",
+        "train_start": "2021-07-20 00:00:00+00:00",
+        "training_last_close": "2023-07-19 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": -0.7758518274444308,
+          "trend_sma:SMA150": -0.48350146249108994,
+          "trend_sma:SMA200": -0.32611672261640456,
+          "trend_sma:SMA50": -0.3840898017410553,
+          "trend_sma:X20/100": -1.9116743106225909,
+          "trend_sma:X50/200": 0.2705384064184504
+        }
+      },
+      {
+        "selected": "trend_sma:SMA50",
+        "test_end_exclusive": "2024-07-18 00:00:00+00:00",
+        "test_start": "2024-01-18 00:00:00+00:00",
+        "train_start": "2022-01-18 00:00:00+00:00",
+        "training_last_close": "2024-01-17 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": -0.2816534599355221,
+          "trend_sma:SMA150": -0.0857030339673334,
+          "trend_sma:SMA200": -0.31250703421154963,
+          "trend_sma:SMA50": 0.15723058276561266,
+          "trend_sma:X20/100": -0.7703610872619534,
+          "trend_sma:X50/200": 0.03801205386729835
+        }
+      },
+      {
+        "selected": "trend_sma:SMA50",
+        "test_end_exclusive": "2025-01-01 00:00:00+00:00",
+        "test_start": "2024-07-18 00:00:00+00:00",
+        "train_start": "2022-07-19 00:00:00+00:00",
+        "training_last_close": "2024-07-17 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 0.13338805912440715,
+          "trend_sma:SMA150": 0.42285689747958904,
+          "trend_sma:SMA200": 0.19264460781353973,
+          "trend_sma:SMA50": 0.5727485384177728,
+          "trend_sma:X20/100": -0.08484864001362069,
+          "trend_sma:X50/200": 0.32031439679861323
+        }
+      }
+    ],
+    "trial_id": "walkforward:DOGEUSDT:trend_sma"
+  },
+  {
+    "folds": [
+      {
+        "selected": "tsmom:L180",
+        "test_end_exclusive": "2022-07-21 00:00:00+00:00",
+        "test_start": "2022-01-20 00:00:00+00:00",
+        "train_start": "2020-01-21 00:00:00+00:00",
+        "training_last_close": "2022-01-19 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 1.4484198766407341,
+          "tsmom:L30": 1.110393569055282,
+          "tsmom:L60": 1.0798605869095557,
+          "tsmom:L90": 1.1579619251564468
+        }
+      },
+      {
+        "selected": "tsmom:L180",
+        "test_end_exclusive": "2023-01-19 00:00:00+00:00",
+        "test_start": "2022-07-21 00:00:00+00:00",
+        "train_start": "2020-07-21 00:00:00+00:00",
+        "training_last_close": "2022-07-20 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 1.4533762929474647,
+          "tsmom:L30": 1.0881215895354643,
+          "tsmom:L60": 1.0998862571312993,
+          "tsmom:L90": 1.1490376547971697
+        }
+      },
+      {
+        "selected": "tsmom:L30",
+        "test_end_exclusive": "2023-07-20 00:00:00+00:00",
+        "test_start": "2023-01-19 00:00:00+00:00",
+        "train_start": "2021-01-19 00:00:00+00:00",
+        "training_last_close": "2023-01-18 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 0.8222067076647306,
+          "tsmom:L30": 0.8555425126985673,
+          "tsmom:L60": 0.7236762803517041,
+          "tsmom:L90": 0.7426173564410213
+        }
+      },
+      {
+        "selected": "tsmom:L30",
+        "test_end_exclusive": "2024-01-18 00:00:00+00:00",
+        "test_start": "2023-07-20 00:00:00+00:00",
+        "train_start": "2021-07-20 00:00:00+00:00",
+        "training_last_close": "2023-07-19 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": -0.3598786871081415,
+          "tsmom:L30": -0.025219851494972172,
+          "tsmom:L60": -0.6371724037150411,
+          "tsmom:L90": -0.3675769924865694
+        }
+      },
+      {
+        "selected": "tsmom:L30",
+        "test_end_exclusive": "2024-07-18 00:00:00+00:00",
+        "test_start": "2024-01-18 00:00:00+00:00",
+        "train_start": "2022-01-18 00:00:00+00:00",
+        "training_last_close": "2024-01-17 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": -0.41518223235424573,
+          "tsmom:L30": 0.3581260547035763,
+          "tsmom:L60": -0.21500800617297755,
+          "tsmom:L90": -0.5037977854150929
+        }
+      },
+      {
+        "selected": "tsmom:L30",
+        "test_end_exclusive": "2025-01-01 00:00:00+00:00",
+        "test_start": "2024-07-18 00:00:00+00:00",
+        "train_start": "2022-07-19 00:00:00+00:00",
+        "training_last_close": "2024-07-17 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 0.10185212577141199,
+          "tsmom:L30": 0.7243206047872484,
+          "tsmom:L60": 0.08753079404699232,
+          "tsmom:L90": 0.3021633578336549
+        }
+      }
+    ],
+    "trial_id": "walkforward:DOGEUSDT:tsmom"
+  },
+  {
+    "folds": [
+      {
+        "selected": "donchian:20/10",
+        "test_end_exclusive": "2020-09-02 00:00:00+00:00",
+        "test_start": "2020-03-04 00:00:00+00:00",
+        "train_start": "2018-03-05 00:00:00+00:00",
+        "training_last_close": "2020-03-03 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 0.06303105641344992,
+          "donchian:20/10": 0.3269642679910416,
+          "donchian:55/20": -0.027430854504726383
+        }
+      },
+      {
+        "selected": "donchian:20/10",
+        "test_end_exclusive": "2021-03-03 00:00:00+00:00",
+        "test_start": "2020-09-02 00:00:00+00:00",
+        "train_start": "2018-09-03 00:00:00+00:00",
+        "training_last_close": "2020-09-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 0.9564519423692479,
+          "donchian:20/10": 1.1019733021751048,
+          "donchian:55/20": 0.9115508284098385
+        }
+      },
+      {
+        "selected": "donchian:100/50",
+        "test_end_exclusive": "2021-09-01 00:00:00+00:00",
+        "test_start": "2021-03-03 00:00:00+00:00",
+        "train_start": "2019-03-04 00:00:00+00:00",
+        "training_last_close": "2021-03-02 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 1.4248671286781467,
+          "donchian:20/10": 1.3638491660381156,
+          "donchian:55/20": 1.1649432702015932
+        }
+      },
+      {
+        "selected": "donchian:20/10",
+        "test_end_exclusive": "2022-03-02 00:00:00+00:00",
+        "test_start": "2021-09-01 00:00:00+00:00",
+        "train_start": "2019-09-02 00:00:00+00:00",
+        "training_last_close": "2021-08-31 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 1.4927526292689728,
+          "donchian:20/10": 1.7567516055952754,
+          "donchian:55/20": 1.2788902338886146
+        }
+      },
+      {
+        "selected": "donchian:20/10",
+        "test_end_exclusive": "2022-08-31 00:00:00+00:00",
+        "test_start": "2022-03-02 00:00:00+00:00",
+        "train_start": "2020-03-02 00:00:00+00:00",
+        "training_last_close": "2022-03-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 1.3533926218134067,
+          "donchian:20/10": 1.5824603675714253,
+          "donchian:55/20": 1.2012240926450548
+        }
+      },
+      {
+        "selected": "donchian:20/10",
+        "test_end_exclusive": "2023-03-01 00:00:00+00:00",
+        "test_start": "2022-08-31 00:00:00+00:00",
+        "train_start": "2020-08-31 00:00:00+00:00",
+        "training_last_close": "2022-08-30 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 0.9615601215013515,
+          "donchian:20/10": 1.4975039637608514,
+          "donchian:55/20": 1.014496939199534
+        }
+      },
+      {
+        "selected": "donchian:20/10",
+        "test_end_exclusive": "2023-08-30 00:00:00+00:00",
+        "test_start": "2023-03-01 00:00:00+00:00",
+        "train_start": "2021-03-01 00:00:00+00:00",
+        "training_last_close": "2023-02-28 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 0.5477675186492105,
+          "donchian:20/10": 0.8587725456669599,
+          "donchian:55/20": 0.23262232551836495
+        }
+      },
+      {
+        "selected": "donchian:100/50",
+        "test_end_exclusive": "2024-02-28 00:00:00+00:00",
+        "test_start": "2023-08-30 00:00:00+00:00",
+        "train_start": "2021-08-30 00:00:00+00:00",
+        "training_last_close": "2023-08-29 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": -0.08414968500981142,
+          "donchian:20/10": -0.10221002540532459,
+          "donchian:55/20": -0.6162493907686892
+        }
+      },
+      {
+        "selected": "donchian:100/50",
+        "test_end_exclusive": "2024-08-28 00:00:00+00:00",
+        "test_start": "2024-02-28 00:00:00+00:00",
+        "train_start": "2022-02-28 00:00:00+00:00",
+        "training_last_close": "2024-02-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 1.1389946202604502,
+          "donchian:20/10": 0.4748549889389946,
+          "donchian:55/20": 0.8220696236265242
+        }
+      },
+      {
+        "selected": "donchian:55/20",
+        "test_end_exclusive": "2025-01-01 00:00:00+00:00",
+        "test_start": "2024-08-28 00:00:00+00:00",
+        "train_start": "2022-08-29 00:00:00+00:00",
+        "training_last_close": "2024-08-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "donchian:100/50": 0.37899701521376006,
+          "donchian:20/10": 0.23500309708856848,
+          "donchian:55/20": 0.7621956641691542
+        }
+      }
+    ],
+    "trial_id": "walkforward:ETHUSDT:donchian"
+  },
+  {
+    "folds": [
+      {
+        "selected": "meanrev:RSI2<5",
+        "test_end_exclusive": "2020-09-02 00:00:00+00:00",
+        "test_start": "2020-03-04 00:00:00+00:00",
+        "train_start": "2018-03-05 00:00:00+00:00",
+        "training_last_close": "2020-03-03 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": -0.5051264960667615,
+          "meanrev:RSI2<20": -1.0479336185561783,
+          "meanrev:RSI2<5": -0.1817825766302707
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<10",
+        "test_end_exclusive": "2021-03-03 00:00:00+00:00",
+        "test_start": "2020-09-02 00:00:00+00:00",
+        "train_start": "2018-09-03 00:00:00+00:00",
+        "training_last_close": "2020-09-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": 0.948900087866698,
+          "meanrev:RSI2<20": -0.0991769474989165,
+          "meanrev:RSI2<5": 0.6287476102868356
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<10",
+        "test_end_exclusive": "2021-09-01 00:00:00+00:00",
+        "test_start": "2021-03-03 00:00:00+00:00",
+        "train_start": "2019-03-04 00:00:00+00:00",
+        "training_last_close": "2021-03-02 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": 1.1513641741843397,
+          "meanrev:RSI2<20": 0.3453014619056499,
+          "meanrev:RSI2<5": 0.35659960069702057
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<20",
+        "test_end_exclusive": "2022-03-02 00:00:00+00:00",
+        "test_start": "2021-09-01 00:00:00+00:00",
+        "train_start": "2019-09-02 00:00:00+00:00",
+        "training_last_close": "2021-08-31 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": 0.7184341835256415,
+          "meanrev:RSI2<20": 0.7282629800889713,
+          "meanrev:RSI2<5": -0.21987847780590855
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<20",
+        "test_end_exclusive": "2022-08-31 00:00:00+00:00",
+        "test_start": "2022-03-02 00:00:00+00:00",
+        "train_start": "2020-03-02 00:00:00+00:00",
+        "training_last_close": "2022-03-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": 0.5098237109965916,
+          "meanrev:RSI2<20": 0.6457243501378063,
+          "meanrev:RSI2<5": -0.24730366364921758
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<20",
+        "test_end_exclusive": "2023-03-01 00:00:00+00:00",
+        "test_start": "2022-08-31 00:00:00+00:00",
+        "train_start": "2020-08-31 00:00:00+00:00",
+        "training_last_close": "2022-08-30 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": -0.0496512523580275,
+          "meanrev:RSI2<20": 0.43837875945629634,
+          "meanrev:RSI2<5": -0.3475266984250958
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<20",
+        "test_end_exclusive": "2023-08-30 00:00:00+00:00",
+        "test_start": "2023-03-01 00:00:00+00:00",
+        "train_start": "2021-03-01 00:00:00+00:00",
+        "training_last_close": "2023-02-28 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": -0.05751744082580367,
+          "meanrev:RSI2<20": 0.6543402991568372,
+          "meanrev:RSI2<5": -0.14560501288349975
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<20",
+        "test_end_exclusive": "2024-02-28 00:00:00+00:00",
+        "test_start": "2023-08-30 00:00:00+00:00",
+        "train_start": "2021-08-30 00:00:00+00:00",
+        "training_last_close": "2023-08-29 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": 0.02610383876526243,
+          "meanrev:RSI2<20": 0.2513312470625327,
+          "meanrev:RSI2<5": -0.14632686791376368
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<20",
+        "test_end_exclusive": "2024-08-28 00:00:00+00:00",
+        "test_start": "2024-02-28 00:00:00+00:00",
+        "train_start": "2022-02-28 00:00:00+00:00",
+        "training_last_close": "2024-02-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": 0.3297269264211956,
+          "meanrev:RSI2<20": 1.0870345820791483,
+          "meanrev:RSI2<5": -0.17146019309481036
+        }
+      },
+      {
+        "selected": "meanrev:RSI2<20",
+        "test_end_exclusive": "2025-01-01 00:00:00+00:00",
+        "test_start": "2024-08-28 00:00:00+00:00",
+        "train_start": "2022-08-29 00:00:00+00:00",
+        "training_last_close": "2024-08-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "meanrev:RSI2<10": -0.31009940279914255,
+          "meanrev:RSI2<20": 0.29610735553226714,
+          "meanrev:RSI2<5": 0.12489058646707515
+        }
+      }
+    ],
+    "trial_id": "walkforward:ETHUSDT:meanrev"
+  },
+  {
+    "folds": [
+      {
+        "selected": "regime:SMA200&breadth>0.6",
+        "test_end_exclusive": "2020-09-02 00:00:00+00:00",
+        "test_start": "2020-03-04 00:00:00+00:00",
+        "train_start": "2018-03-05 00:00:00+00:00",
+        "training_last_close": "2020-03-03 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": -0.05744339993534936,
+          "regime:SMA200&breadth>0.5": 0.04650861019639972,
+          "regime:SMA200&breadth>0.6": 0.13872833786920474
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.6",
+        "test_end_exclusive": "2021-03-03 00:00:00+00:00",
+        "test_start": "2020-09-02 00:00:00+00:00",
+        "train_start": "2018-09-03 00:00:00+00:00",
+        "training_last_close": "2020-09-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 0.868826721790659,
+          "regime:SMA200&breadth>0.5": 0.7945732330769057,
+          "regime:SMA200&breadth>0.6": 0.948233755732739
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.6",
+        "test_end_exclusive": "2021-09-01 00:00:00+00:00",
+        "test_start": "2021-03-03 00:00:00+00:00",
+        "train_start": "2019-03-04 00:00:00+00:00",
+        "training_last_close": "2021-03-02 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 1.4036055383018717,
+          "regime:SMA200&breadth>0.5": 1.363740706988607,
+          "regime:SMA200&breadth>0.6": 1.4251043881232872
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.6",
+        "test_end_exclusive": "2022-03-02 00:00:00+00:00",
+        "test_start": "2021-09-01 00:00:00+00:00",
+        "train_start": "2019-09-02 00:00:00+00:00",
+        "training_last_close": "2021-08-31 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 1.1184137728007608,
+          "regime:SMA200&breadth>0.5": 1.0359301351460817,
+          "regime:SMA200&breadth>0.6": 1.2987601297661118
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.6",
+        "test_end_exclusive": "2022-08-31 00:00:00+00:00",
+        "test_start": "2022-03-02 00:00:00+00:00",
+        "train_start": "2020-03-02 00:00:00+00:00",
+        "training_last_close": "2022-03-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 1.0582741017273647,
+          "regime:SMA200&breadth>0.5": 0.9885445856457814,
+          "regime:SMA200&breadth>0.6": 1.2446063313342155
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.6",
+        "test_end_exclusive": "2023-03-01 00:00:00+00:00",
+        "test_start": "2022-08-31 00:00:00+00:00",
+        "train_start": "2020-08-31 00:00:00+00:00",
+        "training_last_close": "2022-08-30 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 0.7005724023092481,
+          "regime:SMA200&breadth>0.5": 0.6498050448378717,
+          "regime:SMA200&breadth>0.6": 0.8898781714538634
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.4",
+        "test_end_exclusive": "2023-08-30 00:00:00+00:00",
+        "test_start": "2023-03-01 00:00:00+00:00",
+        "train_start": "2021-03-01 00:00:00+00:00",
+        "training_last_close": "2023-02-28 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 0.21408866709359786,
+          "regime:SMA200&breadth>0.5": -0.12430684879404387,
+          "regime:SMA200&breadth>0.6": -0.10491387158136165
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.6",
+        "test_end_exclusive": "2024-02-28 00:00:00+00:00",
+        "test_start": "2023-08-30 00:00:00+00:00",
+        "train_start": "2021-08-30 00:00:00+00:00",
+        "training_last_close": "2023-08-29 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": -0.5963297506401651,
+          "regime:SMA200&breadth>0.5": -0.7219917150488082,
+          "regime:SMA200&breadth>0.6": -0.5720185183979175
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.4",
+        "test_end_exclusive": "2024-08-28 00:00:00+00:00",
+        "test_start": "2024-02-28 00:00:00+00:00",
+        "train_start": "2022-02-28 00:00:00+00:00",
+        "training_last_close": "2024-02-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 0.8823511007266251,
+          "regime:SMA200&breadth>0.5": 0.7666442335934346,
+          "regime:SMA200&breadth>0.6": 0.8327710565865687
+        }
+      },
+      {
+        "selected": "regime:SMA200&breadth>0.4",
+        "test_end_exclusive": "2025-01-01 00:00:00+00:00",
+        "test_start": "2024-08-28 00:00:00+00:00",
+        "train_start": "2022-08-29 00:00:00+00:00",
+        "training_last_close": "2024-08-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "regime:SMA200&breadth>0.4": 0.5939491802401439,
+          "regime:SMA200&breadth>0.5": 0.5112182453435268,
+          "regime:SMA200&breadth>0.6": 0.4542335849664359
+        }
+      }
+    ],
+    "trial_id": "walkforward:ETHUSDT:regime"
+  },
+  {
+    "folds": [
+      {
+        "selected": "trend_sma:SMA50",
+        "test_end_exclusive": "2020-09-02 00:00:00+00:00",
+        "test_start": "2020-03-04 00:00:00+00:00",
+        "train_start": "2018-03-05 00:00:00+00:00",
+        "training_last_close": "2020-03-03 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 0.5109888156508912,
+          "trend_sma:SMA150": 0.22959994972286712,
+          "trend_sma:SMA200": -0.05744339993534936,
+          "trend_sma:SMA50": 0.5674309381038084,
+          "trend_sma:X20/100": 0.19296024342877094,
+          "trend_sma:X50/200": -0.469198274057178
+        }
+      },
+      {
+        "selected": "trend_sma:SMA50",
+        "test_end_exclusive": "2021-03-03 00:00:00+00:00",
+        "test_start": "2020-09-02 00:00:00+00:00",
+        "train_start": "2018-09-03 00:00:00+00:00",
+        "training_last_close": "2020-09-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 0.9725610500979324,
+          "trend_sma:SMA150": 0.774703753268757,
+          "trend_sma:SMA200": 0.6693115063384758,
+          "trend_sma:SMA50": 1.2626155531653422,
+          "trend_sma:X20/100": 0.8387058609267048,
+          "trend_sma:X50/200": 0.7102010604783446
+        }
+      },
+      {
+        "selected": "trend_sma:SMA50",
+        "test_end_exclusive": "2021-09-01 00:00:00+00:00",
+        "test_start": "2021-03-03 00:00:00+00:00",
+        "train_start": "2019-03-04 00:00:00+00:00",
+        "training_last_close": "2021-03-02 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 1.3754827663723583,
+          "trend_sma:SMA150": 1.3924525137697343,
+          "trend_sma:SMA200": 1.3097494434592378,
+          "trend_sma:SMA50": 1.5460412322629185,
+          "trend_sma:X20/100": 1.4183847151234006,
+          "trend_sma:X50/200": 1.317837467297294
+        }
+      },
+      {
+        "selected": "trend_sma:SMA50",
+        "test_end_exclusive": "2022-03-02 00:00:00+00:00",
+        "test_start": "2021-09-01 00:00:00+00:00",
+        "train_start": "2019-09-02 00:00:00+00:00",
+        "training_last_close": "2021-08-31 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 1.1114736352922425,
+          "trend_sma:SMA150": 1.1648936114730988,
+          "trend_sma:SMA200": 1.0472873217202912,
+          "trend_sma:SMA50": 1.4871852542479993,
+          "trend_sma:X20/100": 0.9974900910871211,
+          "trend_sma:X50/200": 1.2580192986446077
+        }
+      },
+      {
+        "selected": "trend_sma:SMA50",
+        "test_end_exclusive": "2022-08-31 00:00:00+00:00",
+        "test_start": "2022-03-02 00:00:00+00:00",
+        "train_start": "2020-03-02 00:00:00+00:00",
+        "training_last_close": "2022-03-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 1.1124776397850256,
+          "trend_sma:SMA150": 1.135770503747029,
+          "trend_sma:SMA200": 1.0241044535223776,
+          "trend_sma:SMA50": 1.36572068581595,
+          "trend_sma:X20/100": 1.023658068911452,
+          "trend_sma:X50/200": 1.223606210337888
+        }
+      },
+      {
+        "selected": "trend_sma:SMA50",
+        "test_end_exclusive": "2023-03-01 00:00:00+00:00",
+        "test_start": "2022-08-31 00:00:00+00:00",
+        "train_start": "2020-08-31 00:00:00+00:00",
+        "training_last_close": "2022-08-30 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 0.9130293797840211,
+          "trend_sma:SMA150": 0.7869655522018695,
+          "trend_sma:SMA200": 0.7344943184188578,
+          "trend_sma:SMA50": 1.1602155406133698,
+          "trend_sma:X20/100": 0.5605126284253216,
+          "trend_sma:X50/200": 0.8615538879421759
+        }
+      },
+      {
+        "selected": "trend_sma:SMA200",
+        "test_end_exclusive": "2023-08-30 00:00:00+00:00",
+        "test_start": "2023-03-01 00:00:00+00:00",
+        "train_start": "2021-03-01 00:00:00+00:00",
+        "training_last_close": "2023-02-28 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 0.14642518867709195,
+          "trend_sma:SMA150": 0.3726652017298509,
+          "trend_sma:SMA200": 0.5230786665899699,
+          "trend_sma:SMA50": 0.44139191078124407,
+          "trend_sma:X20/100": -0.26032692677086466,
+          "trend_sma:X50/200": 0.2790854759294558
+        }
+      },
+      {
+        "selected": "trend_sma:SMA150",
+        "test_end_exclusive": "2024-02-28 00:00:00+00:00",
+        "test_start": "2023-08-30 00:00:00+00:00",
+        "train_start": "2021-08-30 00:00:00+00:00",
+        "training_last_close": "2023-08-29 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": -0.3337119574755445,
+          "trend_sma:SMA150": 0.2998413099293221,
+          "trend_sma:SMA200": 0.2270460330445671,
+          "trend_sma:SMA50": -0.1725837143098998,
+          "trend_sma:X20/100": -0.4852195125702337,
+          "trend_sma:X50/200": -0.0651153997290566
+        }
+      },
+      {
+        "selected": "trend_sma:SMA150",
+        "test_end_exclusive": "2024-08-28 00:00:00+00:00",
+        "test_start": "2024-02-28 00:00:00+00:00",
+        "train_start": "2022-02-28 00:00:00+00:00",
+        "training_last_close": "2024-02-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 0.7102361449253917,
+          "trend_sma:SMA150": 1.2306441685850105,
+          "trend_sma:SMA200": 1.1079384616962584,
+          "trend_sma:SMA50": 0.9123201399111491,
+          "trend_sma:X20/100": 0.5286142074841363,
+          "trend_sma:X50/200": 1.0307999842469204
+        }
+      },
+      {
+        "selected": "trend_sma:SMA150",
+        "test_end_exclusive": "2025-01-01 00:00:00+00:00",
+        "test_start": "2024-08-28 00:00:00+00:00",
+        "train_start": "2022-08-29 00:00:00+00:00",
+        "training_last_close": "2024-08-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "trend_sma:SMA100": 0.47375327592665256,
+          "trend_sma:SMA150": 0.812020238724197,
+          "trend_sma:SMA200": 0.7329227423557807,
+          "trend_sma:SMA50": 0.7139208756659722,
+          "trend_sma:X20/100": 0.3969590663579412,
+          "trend_sma:X50/200": 0.3957219543674578
+        }
+      }
+    ],
+    "trial_id": "walkforward:ETHUSDT:trend_sma"
+  },
+  {
+    "folds": [
+      {
+        "selected": "tsmom:L60",
+        "test_end_exclusive": "2020-09-02 00:00:00+00:00",
+        "test_start": "2020-03-04 00:00:00+00:00",
+        "train_start": "2018-03-05 00:00:00+00:00",
+        "training_last_close": "2020-03-03 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": -0.2664283332377986,
+          "tsmom:L30": 0.3038494739853023,
+          "tsmom:L60": 0.4581918087999446,
+          "tsmom:L90": 0.2109607638509071
+        }
+      },
+      {
+        "selected": "tsmom:L30",
+        "test_end_exclusive": "2021-03-03 00:00:00+00:00",
+        "test_start": "2020-09-02 00:00:00+00:00",
+        "train_start": "2018-09-03 00:00:00+00:00",
+        "training_last_close": "2020-09-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 0.6614277050324795,
+          "tsmom:L30": 1.2190797157349607,
+          "tsmom:L60": 1.0717399231572164,
+          "tsmom:L90": 0.7232867788062817
+        }
+      },
+      {
+        "selected": "tsmom:L30",
+        "test_end_exclusive": "2021-09-01 00:00:00+00:00",
+        "test_start": "2021-03-03 00:00:00+00:00",
+        "train_start": "2019-03-04 00:00:00+00:00",
+        "training_last_close": "2021-03-02 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 1.2966651217094038,
+          "tsmom:L30": 1.5480742230062923,
+          "tsmom:L60": 1.399720310723408,
+          "tsmom:L90": 1.2585833114529243
+        }
+      },
+      {
+        "selected": "tsmom:L30",
+        "test_end_exclusive": "2022-03-02 00:00:00+00:00",
+        "test_start": "2021-09-01 00:00:00+00:00",
+        "train_start": "2019-09-02 00:00:00+00:00",
+        "training_last_close": "2021-08-31 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 1.4160950124170062,
+          "tsmom:L30": 1.6949484375213757,
+          "tsmom:L60": 1.0824834699232526,
+          "tsmom:L90": 0.93641781044717
+        }
+      },
+      {
+        "selected": "tsmom:L30",
+        "test_end_exclusive": "2022-08-31 00:00:00+00:00",
+        "test_start": "2022-03-02 00:00:00+00:00",
+        "train_start": "2020-03-02 00:00:00+00:00",
+        "training_last_close": "2022-03-01 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 1.022123931633322,
+          "tsmom:L30": 1.6348170365995545,
+          "tsmom:L60": 1.0792318747173764,
+          "tsmom:L90": 0.9506644612524224
+        }
+      },
+      {
+        "selected": "tsmom:L30",
+        "test_end_exclusive": "2023-03-01 00:00:00+00:00",
+        "test_start": "2022-08-31 00:00:00+00:00",
+        "train_start": "2020-08-31 00:00:00+00:00",
+        "training_last_close": "2022-08-30 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 0.7447824428746073,
+          "tsmom:L30": 1.2256761314624611,
+          "tsmom:L60": 0.908282301518917,
+          "tsmom:L90": 0.820183839600738
+        }
+      },
+      {
+        "selected": "tsmom:L180",
+        "test_end_exclusive": "2023-08-30 00:00:00+00:00",
+        "test_start": "2023-03-01 00:00:00+00:00",
+        "train_start": "2021-03-01 00:00:00+00:00",
+        "training_last_close": "2023-02-28 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 0.6190927469774591,
+          "tsmom:L30": 0.4968737038653245,
+          "tsmom:L60": 0.36184693493229914,
+          "tsmom:L90": -0.07722571182397725
+        }
+      },
+      {
+        "selected": "tsmom:L180",
+        "test_end_exclusive": "2024-02-28 00:00:00+00:00",
+        "test_start": "2023-08-30 00:00:00+00:00",
+        "train_start": "2021-08-30 00:00:00+00:00",
+        "training_last_close": "2023-08-29 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 0.13425032426504466,
+          "tsmom:L30": -0.15427828262874266,
+          "tsmom:L60": 0.11672564954711184,
+          "tsmom:L90": -0.34008917861260934
+        }
+      },
+      {
+        "selected": "tsmom:L180",
+        "test_end_exclusive": "2024-08-28 00:00:00+00:00",
+        "test_start": "2024-02-28 00:00:00+00:00",
+        "train_start": "2022-02-28 00:00:00+00:00",
+        "training_last_close": "2024-02-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 1.2750626793989148,
+          "tsmom:L30": 0.5868048702520879,
+          "tsmom:L60": 0.7733350874595166,
+          "tsmom:L90": 0.61952773878235
+        }
+      },
+      {
+        "selected": "tsmom:L60",
+        "test_end_exclusive": "2025-01-01 00:00:00+00:00",
+        "test_start": "2024-08-28 00:00:00+00:00",
+        "train_start": "2022-08-29 00:00:00+00:00",
+        "training_last_close": "2024-08-27 23:59:59.999000+00:00",
+        "training_scores": {
+          "tsmom:L180": 0.33351350934920876,
+          "tsmom:L30": 0.5550829962971504,
+          "tsmom:L60": 0.7968560668857688,
+          "tsmom:L90": 0.6780175372715699
+        }
+      }
+    ],
+    "trial_id": "walkforward:ETHUSDT:tsmom"
+  }
+]

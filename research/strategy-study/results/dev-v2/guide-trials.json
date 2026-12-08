@@ -1,0 +1,4960 @@
+{
+  "freeze_sha256": "7186003fbbce6c57144acf569b677dea0a2e438c45f712b606be5f6b6a82a709",
+  "rows": [
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1242,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L10:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1242,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L10:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1242,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L10:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1242,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L10:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1242,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L10:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1242,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L10:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1242,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L10:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1242,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L10:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1242,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L10:A2:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 947,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L20:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 947,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L20:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 947,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L20:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 947,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L20:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 947,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L20:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 947,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L20:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 947,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L20:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 947,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L20:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 947,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L20:A2:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 730,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L40:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 730,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L40:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 730,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L40:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 730,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L40:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 730,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L40:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 730,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L40:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 730,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L40:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 730,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L40:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 730,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "ADAUSDT",
+      "trades": 0,
+      "trial_id": "guide:ADAUSDT:L40:A2:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1298,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L10:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1298,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L10:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1298,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L10:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1298,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L10:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1298,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L10:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1298,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L10:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1298,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L10:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1298,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L10:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1298,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L10:A2:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1009,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L20:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1009,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L20:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1009,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L20:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1009,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L20:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1009,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L20:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1009,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L20:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1009,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L20:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1009,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L20:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1009,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L20:A2:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 790,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L40:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 790,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L40:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 790,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L40:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 790,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L40:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 790,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L40:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 790,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L40:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 790,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L40:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 790,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L40:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 790,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "AVAXUSDT",
+      "trades": 0,
+      "trial_id": "guide:AVAXUSDT:L40:A2:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1345,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L10:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1345,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L10:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1345,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L10:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1345,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L10:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1345,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L10:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1345,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L10:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1345,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L10:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1345,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L10:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1345,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L10:A2:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 981,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L20:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 981,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L20:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 981,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L20:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 981,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L20:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 981,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L20:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 981,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L20:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 981,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L20:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 981,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L20:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 981,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L20:A2:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 773,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L40:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 773,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L40:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 773,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L40:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 773,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L40:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 773,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L40:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 773,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L40:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 773,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L40:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 773,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L40:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 773,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "BNBUSDT",
+      "trades": 0,
+      "trial_id": "guide:BNBUSDT:L40:A2:R3"
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.3556348953482335,
+      "days": 1096,
+      "fees": 146.2373410480259,
+      "final_equity": 14.800979764070219,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.9407960809437189,
+      "rejects": {},
+      "return": -0.9407960809437189,
+      "sharpe": -6.794395135559337,
+      "slippage": 73.1186665632514,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 960,
+      "trial_id": "guide:BTCUSDT:L10:A1:R1.5",
+      "wins": 369
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.2509042399365511,
+      "days": 1096,
+      "fees": 160.88796638541146,
+      "final_equity": 27.319907954465666,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.8909528127504263,
+      "rejects": {},
+      "return": -0.8907203681821371,
+      "sharpe": -4.793518773366858,
+      "slippage": 80.44398785566257,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 878,
+      "trial_id": "guide:BTCUSDT:L10:A1:R2",
+      "wins": 305
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.1691214178359367,
+      "days": 1096,
+      "fees": 163.3993067209379,
+      "final_equity": 44.16860095802944,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.8240148605538791,
+      "rejects": {},
+      "return": -0.8233255961678824,
+      "sharpe": -3.231060150996215,
+      "slippage": 81.6996631773526,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 747,
+      "trial_id": "guide:BTCUSDT:L10:A1:R3",
+      "wins": 203
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.17937735739692806,
+      "days": 1096,
+      "fees": 144.40454395607173,
+      "final_equity": 56.04703481032026,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.782988479452025,
+      "rejects": {},
+      "return": -0.7758118607587186,
+      "sharpe": -3.4269996011886867,
+      "slippage": 72.20227764149203,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 768,
+      "trial_id": "guide:BTCUSDT:L10:A1.5:R1.5",
+      "wins": 323
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.12803556008835465,
+      "days": 1096,
+      "fees": 142.0063626931031,
+      "final_equity": 75.12266434983096,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.700467423432122,
+      "rejects": {},
+      "return": -0.699509342600676,
+      "sharpe": -2.446115940875578,
+      "slippage": 71.00319087959849,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 662,
+      "trial_id": "guide:BTCUSDT:L10:A1.5:R2",
+      "wins": 236
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.048663898665269524,
+      "days": 1096,
+      "fees": 147.60525538992877,
+      "final_equity": 143.15493271762026,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.5060409916616022,
+      "rejects": {},
+      "return": -0.42738026912951754,
+      "sharpe": -0.9297224785686434,
+      "slippage": 73.80265633566765,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 534,
+      "trial_id": "guide:BTCUSDT:L10:A1.5:R3",
+      "wins": 158
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.11388028860519732,
+      "days": 1096,
+      "fees": 118.05771451138648,
+      "final_equity": 93.62462072378378,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.6255015171048648,
+      "rejects": {},
+      "return": -0.6255015171048648,
+      "sharpe": -2.175679858911487,
+      "slippage": 59.02886243348638,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 604,
+      "trial_id": "guide:BTCUSDT:L10:A2:R1.5",
+      "wins": 250
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.054471052413539986,
+      "days": 1096,
+      "fees": 121.80563927189944,
+      "final_equity": 150.00345800054333,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.47598411164885646,
+      "rejects": {},
+      "return": -0.3999861679978247,
+      "sharpe": -1.0406679951497961,
+      "slippage": 60.90284031392751,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 507,
+      "trial_id": "guide:BTCUSDT:L10:A2:R2",
+      "wins": 188
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.025388254295471074,
+      "days": 1096,
+      "fees": 95.14064199164903,
+      "final_equity": 186.85228793046406,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.36455339619906957,
+      "rejects": {},
+      "return": -0.25259084827814315,
+      "sharpe": -0.48504191726344587,
+      "slippage": 47.57034088663715,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 383,
+      "trial_id": "guide:BTCUSDT:L10:A2:R3",
+      "wins": 110
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.2909242290031416,
+      "days": 1096,
+      "fees": 136.60504218735028,
+      "final_equity": 32.661986644099954,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.8693520534236,
+      "rejects": {},
+      "return": -0.8693520534236,
+      "sharpe": -5.558099590929566,
+      "slippage": 68.30251798605431,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 722,
+      "trial_id": "guide:BTCUSDT:L20:A1:R1.5",
+      "wins": 285
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.21311602528864984,
+      "days": 1096,
+      "fees": 147.17446921688028,
+      "final_equity": 47.31398135238188,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.811146633705526,
+      "rejects": {},
+      "return": -0.8107440745904724,
+      "sharpe": -4.07157594620484,
+      "slippage": 73.5872391273546,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 675,
+      "trial_id": "guide:BTCUSDT:L20:A1:R2",
+      "wins": 237
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.1459084276034138,
+      "days": 1096,
+      "fees": 146.62602442161412,
+      "final_equity": 64.674769598957,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.7464798534468469,
+      "rejects": {},
+      "return": -0.7413009216041722,
+      "sharpe": -2.7875765953029408,
+      "slippage": 73.31302086425265,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 578,
+      "trial_id": "guide:BTCUSDT:L20:A1:R3",
+      "wins": 158
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.16676079760695833,
+      "days": 1096,
+      "fees": 130.92796653335725,
+      "final_equity": 74.96753776192371,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.7037051848072038,
+      "rejects": {},
+      "return": -0.7001298489523049,
+      "sharpe": -3.1859605648463,
+      "slippage": 65.46398860654459,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 608,
+      "trial_id": "guide:BTCUSDT:L20:A1.5:R1.5",
+      "wins": 254
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.12002316030315904,
+      "days": 1096,
+      "fees": 128.92043850894115,
+      "final_equity": 91.3569873554693,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.6417686397214586,
+      "rejects": {},
+      "return": -0.6345720505781232,
+      "sharpe": -2.2930392579157037,
+      "slippage": 64.46022793887673,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 530,
+      "trial_id": "guide:BTCUSDT:L20:A1.5:R2",
+      "wins": 187
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.05780802937390652,
+      "days": 1096,
+      "fees": 125.22764928360436,
+      "final_equity": 139.63935445508474,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.44984352878033673,
+      "rejects": {},
+      "return": -0.4414425821796605,
+      "sharpe": -1.1044208504616662,
+      "slippage": 62.61384401200702,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 451,
+      "trial_id": "guide:BTCUSDT:L20:A1.5:R3",
+      "wins": 130
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.09285748063211391,
+      "days": 1096,
+      "fees": 104.72148468267581,
+      "final_equity": 119.89185843490881,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.5230266540527071,
+      "rejects": {},
+      "return": -0.5204325662603659,
+      "sharpe": -1.7740396765321638,
+      "slippage": 52.36074908485517,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 490,
+      "trial_id": "guide:BTCUSDT:L20:A2:R1.5",
+      "wins": 206
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.0538114127333105,
+      "days": 1096,
+      "fees": 100.02433426631916,
+      "final_equity": 157.41324794832798,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.39677159580648125,
+      "rejects": {},
+      "return": -0.3703470082066893,
+      "sharpe": -1.0280655967541479,
+      "slippage": 50.0121814955948,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 422,
+      "trial_id": "guide:BTCUSDT:L20:A2:R2",
+      "wins": 155
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.015688084395874696,
+      "days": 1096,
+      "fees": 85.3844675647896,
+      "final_equity": 209.17641547759658,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.260183820064837,
+      "rejects": {},
+      "return": -0.16329433808961125,
+      "sharpe": -0.29972043154314953,
+      "slippage": 42.69225559567474,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 337,
+      "trial_id": "guide:BTCUSDT:L20:A2:R3",
+      "wins": 99
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.22706675139068933,
+      "days": 1096,
+      "fees": 133.81587209622765,
+      "final_equity": 59.688261777744025,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.761246952889024,
+      "rejects": {},
+      "return": -0.761246952889024,
+      "sharpe": -4.3381041941496985,
+      "slippage": 66.9079386511243,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 559,
+      "trial_id": "guide:BTCUSDT:L40:A1:R1.5",
+      "wins": 228
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.15776651324567692,
+      "days": 1096,
+      "fees": 140.3736125983683,
+      "final_equity": 80.5466549537761,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.6815025055971331,
+      "rejects": {},
+      "return": -0.6778133801848955,
+      "sharpe": -3.014125003399809,
+      "slippage": 70.1868165759475,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 520,
+      "trial_id": "guide:BTCUSDT:L40:A1:R2",
+      "wins": 187
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.10742003259896431,
+      "days": 1096,
+      "fees": 135.25139528626127,
+      "final_equity": 100.97496878080727,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.6007980474090542,
+      "rejects": {},
+      "return": -0.5961001248767709,
+      "sharpe": -2.052256841211726,
+      "slippage": 67.6257111061417,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 445,
+      "trial_id": "guide:BTCUSDT:L40:A1:R3",
+      "wins": 123
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.13890022237177835,
+      "days": 1096,
+      "fees": 115.89473850605796,
+      "final_equity": 100.53362554544367,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.6004463130881946,
+      "rejects": {},
+      "return": -0.5978654978182252,
+      "sharpe": -2.653685022350855,
+      "slippage": 57.94737534695726,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 475,
+      "trial_id": "guide:BTCUSDT:L40:A1.5:R1.5",
+      "wins": 198
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.08852694536319994,
+      "days": 1096,
+      "fees": 117.55359124502694,
+      "final_equity": 125.68993949178251,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.5048985824511811,
+      "rejects": {},
+      "return": -0.497240242032869,
+      "sharpe": -1.6913049163881508,
+      "slippage": 58.77680862759175,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 415,
+      "trial_id": "guide:BTCUSDT:L40:A1.5:R2",
+      "wins": 150
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.04790855454489436,
+      "days": 1096,
+      "fees": 110.798398310406,
+      "final_equity": 160.99705942048604,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.39237867872773635,
+      "rejects": {},
+      "return": -0.35601176231805476,
+      "sharpe": -0.9152916494113272,
+      "slippage": 55.39921845386573,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 357,
+      "trial_id": "guide:BTCUSDT:L40:A1.5:R3",
+      "wins": 102
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.06659764373455508,
+      "days": 1096,
+      "fees": 96.73306807509273,
+      "final_equity": 152.93646374268377,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.38953336550401263,
+      "rejects": {},
+      "return": -0.3882541450292658,
+      "sharpe": -1.2723461970364331,
+      "slippage": 48.36654604656047,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 395,
+      "trial_id": "guide:BTCUSDT:L40:A2:R1.5",
+      "wins": 170
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.041760070847140215,
+      "days": 1096,
+      "fees": 85.77497403231784,
+      "final_equity": 180.21579728753903,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.32060950468649696,
+      "rejects": {},
+      "return": -0.2791368108498449,
+      "sharpe": -0.7978250333016206,
+      "slippage": 42.88750173572232,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 340,
+      "trial_id": "guide:BTCUSDT:L40:A2:R2",
+      "wins": 126
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.0017923761393593175,
+      "days": 1096,
+      "fees": 81.53642787703475,
+      "final_equity": 238.86761483217686,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.6693123705410324,
+      "hold_return": 1.0186475519090532,
+      "hold_sharpe": 0.7020645730935451,
+      "max_drawdown": -0.17728237547766124,
+      "rejects": {},
+      "return": -0.04452954067129422,
+      "sharpe": -0.03424329806115035,
+      "slippage": 40.76824173158386,
+      "status": "COMPLETED",
+      "symbol": "BTCUSDT",
+      "trades": 286,
+      "trial_id": "guide:BTCUSDT:L40:A2:R3",
+      "wins": 87
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.21743779232737287,
+      "days": 1096,
+      "fees": 131.1398109240527,
+      "final_equity": 33.154342702846805,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.8710464578901855,
+      "rejects": {},
+      "return": -0.8673826291886128,
+      "sharpe": -4.154143189546267,
+      "slippage": 65.56990042803224,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 922,
+      "trial_id": "guide:DOGEUSDT:L10:A1:R1.5",
+      "wins": 363
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.1486375490407756,
+      "days": 1096,
+      "fees": 146.13022730191736,
+      "final_equity": 56.200756559682,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.7868689729648787,
+      "rejects": {},
+      "return": -0.7751969737612717,
+      "sharpe": -2.839716387153808,
+      "slippage": 73.06511999997643,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 836,
+      "trial_id": "guide:DOGEUSDT:L10:A1:R2",
+      "wins": 288
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.14774695442449567,
+      "days": 1096,
+      "fees": 109.30667878769557,
+      "final_equity": 45.06981177829848,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.8231537069635166,
+      "rejects": {},
+      "return": -0.8197207528868062,
+      "sharpe": -2.8227016009003876,
+      "slippage": 54.65332915129626,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 733,
+      "trial_id": "guide:DOGEUSDT:L10:A1:R3",
+      "wins": 178
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.10288628965423514,
+      "days": 1096,
+      "fees": 110.11088598028374,
+      "final_equity": 96.5978308225618,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.6432217760789084,
+      "rejects": {},
+      "return": -0.6136086767097522,
+      "sharpe": -1.9656398038724028,
+      "slippage": 55.05544593117621,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 762,
+      "trial_id": "guide:DOGEUSDT:L10:A1.5:R1.5",
+      "wins": 316
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.1129389724913898,
+      "days": 1096,
+      "fees": 86.96135465825314,
+      "final_equity": 81.49023088004904,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.6914873734542686,
+      "rejects": {},
+      "return": -0.6740390764798037,
+      "sharpe": -2.1576960398084295,
+      "slippage": 43.48066781218486,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 670,
+      "trial_id": "guide:DOGEUSDT:L10:A1.5:R2",
+      "wins": 221
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.07643959127620135,
+      "days": 1096,
+      "fees": 78.84834533069605,
+      "final_equity": 101.8644953859222,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.7046923088801791,
+      "rejects": {},
+      "return": -0.5925420184563105,
+      "sharpe": -1.4603763408048427,
+      "slippage": 39.42416519959503,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 557,
+      "trial_id": "guide:DOGEUSDT:L10:A1.5:R3",
+      "wins": 139
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.1165245483969079,
+      "days": 1096,
+      "fees": 74.25454962015057,
+      "final_equity": 91.51941189883567,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.6339223524046576,
+      "rejects": {},
+      "return": -0.6339223524046576,
+      "sharpe": -2.2261983712986395,
+      "slippage": 37.12726303537731,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 625,
+      "trial_id": "guide:DOGEUSDT:L10:A2:R1.5",
+      "wins": 240
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.08391766069030841,
+      "days": 1096,
+      "fees": 67.7944027972041,
+      "final_equity": 116.20010076115645,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.5758915143710499,
+      "rejects": {},
+      "return": -0.5351995969553758,
+      "sharpe": -1.603244656358727,
+      "slippage": 33.89719337152238,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 533,
+      "trial_id": "guide:DOGEUSDT:L10:A2:R2",
+      "wins": 174
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.05671316746593502,
+      "days": 1096,
+      "fees": 58.32309597177515,
+      "final_equity": 137.56410265567774,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.5389038478189515,
+      "rejects": {},
+      "return": -0.4497435893772894,
+      "sharpe": -1.083503543080042,
+      "slippage": 29.161541748069208,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 404,
+      "trial_id": "guide:DOGEUSDT:L10:A2:R3",
+      "wins": 99
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.19872558856479106,
+      "days": 1096,
+      "fees": 116.97554730831774,
+      "final_equity": 48.9320125388684,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.8161659400920636,
+      "rejects": {},
+      "return": -0.8042719498445258,
+      "sharpe": -3.7966470386255624,
+      "slippage": 58.48776725298391,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 711,
+      "trial_id": "guide:DOGEUSDT:L20:A1:R1.5",
+      "wins": 272
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.14061377011893744,
+      "days": 1096,
+      "fees": 124.92825426931518,
+      "final_equity": 73.12716818388627,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.7422930020966063,
+      "rejects": {},
+      "return": -0.7074913272644554,
+      "sharpe": -2.6864223060936276,
+      "slippage": 62.46412976453862,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 650,
+      "trial_id": "guide:DOGEUSDT:L20:A1:R2",
+      "wins": 218
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.1348896448669382,
+      "days": 1096,
+      "fees": 104.85591866461368,
+      "final_equity": 63.266992814558975,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.7694687791716647,
+      "rejects": {},
+      "return": -0.746932028741764,
+      "sharpe": -2.577063046706459,
+      "slippage": 52.427951970016814,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 569,
+      "trial_id": "guide:DOGEUSDT:L20:A1:R3",
+      "wins": 135
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.10281056246090471,
+      "days": 1096,
+      "fees": 93.24803723556596,
+      "final_equity": 109.64224032825533,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.6108398863995312,
+      "rejects": {},
+      "return": -0.5614310386869794,
+      "sharpe": -1.9641930378752415,
+      "slippage": 46.624018496351816,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 596,
+      "trial_id": "guide:DOGEUSDT:L20:A1.5:R1.5",
+      "wins": 242
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.09383216793039928,
+      "days": 1096,
+      "fees": 82.81281351136091,
+      "final_equity": 110.64683485098703,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.5933446314214077,
+      "rejects": {},
+      "return": -0.5574126605960521,
+      "sharpe": -1.7926610512194734,
+      "slippage": 41.40640297218869,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 530,
+      "trial_id": "guide:DOGEUSDT:L20:A1.5:R2",
+      "wins": 177
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.0505822965424764,
+      "days": 1096,
+      "fees": 77.46774757885966,
+      "final_equity": 144.55659448387405,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.5724682533709512,
+      "rejects": {},
+      "return": -0.4217736220645044,
+      "sharpe": -0.9663734185507806,
+      "slippage": 38.73387647898023,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 438,
+      "trial_id": "guide:DOGEUSDT:L20:A1.5:R3",
+      "wins": 114
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.09584561304870232,
+      "days": 1096,
+      "fees": 65.60140838775939,
+      "final_equity": 118.09751536626713,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.5629303848090405,
+      "rejects": {},
+      "return": -0.527609938534932,
+      "sharpe": -1.831127866193067,
+      "slippage": 32.80069581878099,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 511,
+      "trial_id": "guide:DOGEUSDT:L20:A2:R1.5",
+      "wins": 199
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.05690190657068023,
+      "days": 1096,
+      "fees": 61.3353828680511,
+      "final_equity": 153.51378762466658,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.5017428103045948,
+      "rejects": {},
+      "return": -0.38594484950133356,
+      "sharpe": -1.0871093986131863,
+      "slippage": 30.667690313237223,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 441,
+      "trial_id": "guide:DOGEUSDT:L20:A2:R2",
+      "wins": 149
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.05226516066597084,
+      "days": 1096,
+      "fees": 53.678164684085424,
+      "final_equity": 146.66425800938003,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.5280240610893305,
+      "rejects": {},
+      "return": -0.4133429679624808,
+      "sharpe": -0.9985244924865423,
+      "slippage": 26.839076637414585,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 362,
+      "trial_id": "guide:DOGEUSDT:L20:A2:R3",
+      "wins": 89
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.18588296662798465,
+      "days": 1096,
+      "fees": 94.95354042499149,
+      "final_equity": 63.82817030694013,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.7463203799567633,
+      "rejects": {},
+      "return": -0.7446873187722399,
+      "sharpe": -3.551289091032081,
+      "slippage": 47.47675927710798,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 540,
+      "trial_id": "guide:DOGEUSDT:L40:A1:R1.5",
+      "wins": 200
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.13413858179224705,
+      "days": 1096,
+      "fees": 100.6151830731409,
+      "final_equity": 86.29082061475306,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.6660991938627123,
+      "rejects": {},
+      "return": -0.6548367175409875,
+      "sharpe": -2.562714006812095,
+      "slippage": 50.30758833996289,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 498,
+      "trial_id": "guide:DOGEUSDT:L40:A1:R2",
+      "wins": 162
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.13051168345337544,
+      "days": 1096,
+      "fees": 79.18268898973795,
+      "final_equity": 74.59247899461221,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.7043287176603943,
+      "rejects": {},
+      "return": -0.7016300840215512,
+      "sharpe": -2.493422211341159,
+      "slippage": 39.59133033648919,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 437,
+      "trial_id": "guide:DOGEUSDT:L40:A1:R3",
+      "wins": 99
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.08143122037070356,
+      "days": 1096,
+      "fees": 78.13552391310738,
+      "final_equity": 137.7633010081799,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.4858079640567394,
+      "rejects": {},
+      "return": -0.4489467959672806,
+      "sharpe": -1.5557412807525748,
+      "slippage": 39.06776319819637,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 453,
+      "trial_id": "guide:DOGEUSDT:L40:A1.5:R1.5",
+      "wins": 185
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.08204347092939598,
+      "days": 1096,
+      "fees": 66.22431306347357,
+      "final_equity": 131.71632668526217,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.49837618402729766,
+      "rejects": {},
+      "return": -0.4731346932589522,
+      "sharpe": -1.5674383112524923,
+      "slippage": 33.11215179493106,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 402,
+      "trial_id": "guide:DOGEUSDT:L40:A1.5:R2",
+      "wins": 133
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.040337957505493356,
+      "days": 1096,
+      "fees": 63.12538489572349,
+      "final_equity": 171.5401401756747,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.4368395244772084,
+      "rejects": {},
+      "return": -0.31383943929730085,
+      "sharpe": -0.7706555960582979,
+      "slippage": 31.5626965049137,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 341,
+      "trial_id": "guide:DOGEUSDT:L40:A1.5:R3",
+      "wins": 90
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.0824861055492251,
+      "days": 1096,
+      "fees": 51.77961573100778,
+      "final_equity": 139.96864684680838,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.4758438288243657,
+      "rejects": {},
+      "return": -0.4401254126127657,
+      "sharpe": -1.5758948337904515,
+      "slippage": 25.889799775016566,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 388,
+      "trial_id": "guide:DOGEUSDT:L40:A2:R1.5",
+      "wins": 150
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.07144505690967183,
+      "days": 1096,
+      "fees": 46.04217031018979,
+      "final_equity": 144.9507767528314,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.4871020065635234,
+      "rejects": {},
+      "return": -0.42019689298867424,
+      "sharpe": -1.364955895712964,
+      "slippage": 23.021076158598106,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 337,
+      "trial_id": "guide:DOGEUSDT:L40:A2:R2",
+      "wins": 107
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.04754144609464597,
+      "days": 1096,
+      "fees": 41.99480235926119,
+      "final_equity": 164.68433760885304,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7132791327913275,
+      "hold_return": 0.8499907242676221,
+      "hold_sharpe": 0.6728591438805911,
+      "max_drawdown": -0.45906889693186737,
+      "rejects": {},
+      "return": -0.34126264956458785,
+      "sharpe": -0.9082780523171838,
+      "slippage": 20.99739559876215,
+      "status": "COMPLETED",
+      "symbol": "DOGEUSDT",
+      "trades": 292,
+      "trial_id": "guide:DOGEUSDT:L40:A2:R3",
+      "wins": 72
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1276,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L10:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1276,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L10:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1276,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L10:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1276,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L10:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1276,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L10:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1276,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L10:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1276,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L10:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1276,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L10:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1276,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L10:A2:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1006,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L20:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1006,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L20:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1006,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L20:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1006,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L20:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1006,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L20:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1006,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L20:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1006,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L20:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1006,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L20:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1006,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L20:A2:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 797,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L40:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 797,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L40:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 797,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L40:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 797,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L40:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 797,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L40:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 797,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L40:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 797,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L40:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 797,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L40:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 797,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "DOTUSDT",
+      "trades": 0,
+      "trial_id": "guide:DOTUSDT:L40:A2:R3"
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.2923929154851669,
+      "days": 1096,
+      "fees": 154.17247999686106,
+      "final_equity": 21.111166757058317,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.9155553329717664,
+      "rejects": {
+        "DailyLossLimit": 3
+      },
+      "return": -0.9155553329717664,
+      "sharpe": -5.586158806770473,
+      "slippage": 77.08624059089404,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 962,
+      "trial_id": "guide:ETHUSDT:L10:A1:R1.5",
+      "wins": 379
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.21484331912564972,
+      "days": 1096,
+      "fees": 150.71192245907997,
+      "final_equity": 33.94186388590312,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.8653211309034473,
+      "rejects": {},
+      "return": -0.8642325444563878,
+      "sharpe": -4.1045758486252755,
+      "slippage": 75.35596373196921,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 855,
+      "trial_id": "guide:ETHUSDT:L10:A1:R2",
+      "wins": 292
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.12792800491769896,
+      "days": 1096,
+      "fees": 164.8285124585123,
+      "final_equity": 56.548130204404615,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.7781405222648496,
+      "rejects": {},
+      "return": -0.7738074791823814,
+      "sharpe": -2.444061102225418,
+      "slippage": 82.41426967697541,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 733,
+      "trial_id": "guide:ETHUSDT:L10:A1:R3",
+      "wins": 195
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.17331796086035423,
+      "days": 1096,
+      "fees": 137.4618266657984,
+      "final_equity": 56.717101973997686,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.7779355180747612,
+      "rejects": {},
+      "return": -0.7731315921040094,
+      "sharpe": -3.3112349929035263,
+      "slippage": 68.73091656035315,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 767,
+      "trial_id": "guide:ETHUSDT:L10:A1.5:R1.5",
+      "wins": 307
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.11413609360966474,
+      "days": 1096,
+      "fees": 131.33935341994186,
+      "final_equity": 79.54871349513488,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.6847139690705122,
+      "rejects": {},
+      "return": -0.6818051460194606,
+      "sharpe": -2.180567006659751,
+      "slippage": 65.66968334940138,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 662,
+      "trial_id": "guide:ETHUSDT:L10:A1.5:R2",
+      "wins": 228
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.06657655140013695,
+      "days": 1096,
+      "fees": 106.46880704742011,
+      "final_equity": 114.39340508560079,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.5987468001520869,
+      "rejects": {},
+      "return": -0.5424263796575974,
+      "sharpe": -1.2719432285531862,
+      "slippage": 53.23440954785964,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 514,
+      "trial_id": "guide:ETHUSDT:L10:A1.5:R3",
+      "wins": 136
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.0750360027159498,
+      "days": 1096,
+      "fees": 110.34483667197642,
+      "final_equity": 127.41227873086874,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.5435344091118482,
+      "rejects": {},
+      "return": -0.4903508850765236,
+      "sharpe": -1.4335608190131417,
+      "slippage": 55.17242906836822,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 595,
+      "trial_id": "guide:ETHUSDT:L10:A2:R1.5",
+      "wins": 251
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.07200965933581593,
+      "days": 1096,
+      "fees": 86.97978806149754,
+      "final_equity": 125.37062443654946,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.5539974750019876,
+      "rejects": {},
+      "return": -0.49851750225380187,
+      "sharpe": -1.3757426099187289,
+      "slippage": 43.489895490820764,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 485,
+      "trial_id": "guide:ETHUSDT:L10:A2:R2",
+      "wins": 165
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.03052521713377627,
+      "days": 1096,
+      "fees": 82.58930340664176,
+      "final_equity": 177.15477515988016,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.3978556713941628,
+      "rejects": {},
+      "return": -0.2913808993604794,
+      "sharpe": -0.5831834544878899,
+      "slippage": 41.294664463002185,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 386,
+      "trial_id": "guide:ETHUSDT:L10:A2:R3",
+      "wins": 105
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.24467322925125778,
+      "days": 1096,
+      "fees": 147.40967099553012,
+      "final_equity": 40.471236797276376,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.8461894637906748,
+      "rejects": {
+        "DailyLossLimit": 3
+      },
+      "return": -0.8381150528108944,
+      "sharpe": -4.67447548137404,
+      "slippage": 73.70483839419325,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 741,
+      "trial_id": "guide:ETHUSDT:L20:A1:R1.5",
+      "wins": 294
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.16446755851723643,
+      "days": 1096,
+      "fees": 149.40615300965507,
+      "final_equity": 63.13674880214095,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.7797253921614707,
+      "rejects": {
+        "DailyLossLimit": 3
+      },
+      "return": -0.747453004791436,
+      "sharpe": -3.1421482935543503,
+      "slippage": 74.70308581631608,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 663,
+      "trial_id": "guide:ETHUSDT:L20:A1:R2",
+      "wins": 231
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.11210194977706195,
+      "days": 1096,
+      "fees": 148.4919501966495,
+      "final_equity": 78.36972069477916,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.7223952839250634,
+      "rejects": {
+        "DailyLossLimit": 3
+      },
+      "return": -0.6865211172208843,
+      "sharpe": -2.1417047433047127,
+      "slippage": 74.24598787523105,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 570,
+      "trial_id": "guide:ETHUSDT:L20:A1:R3",
+      "wins": 150
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.15444620099873468,
+      "days": 1096,
+      "fees": 118.463245385727,
+      "final_equity": 77.23971340956896,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.7082276563497161,
+      "rejects": {},
+      "return": -0.6910411463617234,
+      "sharpe": -2.950690526990871,
+      "slippage": 59.2316239265026,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 599,
+      "trial_id": "guide:ETHUSDT:L20:A1.5:R1.5",
+      "wins": 237
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.12209914194953282,
+      "days": 1096,
+      "fees": 105.50700508689023,
+      "final_equity": 85.03426624799982,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.6881102808471502,
+      "rejects": {},
+      "return": -0.6598629350080012,
+      "sharpe": -2.3327008315805178,
+      "slippage": 52.753500867132274,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 525,
+      "trial_id": "guide:ETHUSDT:L20:A1.5:R2",
+      "wins": 172
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.08093630988599518,
+      "days": 1096,
+      "fees": 92.94523340272791,
+      "final_equity": 109.95404353072246,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.5935052725371723,
+      "rejects": {},
+      "return": -0.5601838258771095,
+      "sharpe": -1.546286029218421,
+      "slippage": 46.472616544332126,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 428,
+      "trial_id": "guide:ETHUSDT:L20:A1.5:R3",
+      "wins": 107
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.09474470204325411,
+      "days": 1096,
+      "fees": 85.19095345257523,
+      "final_equity": 117.53932273392383,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.5790011433224794,
+      "rejects": {},
+      "return": -0.5298427090643054,
+      "sharpe": -1.8100949909664201,
+      "slippage": 42.59547555772074,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 489,
+      "trial_id": "guide:ETHUSDT:L20:A2:R1.5",
+      "wins": 196
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.06518817997995932,
+      "days": 1096,
+      "fees": 83.01204801805538,
+      "final_equity": 140.72733077399744,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.5070042529728418,
+      "rejects": {},
+      "return": -0.4370906769040105,
+      "sharpe": -1.2454184298143907,
+      "slippage": 41.506027820374435,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 413,
+      "trial_id": "guide:ETHUSDT:L20:A2:R2",
+      "wins": 140
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.04960653943402004,
+      "days": 1096,
+      "fees": 67.2389485412973,
+      "final_equity": 155.58451609791166,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.4509946364976639,
+      "rejects": {},
+      "return": -0.3776619356083524,
+      "sharpe": -0.9477316051688524,
+      "slippage": 33.61947588138004,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 336,
+      "trial_id": "guide:ETHUSDT:L20:A2:R3",
+      "wins": 86
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.19737788266928433,
+      "days": 1096,
+      "fees": 136.43226642451742,
+      "final_equity": 68.04658766455353,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.7460931551640594,
+      "rejects": {
+        "DailyLossLimit": 3
+      },
+      "return": -0.727813649341786,
+      "sharpe": -3.770899153644733,
+      "slippage": 68.21613888599921,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 573,
+      "trial_id": "guide:ETHUSDT:L40:A1:R1.5",
+      "wins": 233
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.1295205128843449,
+      "days": 1096,
+      "fees": 134.65561088699172,
+      "final_equity": 95.88260878234252,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.6518567704648721,
+      "rejects": {
+        "DailyLossLimit": 3
+      },
+      "return": -0.6164695648706298,
+      "sharpe": -2.4744859242084343,
+      "slippage": 67.32781740999742,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 510,
+      "trial_id": "guide:ETHUSDT:L40:A1:R2",
+      "wins": 182
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.08008817386164534,
+      "days": 1096,
+      "fees": 135.48089982523086,
+      "final_equity": 116.24380201381308,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.5719475903276475,
+      "rejects": {
+        "DailyLossLimit": 3
+      },
+      "return": -0.5350247919447466,
+      "sharpe": -1.5300824132248538,
+      "slippage": 67.74046727890014,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 444,
+      "trial_id": "guide:ETHUSDT:L40:A1:R3",
+      "wins": 123
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.0966894820297333,
+      "days": 1096,
+      "fees": 112.34354640253959,
+      "final_equity": 127.97255312630975,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.521006823327791,
+      "rejects": {},
+      "return": -0.48810978749476097,
+      "sharpe": -1.8472499604384929,
+      "slippage": 56.17178482323471,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 471,
+      "trial_id": "guide:ETHUSDT:L40:A1.5:R1.5",
+      "wins": 199
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.06007463948622057,
+      "days": 1096,
+      "fees": 98.20587285203449,
+      "final_equity": 150.89731064235482,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.44228948814242586,
+      "rejects": {},
+      "return": -0.39641075743058096,
+      "sharpe": -1.1477243758545737,
+      "slippage": 49.10294847754476,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 407,
+      "trial_id": "guide:ETHUSDT:L40:A1.5:R2",
+      "wins": 148
+    },
+    {
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.029233809143781663,
+      "days": 1096,
+      "fees": 91.11679858160826,
+      "final_equity": 184.47064278488045,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.37500872811915187,
+      "rejects": {},
+      "return": -0.2621174288604793,
+      "sharpe": -0.5585111394816527,
+      "slippage": 45.55841707726365,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 342,
+      "trial_id": "guide:ETHUSDT:L40:A1.5:R3",
+      "wins": 97
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "daily_sharpe": -0.03960709526181279,
+      "days": 1096,
+      "fees": 79.3765367939285,
+      "final_equity": 185.76190851032356,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.33423750306877753,
+      "rejects": {},
+      "return": -0.25695236595870496,
+      "sharpe": -0.7566924924984946,
+      "slippage": 39.68828210364166,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 382,
+      "trial_id": "guide:ETHUSDT:L40:A2:R1.5",
+      "wins": 167
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "daily_sharpe": -0.03568521923121581,
+      "days": 1096,
+      "fees": 73.13777153152289,
+      "final_equity": 185.911393206158,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.3193664713196236,
+      "rejects": {},
+      "return": -0.25635442717536894,
+      "sharpe": -0.6817651561400568,
+      "slippage": 36.56889717027267,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 327,
+      "trial_id": "guide:ETHUSDT:L40:A2:R2",
+      "wins": 117
+    },
+    {
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "daily_sharpe": -0.006124186038518389,
+      "days": 1096,
+      "fees": 60.158393137607575,
+      "final_equity": 230.33715615485124,
+      "final_quantity": 0.0,
+      "hold_days": 1096,
+      "hold_max_drawdown": -0.7400575194539569,
+      "hold_return": -0.09478168811838883,
+      "hold_sharpe": 0.2916273942935648,
+      "max_drawdown": -0.2680342176898146,
+      "rejects": {},
+      "return": -0.07865137538059552,
+      "sharpe": -0.11700240998180336,
+      "slippage": 30.079214212491365,
+      "status": "COMPLETED",
+      "symbol": "ETHUSDT",
+      "trades": 263,
+      "trial_id": "guide:ETHUSDT:L40:A2:R3",
+      "wins": 76
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1344,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L10:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1344,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L10:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1344,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L10:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1344,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L10:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1344,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L10:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1344,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L10:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1344,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L10:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1344,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L10:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1344,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L10:A2:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1039,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L20:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1039,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L20:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1039,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L20:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1039,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L20:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1039,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L20:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1039,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L20:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1039,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L20:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1039,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L20:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1039,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L20:A2:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 835,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L40:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 835,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L40:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 835,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L40:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 835,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L40:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 835,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L40:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 835,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L40:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 835,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L40:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 835,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L40:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 835,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "LINKUSDT",
+      "trades": 0,
+      "trial_id": "guide:LINKUSDT:L40:A2:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1230,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L10:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1230,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L10:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1230,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L10:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1230,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L10:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1230,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L10:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1230,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L10:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1230,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L10:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1230,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L10:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1230,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L10:A2:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 952,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L20:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 952,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L20:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 952,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L20:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 952,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L20:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 952,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L20:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 952,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L20:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 952,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L20:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 952,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L20:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 952,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L20:A2:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 750,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L40:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 750,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L40:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 750,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L40:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 750,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L40:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 750,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L40:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 750,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L40:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 750,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L40:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 750,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L40:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 750,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "SOLUSDT",
+      "trades": 0,
+      "trial_id": "guide:SOLUSDT:L40:A2:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1099,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L10:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1099,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L10:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1099,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L10:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1099,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L10:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1099,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L10:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1099,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L10:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1099,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L10:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1099,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L10:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 1099,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 10,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L10:A2:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 788,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L20:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 788,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L20:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 788,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L20:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 788,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L20:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 788,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L20:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 788,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L20:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 788,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L20:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 788,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L20:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 788,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 20,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L20:A2:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 596,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L40:A1:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 596,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L40:A1:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 596,
+      "configuration": {
+        "atr_multiple": 1.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L40:A1:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 596,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L40:A1.5:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 596,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L40:A1.5:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 596,
+      "configuration": {
+        "atr_multiple": 1.5,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L40:A1.5:R3"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 596,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 1.5
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L40:A2:R1.5"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 596,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 2.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L40:A2:R2"
+    },
+    {
+      "blocked_by": "Unlock point-in-time unknown",
+      "blocked_signals": 596,
+      "configuration": {
+        "atr_multiple": 2.0,
+        "lookback": 40,
+        "nominal_r": 3.0
+      },
+      "final_equity": 250.0,
+      "return": 0.0,
+      "status": "UNKNOWN",
+      "symbol": "XRPUSDT",
+      "trades": 0,
+      "trial_id": "guide:XRPUSDT:L40:A2:R3"
+    }
+  ]
+}
