@@ -1,0 +1,149 @@
+{
+  "adoption": {
+    "conditional_calibration_accepted": false,
+    "holdout_allowed": false,
+    "legacy_weekly_status_preserved": "REJECT",
+    "real_money_enabled": false,
+    "status": "REJECT_CALIBRATION",
+    "strategy_promotion_allowed": false
+  },
+  "candidate_common_window_diagnostic": {
+    "analytic_PSR_standard_error": 0.029590190679866516,
+    "bootstrap_standard_error": 0.032079653890301596,
+    "common_window_days": 1077,
+    "daily_sharpe": 0.05121501917849121,
+    "eligible_for_real_money": false,
+    "global_confidence_conservative": 0.3394751185912869,
+    "group": "BTCUSDT/tsmom",
+    "group_calibrated_DSR_DIAGNOSTIC": 0.8451790559654777,
+    "legacy_approval_changed": false,
+    "observed_studentized_sharpe": 1.5964953784608837,
+    "passes_both_statistical_gates_in_common_window": false,
+    "trial_id": "weekly:L60",
+    "used_standard_error": 0.032079653890301596
+  },
+  "common_window_days": 1077,
+  "common_window_last_day": "2024-12-31 00:00:00+00:00",
+  "common_window_start": "2022-01-20 00:00:00+00:00",
+  "degenerate_bootstrap_draw_columns": 1,
+  "dsr_threshold_unchanged": 0.95,
+  "freeze_sha256": "7cfe1551cdf3105a98457a9484fd99498e25b8256732026e3129994c11dd1a83",
+  "global_FWER_limit": 0.05,
+  "groups": 18,
+  "holdout_opened": false,
+  "limitations": [
+    "common-window calibration differs from original full evaluation window",
+    "conditional bootstrap assumes adequate block length and stationarity",
+    "synthetic statistic nulls do not validate empirical market-null estimation",
+    "development data already seen; no retrospective strategy promotion"
+  ],
+  "new_independent_market_observations": 0,
+  "new_strategies": 0,
+  "office_agents_daily_budget_usd": 10,
+  "original_full_window_candidate_unchanged": {
+    "DSR_primary": 6.34608107899415e-16,
+    "all_primary_gates_pass": false,
+    "configuration": {
+      "calendar": "weekly",
+      "cost_multiplier": 1,
+      "lookback_days": 60,
+      "role": "candidate",
+      "trial_id": "weekly:L60"
+    },
+    "daily_sharpe": 0.06230115584762447,
+    "days": 1764,
+    "eligible_for_real_money": false,
+    "fee_plus_slippage": 6.451778554131225,
+    "fees": 4.301134922168575,
+    "final_equity": 548.2317357477933,
+    "final_quantity": 0.0,
+    "gates": {
+      "cumulative_DSR_at_least_threshold": false,
+      "positive_net_return": true,
+      "sharpe_above_paired_hold": true,
+      "smaller_drawdown_than_hold": true
+    },
+    "gross_pnl_same_executed_quantities": 304.6835143019245,
+    "hold": {
+      "daily_sharpe": 0.05673252935816261,
+      "days": 1764,
+      "fees": 2.9149424709007308,
+      "final_equity": 2662.5270289293303,
+      "final_quantity": 0.0,
+      "max_drawdown": -0.7662925431645933,
+      "rejects": {},
+      "return": 9.650108115717341,
+      "sharpe": 1.0838734515116584,
+      "slippage": 1.4580754604620974,
+      "trades": 1,
+      "wins": 1
+    },
+    "max_drawdown": -0.16203954209289373,
+    "net_pnl": 298.2317357477933,
+    "notional_over_initial_cash": 17.205149055702897,
+    "rejects": {},
+    "return": 1.1929269429911726,
+    "role": "candidate",
+    "sharpe": 1.1902619112118757,
+    "slippage": 2.150643631962651,
+    "traded_reference_notional": 4301.287263925724,
+    "trades": 25,
+    "trial_id": "weekly:L60",
+    "wins": 9
+  },
+  "protocol": "dsr-group-correlation-calibration-v1",
+  "real_money_enabled": false,
+  "registered_trials_preserved": 158,
+  "research_ai_calls": 0,
+  "testnet_enabled": false,
+  "validations": [
+    {
+      "FWER_upper_95": 0.04085087512801397,
+      "any_false_positives": 181,
+      "empirical_FWER": 0.0362,
+      "passes_FWER_limit": true,
+      "paths": 5000,
+      "scenario": "conditional_empirical_block_null"
+    },
+    {
+      "FWER_upper_95": 0.03894647115254903,
+      "any_false_positives": 172,
+      "empirical_FWER": 0.0344,
+      "passes_FWER_limit": true,
+      "paths": 5000,
+      "scenario": "independent_normal"
+    },
+    {
+      "FWER_upper_95": 0.04886215047351785,
+      "any_false_positives": 219,
+      "empirical_FWER": 0.0438,
+      "passes_FWER_limit": true,
+      "paths": 5000,
+      "scenario": "grouped_normal"
+    },
+    {
+      "FWER_upper_95": 0.043807638391180556,
+      "any_false_positives": 195,
+      "empirical_FWER": 0.039,
+      "passes_FWER_limit": true,
+      "paths": 5000,
+      "scenario": "near_duplicate_normal"
+    },
+    {
+      "FWER_upper_95": 0.05620594708087627,
+      "any_false_positives": 254,
+      "empirical_FWER": 0.0508,
+      "passes_FWER_limit": false,
+      "paths": 5000,
+      "scenario": "grouped_t5"
+    },
+    {
+      "FWER_upper_95": 0.053901055412513894,
+      "any_false_positives": 243,
+      "empirical_FWER": 0.0486,
+      "passes_FWER_limit": false,
+      "paths": 5000,
+      "scenario": "signed_group_normal"
+    }
+  ]
+}

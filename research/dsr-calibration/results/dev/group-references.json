@@ -1,0 +1,182 @@
+[
+  {
+    "MC_standard_error": 0.013077909173510432,
+    "effective_N_used_for_approval": false,
+    "expected_maximum": 0.39436468152545756,
+    "group": "BTCUSDT/donchian",
+    "linear_effective_N_heuristic_DIAGNOSTIC_ONLY": 1.5090012367617058,
+    "mean_pairwise_correlation": 0.8303329210794314,
+    "reference_upper": 0.4247884477281528,
+    "trials": 4
+  },
+  {
+    "MC_standard_error": 0.010073097825533348,
+    "effective_N_used_for_approval": false,
+    "expected_maximum": 1.063499161373198,
+    "group": "BTCUSDT/guide_breakout_1h",
+    "linear_effective_N_heuristic_DIAGNOSTIC_ONLY": 10.451949241095852,
+    "mean_pairwise_correlation": 0.6364634907270826,
+    "reference_upper": 1.086932691084633,
+    "trials": 27
+  },
+  {
+    "MC_standard_error": 0.010265123187503307,
+    "effective_N_used_for_approval": false,
+    "expected_maximum": 0.5605487159123137,
+    "group": "BTCUSDT/meanrev",
+    "linear_effective_N_heuristic_DIAGNOSTIC_ONLY": 2.1653822053383016,
+    "mean_pairwise_correlation": 0.6115392648872328,
+    "reference_upper": 0.5844289634163293,
+    "trials": 4
+  },
+  {
+    "MC_standard_error": 0.012901486972954746,
+    "effective_N_used_for_approval": false,
+    "expected_maximum": 0.22159306310361845,
+    "group": "BTCUSDT/regime",
+    "linear_effective_N_heuristic_DIAGNOSTIC_ONLY": 1.2566170440360653,
+    "mean_pairwise_correlation": 0.9144609853213116,
+    "reference_upper": 0.25160640989511734,
+    "trials": 4
+  },
+  {
+    "MC_standard_error": 0.013208130257736385,
+    "effective_N_used_for_approval": false,
+    "expected_maximum": 0.4643423784147646,
+    "group": "BTCUSDT/trend_sma",
+    "linear_effective_N_heuristic_DIAGNOSTIC_ONLY": 1.7677706352456652,
+    "mean_pairwise_correlation": 0.8720382274590558,
+    "reference_upper": 0.49506908415990414,
+    "trials": 7
+  },
+  {
+    "MC_standard_error": 0.012787067326482517,
+    "effective_N_used_for_approval": false,
+    "expected_maximum": 0.5507744639396361,
+    "group": "BTCUSDT/tsmom",
+    "linear_effective_N_heuristic_DIAGNOSTIC_ONLY": 2.675672694780923,
+    "mean_pairwise_correlation": 0.8138141450243419,
+    "reference_upper": 0.5805216308298159,
+    "trials": 10
+  },
+  {
+    "MC_standard_error": 0.012843690207391303,
+    "effective_N_used_for_approval": false,
+    "expected_maximum": 0.29009868188268517,
+    "group": "DOGEUSDT/donchian",
+    "linear_effective_N_heuristic_DIAGNOSTIC_ONLY": 1.6426144752493816,
+    "mean_pairwise_correlation": 0.7857951749168728,
+    "reference_upper": 0.31997757329148907,
+    "trials": 4
+  },
+  {
+    "MC_standard_error": 0.010377025871978545,
+    "effective_N_used_for_approval": false,
+    "expected_maximum": 1.0435985766899047,
+    "group": "DOGEUSDT/guide_breakout_1h",
+    "linear_effective_N_heuristic_DIAGNOSTIC_ONLY": 11.630278689495906,
+    "mean_pairwise_correlation": 0.5911431273270805,
+    "reference_upper": 1.0677391487660488,
+    "trials": 27
+  },
+  {
+    "MC_standard_error": 0.01113577127084648,
+    "effective_N_used_for_approval": false,
+    "expected_maximum": 0.5476343530364457,
+    "group": "DOGEUSDT/meanrev",
+    "linear_effective_N_heuristic_DIAGNOSTIC_ONLY": 1.9842229623223084,
+    "mean_pairwise_correlation": 0.6719256792258972,
+    "reference_upper": 0.5735400308581845,
+    "trials": 4
+  },
+  {
+    "MC_standard_error": 0.013623105282868597,
+    "effective_N_used_for_approval": false,
+    "expected_maximum": 0.08220054089927713,
+    "group": "DOGEUSDT/regime",
+    "linear_effective_N_heuristic_DIAGNOSTIC_ONLY": 1.1395474239756882,
+    "mean_pairwise_correlation": 0.953484192008104,
+    "reference_upper": 0.11389262291191304,
+    "trials": 4
+  },
+  {
+    "MC_standard_error": 0.013131047538469567,
+    "effective_N_used_for_approval": false,
+    "expected_maximum": 0.35014951472117184,
+    "group": "DOGEUSDT/trend_sma",
+    "linear_effective_N_heuristic_DIAGNOSTIC_ONLY": 1.8064467737181205,
+    "mean_pairwise_correlation": 0.8655922043803133,
+    "reference_upper": 0.38069689924621974,
+    "trials": 7
+  },
+  {
+    "MC_standard_error": 0.013085120302597989,
+    "effective_N_used_for_approval": false,
+    "expected_maximum": 0.33247207975035126,
+    "group": "DOGEUSDT/tsmom",
+    "linear_effective_N_heuristic_DIAGNOSTIC_ONLY": 1.7339230756196509,
+    "mean_pairwise_correlation": 0.8165192310950873,
+    "reference_upper": 0.36291262154786874,
+    "trials": 5
+  },
+  {
+    "MC_standard_error": 0.012801389942656123,
+    "effective_N_used_for_approval": false,
+    "expected_maximum": 0.5074978646050319,
+    "group": "ETHUSDT/donchian",
+    "linear_effective_N_heuristic_DIAGNOSTIC_ONLY": 1.8667678950082625,
+    "mean_pairwise_correlation": 0.7110773683305792,
+    "reference_upper": 0.5372783508828978,
+    "trials": 4
+  },
+  {
+    "MC_standard_error": 0.01006245742772543,
+    "effective_N_used_for_approval": false,
+    "expected_maximum": 1.0932320190057216,
+    "group": "ETHUSDT/guide_breakout_1h",
+    "linear_effective_N_heuristic_DIAGNOSTIC_ONLY": 10.5403124570153,
+    "mean_pairwise_correlation": 0.6330649054994115,
+    "reference_upper": 1.1166407954503372,
+    "trials": 27
+  },
+  {
+    "MC_standard_error": 0.01037465379030857,
+    "effective_N_used_for_approval": false,
+    "expected_maximum": 0.5599586453180909,
+    "group": "ETHUSDT/meanrev",
+    "linear_effective_N_heuristic_DIAGNOSTIC_ONLY": 1.9638635946098524,
+    "mean_pairwise_correlation": 0.6787121351300492,
+    "reference_upper": 0.584093699107085,
+    "trials": 4
+  },
+  {
+    "MC_standard_error": 0.013445921751605213,
+    "effective_N_used_for_approval": false,
+    "expected_maximum": 0.25984265056844424,
+    "group": "ETHUSDT/regime",
+    "linear_effective_N_heuristic_DIAGNOSTIC_ONLY": 1.2655648264059498,
+    "mean_pairwise_correlation": 0.9114783911980168,
+    "reference_upper": 0.29112254204981053,
+    "trials": 4
+  },
+  {
+    "MC_standard_error": 0.01256047694853024,
+    "effective_N_used_for_approval": false,
+    "expected_maximum": 0.5377874997393101,
+    "group": "ETHUSDT/trend_sma",
+    "linear_effective_N_heuristic_DIAGNOSTIC_ONLY": 2.005784831202239,
+    "mean_pairwise_correlation": 0.8323691947996269,
+    "reference_upper": 0.5670075385854624,
+    "trials": 7
+  },
+  {
+    "MC_standard_error": 0.01253910109839767,
+    "effective_N_used_for_approval": false,
+    "expected_maximum": 0.6362327333366953,
+    "group": "ETHUSDT/tsmom",
+    "linear_effective_N_heuristic_DIAGNOSTIC_ONLY": 2.0930495627625296,
+    "mean_pairwise_correlation": 0.7267376093093676,
+    "reference_upper": 0.6654030445193359,
+    "trials": 5
+  }
+]
