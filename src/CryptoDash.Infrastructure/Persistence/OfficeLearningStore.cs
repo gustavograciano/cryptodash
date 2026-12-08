@@ -37,7 +37,8 @@ public sealed class OfficeLearningStore(AppDbContext db, OfficeAgentClock clock)
             var dataset = root.GetProperty("learningDataset");
             foreach (var group in OfficeAgentService.Turns(run).Where(t => t.Source == "Anthropic" && t.Analysis is not null).GroupBy(t => t.AgentId)) {
                 var turn = group.Last(); var env = root.GetProperty("environment").GetString()!;
-                var ownContext = OfficeLearningPolicy.Context(OfficeSpecialists.ForCall(run.ContextJson, turn.AgentId, false, turn.CreatedAt), turn.AgentId);
+                var ownContext = OfficeAgentService.CallContext(run.ContextJson, turn.AgentId, turn.RecipientId, false, turn.CreatedAt,
+                    OfficeAgentService.Turns(run).Where(t => t.Sequence < turn.Sequence).ToArray());
                 if (!OfficeLearningPolicy.Valid(turn.Analysis, ownContext)) continue;
                 var id = new Guid(SHA256.HashData(Encoding.UTF8.GetBytes($"{run.Id:N}/{turn.AgentId}")).AsSpan(0, 16));
                 db.Add(new OfficeLearningNote { Id = id, RunId = run.Id, UserId = userId, WalletId = run.WalletId, AgentId = turn.AgentId,

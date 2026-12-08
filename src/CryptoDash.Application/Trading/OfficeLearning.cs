@@ -7,7 +7,7 @@ namespace CryptoDash.Application.Trading;
 public record OfficeEvidenceQuote(string EvidenceId, string Quote, string Url = "", long PublishedAt = 0);
 // These are model interpretations, never verified facts or execution instructions.
 public record OfficeAnalysis(string Hypothesis, string Uncertainty, string NextLesson, string Direction,
-    OfficeEvidenceQuote[] Evidence, string[] MemoryIds, string[]? TechnicalIds = null);
+    OfficeEvidenceQuote[] Evidence, string[] MemoryIds, string[]? TechnicalIds = null, OfficeCriterionAssessment? Assessment = null);
 public record OfficeMemory(Guid Id, Guid WalletId, string AgentId, long CreatedAt, string Environment, string Symbol,
     string StrategyVersion, OfficeAnalysis Analysis, string State, decimal? MarketReturnPct, bool? DirectionMatched,
     long? AnchorCloseTime, long? ReviewedAt, string ReviewNote);
@@ -25,11 +25,13 @@ public static partial class OfficeLearningPolicy
             input.GetProperty("next_lesson").GetString()!, input.GetProperty("direction").GetString()!,
             input.GetProperty("evidence").EnumerateArray().Select(x => new OfficeEvidenceQuote(x.GetProperty("evidence_id").GetString()!, x.GetProperty("quote").GetString()!)).ToArray(),
             input.GetProperty("memory_ids").EnumerateArray().Select(x => x.GetString()!).ToArray(),
-            input.TryGetProperty("technical_ids", out var technical) ? technical.EnumerateArray().Select(x => x.GetString()!).ToArray() : []); }
+            input.TryGetProperty("technical_ids", out var technical) ? technical.EnumerateArray().Select(x => x.GetString()!).ToArray() : [],
+            input.TryGetProperty("assessment", out var a) ? new(a.GetProperty("action").GetString()!, a.GetProperty("news_effect").GetString()!, a.GetProperty("memory_effect").GetString()!, a.GetProperty("reason_code").GetString()!) : null); }
         catch (Exception e) when (e is InvalidOperationException or KeyNotFoundException or JsonException) { return null; }
     }
     public static bool Valid(OfficeAnalysis? analysis, string context) {
         if (analysis is null) return false;
+        if (!OfficeTradingCriteria.Valid(analysis, context)) return false;
         if (!OfficeTechnicals.ValidCitations(analysis.TechnicalIds ?? [], context)) return false;
         if (AiPaperDecisionPolicy.AnalysisIssue(analysis, context) != "") return false;
         if (!Safe(analysis.Hypothesis, 600) || !Safe(analysis.Uncertainty, 600) || !Safe(analysis.NextLesson, 600) ||
@@ -62,7 +64,7 @@ public static partial class OfficeLearningPolicy
                 analysis["TechnicalIds"] = new JsonArray();
                 if (AiPaperDecisionPolicy.Enabled(context)) {
                     record["HistoricalAnalysis"] = analysis.DeepClone(); record.Remove("Analysis");
-                    record["Scope"] = "Relato histórico não verificado; nunca descreve o estado atual do feed, carteiras ou sinais. Pending não tem resultado validado.";
+                    record["Scope"] = "Não transforme espera antiga pelo Fed em condição de operação. Relato histórico não verificado; nunca descreve o estado atual do feed, carteiras ou sinais. Pending não tem resultado validado.";
                 }
             }
         }

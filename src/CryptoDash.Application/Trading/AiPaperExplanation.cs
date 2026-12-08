@@ -10,7 +10,8 @@ public record AiPaperExplanation(Guid RunId, long CreatedAt, long? CompletedAt, 
     string Action, string RiskStance, OfficeAnalysis? FinalAnalysis, string[] FinalEvidenceIds, string[] FinalMemoryIds,
     IReadOnlyList<AiPaperNewsUse> NewsCited, IReadOnlyList<AiPaperMemoryUse> MemoriesCited,
     IReadOnlyList<OfficeNewsItem> AvailableNews, IReadOnlyList<OfficeNewsSource> Sources, string[] AuditWarnings,
-    OfficeTechnicalSnapshot? Technical = null, IReadOnlyList<AiPaperTechnicalUse>? TechnicalCited = null)
+    OfficeTechnicalSnapshot? Technical = null, IReadOnlyList<AiPaperTechnicalUse>? TechnicalCited = null,
+    IReadOnlyList<OfficeTradeSetup>? TradeSetups = null, IReadOnlyList<OfficeCriterionUse>? CriterionReviews = null)
 {
     public static AiPaperExplanation From(OfficeAgentRun run) {
         if (!AiPaperDecisionPolicy.Enabled(run.ContextJson)) throw new KeyNotFoundException();
@@ -42,6 +43,8 @@ public record AiPaperExplanation(Guid RunId, long CreatedAt, long? CompletedAt, 
         return new(run.Id, run.CreatedAt, run.CompletedAt, run.State, OfficeAgentService.Dto(run).State,
             final?.PaperProposal?.Action ?? "HOLD", turns.LastOrDefault(t => t.AgentId == "aegis")?.PaperProposal?.RiskStance ?? "Veto",
             final?.Analysis, final?.Analysis?.Evidence.Select(q => q.EvidenceId).Distinct().ToArray() ?? [], final?.Analysis?.MemoryIds ?? [],
-            newsUses.Distinct().ToArray(), memoryUses.DistinctBy(m => (m.AgentId, m.Case.Id)).ToArray(), knowledge.Items, knowledge.Sources, warnings.Distinct().ToArray(), technical, technicalUses);
+            newsUses.Distinct().ToArray(), memoryUses.DistinctBy(m => (m.AgentId, m.Case.Id)).ToArray(), knowledge.Items, knowledge.Sources, warnings.Distinct().ToArray(), technical, technicalUses,
+            OfficeTradingCriteria.Enabled(run.ContextJson) ? OfficeTradingCriteria.Setups(technical) : null,
+            turns.Where(t => t.Analysis?.Assessment is not null).Select(t => new OfficeCriterionUse(t.AgentId, t.Analysis!.Assessment!)).ToArray());
     }
 }

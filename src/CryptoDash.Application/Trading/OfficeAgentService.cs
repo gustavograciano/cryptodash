@@ -22,13 +22,20 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
         ("vega", "Vega", "Binance Testnet", 14, "#d8c274", false), ("athena", "Athena", "Mandato e orçamento", 15, "#bab6d7", false)
     };
     public static IReadOnlyList<OfficeAgentTurn> Turns(OfficeAgentRun run) => JsonSerializer.Deserialize<List<OfficeAgentTurn>>(run.TurnsJson) ?? new();
+    public static string CallContext(string context, string agent, string recipient, bool canAsk, long now,
+        IReadOnlyList<OfficeAgentTurn> turns, IEnumerable<string>? consulted = null) {
+        var scoped = OfficeSpecialists.ForCall(context, agent, canAsk, now, consulted);
+        if (OfficeLearningPolicy.Enabled(scoped)) scoped = OfficeLearningPolicy.Context(scoped, agent);
+        return OfficeTradingCriteria.Context(scoped, agent, recipient, turns, now);
+    }
     public static bool NeedsReview(OfficeAgentRun run) => OfficeSpecialists.LegacyUnverified(run.ContextJson) || Turns(run).Any(t => t.Source == "AnthropicRejected" || t.Source == "Anthropic" &&
         (AiPaperDecisionPolicy.AnalysisIssue(t.Analysis, run.ContextJson) != "" || !OfficeAgentTextPolicy.Valid(t.Text, t.ReasonCode, run.ContextJson, t.Stance) || OfficeSpecialists.IsNew(run.ContextJson) && !OfficeSpecialists.ValidRecommendation(t.AgentId, t.Text, run.ContextJson)));
     public static OfficeAgentRunDto Dto(OfficeAgentRun run) {
         using var doc = JsonDocument.Parse(run.ContextJson);
         var news = doc.RootElement.TryGetProperty("knowledge", out var k) && k.ValueKind == JsonValueKind.Object ? k.Deserialize<OfficeKnowledgeSnapshot>() : null;
         return new(run.Id, run.WalletId, run.CorrelationId, run.State is "Queued" or "Running" ? run.State : NeedsReview(run) ? "NeedsReview" : run.State,
-            run.ActiveAgentId, run.CreatedAt, run.CompletedAt, run.ExecutionGate, Turns(run), news, OfficeTechnicals.Read(run.ContextJson));
+            run.ActiveAgentId, run.CreatedAt, run.CompletedAt, run.ExecutionGate, Turns(run), news, OfficeTechnicals.Read(run.ContextJson),
+            OfficeTradingCriteria.Enabled(run.ContextJson) ? OfficeTradingCriteria.Setups(OfficeTechnicals.Read(run.ContextJson)) : null);
     }
     public async Task<OfficeCrewSnapshot> GetAsync(int userId, Guid? walletId, CancellationToken ct)
     {
@@ -45,11 +52,12 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
             "BudgetExhausted" => "Saldo insuficiente para reservar o custo máximo de outra chamada; chamadas suspensas.",
             "NotAuthorized" => "Os agentes desta instalação pertencem a outro usuário.", _ => "Anthropic configurada; coordenação consultiva com risco e execução separados." };
         var active = runs.FirstOrDefault(r => r.State is "Queued" or "Running");
+        var technical = detail?.Summary.StrategyVersion == AiPaperPolicy.Version ? OfficeTechnicals.Compute(detail.Dataset, detail.Parameters, detail.ParameterVersion, clock.Now) : null;
         return new(state, reason, options.Enabled && own, own && options.CredentialsPresent, OfficeAgentPolicy.Model,
             own ? options.DailyBudgetUsd : 0, budget.SpentMicros / 1000000m, budget.ReservedMicros / 1000000m, own ? remaining / 1000000m : 0,
             calls.Count(c => c.State != "Reserved"), clock.Now, Robots(wallets, detail, runs, calls, state, active, await trading.OfficeDesksAsync(userId, ct)), runs.Select(Dto).ToList(),
             knowledge is null ? OfficeKnowledgeSnapshot.Empty(clock.Now) : await knowledge.GetAsync(ct),
-            detail?.Summary.StrategyVersion == AiPaperPolicy.Version ? OfficeTechnicals.Compute(detail.Dataset, detail.Parameters, detail.ParameterVersion, clock.Now) : null);
+            technical, technical is not null ? OfficeTradingCriteria.Setups(technical) : null);
     }
     public async Task<OfficeAgentRunDto> RequestAsync(int userId, Guid walletId, CancellationToken ct)
     {
@@ -71,14 +79,15 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
         if (mandate is not null && (detail.Summary.Paused || clock.Now >= mandate.EndsAt)) throw new TradingValidationException("Experimento pausado ou dia encerrado.");
         var newsSnapshot = snapshot.Knowledge is null ? null : snapshot.Knowledge with { Items = OfficeCryptoNews.Snapshot(snapshot.Knowledge.Items, clock.Now) };
         var technical = mandate is null ? null : OfficeTechnicals.Compute(detail.Dataset, detail.Parameters, detail.ParameterVersion, clock.Now);
-        var context = JsonSerializer.Serialize(new { technicalProtocol = technical?.Protocol, technical, newsProtocol = OfficeCryptoNews.Version, paperMandate = mandate is null ? null : new { policy = mandate.PolicyVersion, paperOnly = true, mandate.StartedAt, mandate.EndsAt, technicalSignals = technical?.State,
+        var context = JsonSerializer.Serialize(new { criteriaProtocol = mandate is null ? null : OfficeTradingCriteria.Version, technicalProtocol = technical?.Protocol, technical, newsProtocol = OfficeCryptoNews.Version, paperMandate = mandate is null ? null : new { policy = mandate.PolicyVersion, paperOnly = true, mandate.StartedAt, mandate.EndsAt, technicalSignals = technical?.State,
                 rules = "HOLD por padrão. BUY/SELL exige notícia pertinente com citação exata, memória anterior própria e revisão Aegis. Não invente causa nem lucro. Limite por entrada 10%, exposição 50%, perda diária planejada 3%, seis intenções/dia. Memórias Pending são hipóteses sem resultado validado." }, observedAt = clock.Now, environment = detail.Summary.Environment,
             teamProtocol = OfficeSpecialists.Version,
             analysisProtocol = learning is null ? "" : OfficeLearningPolicy.Version,
             memory = learning is null ? [] : await learning.ReadAsync(userId, null, ct),
             learningDataset = new { detail.Dataset.Id, detail.Dataset.Symbol, detail.Dataset.Interval },
             knowledge = newsSnapshot,
-            wallet = new { walletId, detail.Summary.StrategyVersion, detail.Summary.InitialCash, detail.Summary.Equity, detail.Summary.RealizedPnl, detail.Summary.Fees, detail.Summary.Paused, detail.ParameterVersion, detail.Parameters },
+            wallet = new { walletId, detail.Summary.StrategyVersion, detail.Summary.InitialCash, detail.Summary.Equity, detail.Summary.RealizedPnl, detail.Summary.Fees, detail.Summary.Paused, detail.ParameterVersion, detail.Parameters,
+                detail.FreeCash, detail.FreeQuantity, detail.LockedCash, detail.LockedQuantity, detail.RemainingExposure },
             decision = new { decision.CorrelationId, decision.CloseTime, decision.Signal, decision.Reason, decision.RiskAllowed, decision.RiskReason },
             audit = new { detail.Reconciled, detail.ReconciliationReason }, feed = detail.Paper,
             strategyDesks = desks,
@@ -86,7 +95,7 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
             realMoneyEnabled = false, agentOrderAuthority = false });
         // News updates do not create more paid meetings for the same closed-candle decision.
         var newsKey = learning is null ? "" : string.Join('/', (newsSnapshot?.Items.Select(x => x.Id) ?? Enumerable.Empty<string>()).Order());
-        var fingerprint = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"{OfficeAgentTextPolicy.Version}/{OfficeSpecialists.Version}/{OfficeCryptoNews.Version}/{technical?.Id}/{(learning is null ? "" : OfficeLearningPolicy.Version)}/{newsKey}/{userId}/{walletId}/{decision.CorrelationId}/{research.Report.ProtocolVersion}/{OfficeAgentPolicy.Model}")));
+        var fingerprint = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"{OfficeAgentTextPolicy.Version}/{OfficeSpecialists.Version}/{OfficeTradingCriteria.Version}/{OfficeCryptoNews.Version}/{technical?.Id}/{(learning is null ? "" : OfficeLearningPolicy.Version)}/{newsKey}/{userId}/{walletId}/{decision.CorrelationId}/{research.Report.ProtocolVersion}/{OfficeAgentPolicy.Model}")));
         var turns = new List<OfficeAgentTurn> {
             new(0, "atlas", "orion", "System", "Recorded", $"Snapshot de {detail.Dataset.Symbol}, {detail.Summary.Environment}, moeda {detail.Dataset.QuoteAsset}. Sinal {decision.Signal}; pausa da conta: {(detail.Summary.Paused ? "sim" : "não")}; razão {(detail.Reconciled ? "conferido" : "divergente")}. As estratégias são independentes. Propostas no mandato paper experimental passam por validação determinística; dinheiro real permanece desabilitado.", "Discuss", clock.Now),
             new(1, "sigma", "orion", "System", "Recorded", "As duas estratégias publicadas reprovaram no protocolo de pesquisa. A reunião não promove regras nem autoriza dinheiro real.", "Blocked", clock.Now) };
@@ -118,8 +127,7 @@ public sealed partial class OfficeAgentService(IOfficeAgentStore store, IOfficeA
                     await store.SentAsync(call, ct);
                     var role = Roster.Single(a => a.Id == agentId).Role;
                     var canAsk = allowConsultation && consulted.Count < OfficeSpecialists.MaxConsultations;
-                    var context = modern ? OfficeSpecialists.ForCall(run.ContextJson, agentId, canAsk, clock.Now, consulted) : run.ContextJson;
-                    if (OfficeLearningPolicy.Enabled(context)) context = OfficeLearningPolicy.Context(context, agentId);
+                    var context = modern ? CallContext(run.ContextJson, agentId, recipient, canAsk, clock.Now, turns, consulted) : run.ContextJson;
                     var result = await model.CompleteAsync(agentId, role, recipient, context, turns, ct);
                     var asks = result.ConsultationTarget != "";
                     var validQuestion = asks && canAsk && !consulted.Contains(result.ConsultationTarget) &&

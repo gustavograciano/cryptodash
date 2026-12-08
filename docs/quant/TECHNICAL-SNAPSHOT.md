@@ -31,3 +31,5 @@ Dinheiro real e Spot Testnet continuam desabilitados. O cenário de R$ 500 inici
 ## Verificação local
 
 Nova citou a SMA, Lyra as bandas e Orion ambas na reunião concluída com o envelope de saída corrigido. A decisão foi HOLD. O snapshot usou 21 candles fechados, SMA 5 de R$ 270.928,40 e SMA 20 de R$ 273.390,30, sem novo cruzamento; fechamento de R$ 271.911,00 dentro das bandas. Esses valores pertencem à reunião registrada, não à cotação atual. CoinDesk estava indisponível nessa coleta; as demais fontes permaneceram disponíveis e a reunião utilizou somente o contexto permitido. A reunião anterior com resposta final cortada em 640 tokens permanece NeedsReview, sem reenvio automático. A abertura, parâmetros e término de 24h foram conferidos; gastos anteriores permaneceram no mesmo orçamento. [Evidência sanitizada](technical-indicators-live-verification.json).
+
+Novo incremento: [critérios claros de compra, venda e espera para Nova/Lyra, com notícias, memória e revisão de risco](TRADING-CRITERIA.md). O protocolo é versionado por reunião, com gatilhos verificáveis e sem dependência universal do Fed. Prazo, saldo e teto de US$ 10/dia UTC preservados.

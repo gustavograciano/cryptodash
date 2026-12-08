@@ -1,11 +1,12 @@
+import TradingCriteriaPanel, { type TradeSetup } from '../TradingCriteriaPanel';
 import TechnicalPanel, { type TechnicalSnapshot } from '../TechnicalPanel';
 import type { CrewRobot, Knowledge } from './crewTypes';
 
 const date = (n: number | null) => n ? new Date(n).toLocaleString('pt-BR') : 'Ainda não verificada';
 const state = (s: string) => ({ Ready: 'Fonte consultada', Stale: 'Coleta atrasada', Unavailable: 'Fonte indisponível', NeverFetched: 'Aguardando primeira coleta' }[s] ?? s);
 
-export default function SpecialistPanel({ agent, robots, knowledge, technical, dailyBudgetUsd, onVisit }: {
-  agent?: CrewRobot; robots: CrewRobot[]; knowledge?: Knowledge | null; technical?: TechnicalSnapshot | null; dailyBudgetUsd: number; onVisit: (robot: CrewRobot) => void;
+export default function SpecialistPanel({ agent, robots, knowledge, technical, tradeSetups, dailyBudgetUsd, onVisit }: {
+  agent?: CrewRobot; robots: CrewRobot[]; knowledge?: Knowledge | null; technical?: TechnicalSnapshot | null; tradeSetups?: TradeSetup[] | null; dailyBudgetUsd: number; onVisit: (robot: CrewRobot) => void;
 }) {
   const specialty = agent?.specialty;
   const sources = knowledge?.sources.filter(s => !specialty || specialty.sources.includes(s.id)) ?? [];
@@ -17,6 +18,7 @@ export default function SpecialistPanel({ agent, robots, knowledge, technical, d
         const peer = robots.find(r => r.id === id); return peer && <button key={id} onClick={() => onVisit(peer)}>{peer.name}<small>{peer.role}</small></button>;
       })}{!specialty.consults.length && <p>Esta função usa evidência do motor, sem consultas pagas.</p>}</div></>}
     {agent && ['nova', 'lyra', 'orion', 'aegis'].includes(agent.id) && <TechnicalPanel snapshot={technical} role={agent.id} />}
+    {agent && ['nova', 'lyra', 'orion', 'aegis'].includes(agent.id) && <TradingCriteriaPanel setups={tradeSetups} role={agent.id} />}
     {!knowledge?.enabled ? <p className="crew-empty">Coleta de notícias desativada. A equipe não presume cobertura atual.</p> : <>
       <h4>Fontes e trechos disponíveis</h4><p>Verificação a cada {knowledge.pollSeconds / 60} minutos, enquanto o servidor estiver ligado. Jornalismo cripto por até 48 horas e comunicados oficiais por até sete dias; coleta válida por {knowledge.freshnessSeconds / 60} minutos. São trechos dos feeds, sem baixar artigos completos. Relato jornalístico não é confirmação independente. Não é treinamento do modelo.</p>
       {sources.map(source => <div className="specialist-source" key={source.id}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name} ↗</a><strong>{state(source.state)}</strong><small>Verificação: {date(source.checkedAt)}<br />Último sucesso: {date(source.succeededAt)}<br />{source.kind === 'Editorial' ? 'Relato jornalístico' : 'Fonte institucional'}<br />{source.availableItems} manchetes disponíveis no prazo</small></div>)}

@@ -1,3 +1,4 @@
+import { criterionReason } from '../TradingCriteriaPanel';
 import { useQuery } from '@tanstack/react-query';
 import { apiClient } from '@/lib/apiClient';
 import type { CrewRobot, Analysis } from './crewTypes';
@@ -9,7 +10,7 @@ export function AnalysisView({ analysis }: { analysis: Analysis }) {
   return <div className="agent-analysis"><strong>Interpretação da IA · hipótese não verificada</strong><p>{analysis.hypothesis}</p>
     <small>Incerteza</small><p>{analysis.uncertainty}</p><small>Ajuste proposto para próximas análises</small><p>{analysis.nextLesson}</p>
     {!!analysis.evidence.length && <><small>Trechos literais das fontes</small>{analysis.evidence.map((e, i) => <blockquote key={`${e.evidenceId}-${i}`}>{e.quote}<small>{e.url ? <a href={e.url} target="_blank" rel="noopener noreferrer">Abrir fonte ↗</a> : `Fonte ${e.evidenceId}`}{e.publishedAt ? ` · ${new Date(e.publishedAt).toLocaleString('pt-BR')}` : ''}</small></blockquote>)}</>}
-    <small>{analysis.direction === 'Up' ? 'Hipótese direcional: alta' : analysis.direction === 'Down' ? 'Hipótese direcional: baixa' : 'Sem hipótese direcional'} · {analysis.memoryIds.length} casos da memória considerados · {analysis.technicalIds?.length ?? 0} indicadores citados no contexto original</small>
+    <small>{analysis.assessment && `${criterionReason(analysis.assessment.reasonCode)} · `}{analysis.direction === 'Up' ? 'Hipótese direcional: alta' : analysis.direction === 'Down' ? 'Hipótese direcional: baixa' : 'Sem hipótese direcional'} · {analysis.memoryIds.length} casos da memória considerados · {analysis.technicalIds?.length ?? 0} indicadores citados no contexto original</small>
   </div>;
 }
 export default function LearningPanel({ agent, session }: { agent: CrewRobot; session: string }) {

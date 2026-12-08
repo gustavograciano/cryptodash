@@ -1,3 +1,4 @@
+import type { TradeSetup, CriterionAssessment } from '../TradingCriteriaPanel';
 import type { TechnicalSnapshot } from '../TechnicalPanel';
 import type { Parameters } from '../types';
 export interface WalletDesk {
@@ -25,12 +26,12 @@ export interface CrewTurn {
   paperProposal?: { action: string; evidenceIds: string[]; memoryIds: string[]; riskStance: string } | null;
 }
 export interface Analysis { hypothesis: string; uncertainty: string; nextLesson: string; direction: string;
-  evidence: { evidenceId: string; quote: string; url?: string; publishedAt?: number }[]; memoryIds: string[]; technicalIds?: string[]; }
+  evidence: { evidenceId: string; quote: string; url?: string; publishedAt?: number }[]; memoryIds: string[]; technicalIds?: string[]; assessment?: CriterionAssessment | null; }
 export interface CrewRun {
   id: string; walletId: string; correlationId: string | null; state: string;
   activeAgentId: string | null; createdAt: number; completedAt: number | null;
   executionGate: string; turns: CrewTurn[];
-  knowledge?: Knowledge | null; technical?: TechnicalSnapshot | null;
+  knowledge?: Knowledge | null; technical?: TechnicalSnapshot | null; tradeSetups?: TradeSetup[] | null;
 }
 export interface Knowledge {
   enabled: boolean; observedAt: number; pollSeconds: number; freshnessSeconds: number;
@@ -42,6 +43,6 @@ export interface CrewSnapshot {
   model: string; dailyBudgetUsd: number; spentUsd: number; reservedUsd: number;
   remainingUsd: number; calls: number; observedAt: number;
   robots: CrewRobot[]; runs: CrewRun[];
-  knowledge?: Knowledge | null; technical?: TechnicalSnapshot | null;
+  knowledge?: Knowledge | null; technical?: TechnicalSnapshot | null; tradeSetups?: TradeSetup[] | null;
 }
 export type OfficeFocus = { floor: number | null; agentId: string | null };

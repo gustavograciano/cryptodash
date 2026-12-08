@@ -125,3 +125,5 @@ Paper IA com notícias, memória e cenário BTC/BRL de R$ 1.500: [contrato do ex
 Fontes públicas de Bitcoin e cripto, seleção e atribuição: [cobertura do escritório](docs/quant/CRYPTO-NEWS.md).
 
 Novo incremento: [SMA e bandas para Nova/Lyra, citações técnicas e teto autorizado de US$ 10/dia UTC](docs/quant/TECHNICAL-SNAPSHOT.md). O prazo e a abertura do teste de 24h permanecem preservados.
+
+Novo incremento: [critérios claros de compra, venda e espera para Nova/Lyra, com notícias, memória e revisão de risco](docs/quant/TRADING-CRITERIA.md). O protocolo é versionado por reunião, com gatilhos verificáveis e sem dependência universal do Fed. Prazo, saldo e teto de US$ 10/dia UTC preservados.

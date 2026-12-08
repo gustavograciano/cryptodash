@@ -30,6 +30,11 @@ public static class AiPaperDecisionPolicy
         if (!Enabled(context)) return proposal is null;
         if (agent != "aegis" && !(agent == "orion" && recipient == "bolt")) return proposal is null;
         if (proposal is null || proposal.Action is not ("HOLD" or "BUY" or "SELL") || proposal.RiskStance is not ("Veto" or "AllowPaperExperiment")) return false;
+        if (OfficeTradingCriteria.Read(context) is not null) {
+            if (analysis?.Assessment is not { } review || !OfficeTradingCriteria.Valid(analysis, context)) return false;
+            if (agent == "aegis") return proposal.Action == "HOLD" && proposal.RiskStance == (review.ReasonCode == "RiskAllowed" ? "AllowPaperExperiment" : "Veto");
+            if (proposal.Action != review.Action) return false;
+        }
         if (agent == "aegis") return proposal.Action == "HOLD";
         if (proposal.Action == "HOLD") return true;
         if (analysis is null || analysis.Direction != (proposal.Action == "BUY" ? "Up" : "Down") || proposal.EvidenceIds.Length is < 1 or > 3 || proposal.MemoryIds.Length is < 1 or > 3) return false;
@@ -41,8 +46,10 @@ public static class AiPaperDecisionPolicy
         if (run.CompletedAt is not { } completed || now - completed is < 0 or > 180000 || now - run.CreatedAt > 600000) return ("HOLD", "Proposta vencida; sem reexecução retrospectiva.");
         var turns = OfficeAgentService.Turns(run);
         var final = turns.LastOrDefault(t => t.AgentId == "orion" && t.RecipientId == "bolt" && t.Source == "Anthropic");
-        if (final?.PaperProposal is not { } p || !Valid(p, run.ContextJson, final.Analysis, "orion", "bolt")) return ("HOLD", "Proposta ou vínculo com notícia e memória inválido.");
-        var scopedContext = OfficeLearningPolicy.Context(OfficeSpecialists.ForCall(run.ContextJson, "orion", false, completed), "orion");
+        if (final?.PaperProposal is not { } p) return ("HOLD", "Proposta ausente.");
+        var scopedContext = OfficeAgentService.CallContext(run.ContextJson, "orion", "bolt", false, completed,
+            turns.Where(t => t.Sequence < final.Sequence).ToArray());
+        if (!Valid(p, scopedContext, final.Analysis, "orion", "bolt")) return ("HOLD", "Proposta ou vínculo com notícia e memória inválido.");
         if (!OfficeLearningPolicy.Valid(final.Analysis, scopedContext)) return ("HOLD", "Análise final sem vínculo verificável com as fontes e a memória.");
         if (p.Action == "HOLD") return ("HOLD", final.Analysis?.Hypothesis ?? "Analista decidiu aguardar.");
         if (turns.LastOrDefault(t => t.AgentId == "aegis" && t.Source == "Anthropic")?.PaperProposal?.RiskStance != "AllowPaperExperiment") return ("HOLD", "Revisor de risco vetou o experimento nesta reunião.");

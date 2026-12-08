@@ -49,3 +49,5 @@ Cobertura pública ampliada, roteamento e limites de contexto: [Bitcoin e cripto
 ## Indicadores e novo teto autorizado
 
 Nova recebe SMA 5/20 e Lyra o envelope percentual de ±1%, calculados de candles horários já fechados com os parâmetros preservados. Notícias e memória continuam exigidas; indicadores não criam ordens por si. O teto autorizado passou para US$ 10/dia UTC, sem zerar consumo ou reservas. [Contrato do snapshot técnico](TECHNICAL-SNAPSHOT.md).
+
+Novo incremento: [critérios claros de compra, venda e espera para Nova/Lyra, com notícias, memória e revisão de risco](TRADING-CRITERIA.md). O protocolo é versionado por reunião, com gatilhos verificáveis e sem dependência universal do Fed. Prazo, saldo e teto de US$ 10/dia UTC preservados.

@@ -33,6 +33,8 @@ public sealed class OfficeAgentModel(HttpClient http, OfficeAgentOptions options
         if (AiPaperDecisionPolicy.Enabled(context)) system += " MANDATO EXPLÍCITO PAPER: política experimental news-memory-paper-v1, separada das duas regras reprovadas. Só nesta carteira, Orion final deve escolher paper_proposal.action HOLD, BUY ou SELL. Não há ferramenta de dinheiro real. O backend pode recusar qualquer proposta. " +
             "Aegis deve emitir action HOLD e risk_stance Veto ou AllowPaperExperiment conforme notícias, incertezas e risco; permitir não relaxa limites. Orion final usa risk_stance Veto, e escolhe HOLD se não houver justificativa direcional pertinente com notícia citada e memory_ids de casos próprios anteriores. " +
             "BUY exige analysis.direction Up; SELL exige Down. paper_proposal.evidence_ids e memory_ids devem estar citados na sua própria analysis. Memória Pending não comprova acerto; descreva suas limitações. Não opere só para produzir atividade. As recomendações padronizadas continuam consultivas; paper_proposal é a proposta experimental separada. Fatos operacionais atuais vêm EXCLUSIVAMENTE do snapshot atual: feed.State, strategyDesks e wallet. Memórias são relatos históricos não verificados; não copie suas descrições de estado como atuais. Não invente quantidade de carteiras, estado do feed ou indicadores na analysis. Não trate indicadores observados como autorização, acerto de previsão ou promoção das estratégias clássicas. Bitcoin Core Ready com zero itens significa consulta sem itens na janela, não falha do feed.";
+        var criteria = OfficeTradingCriteria.Read(context);
+        if (criteria is not null) system += " NOVO CONTRATO DE CRITÉRIOS: não herde dependência do Fed das memórias antigas. As regras atuais de compra, venda e espera estão em tradeCriteria. Nova interpreta cruzamentos novos; Lyra interpreta extremos das bandas. NewsEffect Supports ou Neutral é compatível com um gatilho técnico; notícia neutra não obriga esperar. Conflicts exige contradição concreta sobre BTC citada, nunca ausência de pronunciamento do Fed. MemoryEffect Considered exige citar um caso próprio disponível; Pending pode ser considerado com incerteza e não é um veto. AdverseReviewed só é permitido para um caso citado cujo resultado revisado foi incompatível. Se não há gatilho, use NoTechnicalTrigger; se faltam dados, use o código disponível. Explique o motivo efetivo e a condição de confirmação ou invalidação da sua função. Não copie alertas macroeconômicos antigos como requisito atual. Zero publicações Bitcoin Core não é falha de fonte. Use uma única notícia e um único caso próprio quando houver referências disponíveis. Para Aegis, RiskAllowed exige risk_stance AllowPaperExperiment; os demais códigos exigem Veto. Orion final segue o gatilho elegível de Nova ou Lyra; um parecer HOLD da outra função não impede seguir o elegível. Propostas opostas na mesma carteira exigem ConflictingSetups. Não invente um novo motivo de espera fora do contrato. Em HOLD use direction Uncertain; BUY Up; SELL Down. A hipótese e a incerteza devem explicar esses critérios locais, sem aguardar o Fed como condição genérica.";
         var technical = OfficeTechnicals.Read(context);
         if (technical is not null) system += " technical é evidência calculada pelo backend sobre candles BTCBRL de uma hora já fechados. Use somente State Ready; caso contrário declare a lacuna. Nunca recalcule com preço em formação ou use valores históricos como atuais. Sma.Relation compara as médias atuais; Sma.Cross compara com a janela anterior, portanto Above não significa CrossedAbove. Bands é envelope percentual em torno da SMA lenta, não Bollinger. Position compara o fechamento, não a cotação intrabar. Cite o Id de Sma ou Bands em analysis.technical_ids somente quando usar essa evidência. Nova deve citar Sma; Lyra deve citar Bands quando disponíveis. Combine os indicadores com pertinência das notícias e memória; divergência não exige consenso nem força operação. Não espere pronunciamento do Fed por regra fixa: explique o que sustenta ou invalida sua hipótese dentro da sua especialidade. Indicador isolado não substitui notícia, memória própria, Aegis ou limites para BUY/SELL.";
         else if (AiPaperDecisionPolicy.Enabled(context)) system += " Este contexto não fornece indicadores técnicos utilizáveis para sua função. Não afirme cruzamentos de médias, banda acionada ou estado de sinal de outra estratégia.";
@@ -88,6 +90,7 @@ public sealed class OfficeAgentModel(HttpClient http, OfficeAgentOptions options
             var quotes = contextDocument.RootElement.TryGetProperty("knowledge", out var news) && news.ValueKind == JsonValueKind.Object
                 ? news.GetProperty("Items").EnumerateArray().Where(x => x.GetProperty("Title").GetString() is { Length: >= 12 and <= 180 })
                     .Select(x => (Id: x.GetProperty("Id").GetString()!, Quote: x.GetProperty("Title").GetString()!)).ToArray() : [];
+            if (criteria is not null) quotes = quotes.Where(q => criteria.NewsIds.Contains(q.Id)).ToArray();
             var citationSchema = tool["input_schema"]!["properties"]!["analysis"]!["properties"]!["evidence"]!;
             if (quotes.Length == 0) citationSchema["maxItems"] = 0;
             else {
@@ -102,6 +105,25 @@ public sealed class OfficeAgentModel(HttpClient http, OfficeAgentOptions options
                     : JsonSerializer.SerializeToNode(new { type = "array", minItems = agentId is "nova" or "lyra" ? 1 : 0, maxItems = 2,
                         uniqueItems = true, items = new { type = "string", @enum = technicalRefs } });
                 schema["required"]!.AsArray().Add("technical_ids");
+            }
+            if (criteria is not null) {
+                var schema = tool["input_schema"]!["properties"]!["analysis"]!;
+                schema["properties"]!["hypothesis"]!["maxLength"] = 280;
+                schema["properties"]!["uncertainty"]!["maxLength"] = 180;
+                schema["properties"]!["next_lesson"]!["maxLength"] = 180;
+                citationSchema["minItems"] = criteria.NewsIds.Length > 0 ? 1 : 0;
+                schema["properties"]!["memory_ids"] = criteria.MemoryIds.Length == 0
+                    ? JsonNode.Parse("{\"type\":\"array\",\"maxItems\":0,\"items\":{\"type\":\"string\"}}")
+                    : JsonSerializer.SerializeToNode(new { type = "array", minItems = 1, maxItems = 1, uniqueItems = true, items = new { type = "string", @enum = criteria.MemoryIds } });
+                if (technical is not null && technical.State == "Ready") schema["properties"]!["technical_ids"]!["minItems"] = 1;
+                var actions = criteria.Role == "aegis" || criteria.CandidateAction == "HOLD" ? new[] { "HOLD" } : new[] { "HOLD", criteria.CandidateAction };
+                schema["properties"]!["assessment"] = JsonSerializer.SerializeToNode(new { type = "object", properties = new {
+                    action = new { type = "string", @enum = actions },
+                    news_effect = new { type = "string", @enum = criteria.NewsIds.Length == 0 ? new[] { "Unavailable" } : new[] { "Supports", "Neutral", "Conflicts" } },
+                    memory_effect = new { type = "string", @enum = criteria.MemoryIds.Length == 0 ? new[] { "Unavailable" } : criteria.AdverseMemoryIds.Length == 0 ? new[] { "Considered" } : new[] { "Considered", "AdverseReviewed" } },
+                    reason_code = new { type = "string", @enum = criteria.AllowedReasons }
+                }, required = new[] { "action", "news_effect", "memory_effect", "reason_code" }, additionalProperties = false });
+                schema["required"]!.AsArray().Add("assessment");
             }
             system += " Para evidence.quote, selecione literalmente um dos títulos oferecidos no enum e o evidence_id correspondente. Não parafraseie, traduza, complete ou acrescente pontuação ao trecho citado. A hipótese, a incerteza e a lição continuam sendo sua própria análise, nunca uma seleção de respostas prontas.";
         }
