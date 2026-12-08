@@ -1,0 +1,19 @@
+{
+  "already_seen_development": true,
+  "files": {
+    "btc-weekly-momentum/PROTOCOL.md": "41dcda21b7fdf33aefe1404932861a7c26b34312a24e6a62bf8bab59cb5c21c2",
+    "btc-weekly-momentum/policy.json": "ebf92d6831393d1e978803ba94ab1cc8fd5d80834cd700744690140bfcd4e0df",
+    "btc-weekly-momentum/requirements.txt": "ea479eeb765bfa5082457510396c573db381f6916021493898629c74c4bb1e28",
+    "btc-weekly-momentum/scripts/experiment.py": "2aec1534f9e02a85becbe4e84f491c34385c28ae0bb4c33ad0be9dffef08e7fb",
+    "btc-weekly-momentum/scripts/freeze_protocol.py": "9c97930d4ccacd59345c30f577f4d150370554e142f7c98998bc2be1de4c04dd",
+    "btc-weekly-momentum/scripts/run_experiment.py": "3496c6d33b17964b20517f217d7a87eb6c9d91c1ae73abc94d6ceceb26563d0f",
+    "btc-weekly-momentum/scripts/weekly_verify.py": "81ae52d06bab64f3d30de1c7f52bbd424966807dce6e1df292e22cad98411744",
+    "btc-weekly-momentum/tests/test_weekly.py": "6caddd9587c8a2fb7e469458fef076ba3216d8fb342f82964e07ee1e98b1fab0",
+    "strategy-study/freeze.json": "7186003fbbce6c57144acf569b677dea0a2e438c45f712b606be5f6b6a82a709",
+    "strategy-study/results/dev-v2/families-returns.jsonl.gz": "a20cd58cc4322fdd1d03a3730dd83297f43b11075bccd575ca7a99648facc780",
+    "strategy-study/results/dev-v2/guide-returns.jsonl.gz": "8a55f730d06a1f14091fd249a36d41f1fa1263083c9eb3960af8b6482b2d7737",
+    "strategy-study/results/dev-v2/trial-registry.json": "ff3b363f3e5d892b8bab68447f8271c414f65f1856a9e2524da7a5a862c0c9d8"
+  },
+  "holdout_allowed": false,
+  "protocol": "btc-weekly-momentum60-v1"
+}
