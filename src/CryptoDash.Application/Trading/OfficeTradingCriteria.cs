@@ -10,6 +10,7 @@ public record OfficeTradeSetup(string AgentId, string CandidateAction, string Re
 public record OfficeCriterionContext(string Role, string CandidateAction, string? BaseReason, string[] NewsIds,
     string[] MemoryIds, string[] AdverseMemoryIds, string[] AllowedReasons, IReadOnlyList<OfficeTradeSetup> Setups);
 public record OfficeCriterionUse(string AgentId, OfficeCriterionAssessment Assessment);
+public record OfficeCriterionOutcome(string Action, string Direction, string NewsEffect, string MemoryEffect, string ReasonCode);
 
 // Versioned engineering hypotheses for the paper experiment, not validated financial strategies.
 public static class OfficeTradingCriteria
@@ -80,15 +81,25 @@ public static class OfficeTradingCriteria
         if (c.MemoryIds.Length == 0 ? a.MemoryEffect != "Unavailable" || analysis.MemoryIds.Length != 0
             : a.MemoryEffect == "Unavailable" || analysis.MemoryIds.Length == 0 || analysis.MemoryIds.Any(id => !c.MemoryIds.Contains(id))) return false;
         if (a.MemoryEffect == "AdverseReviewed" && !analysis.MemoryIds.Any(c.AdverseMemoryIds.Contains)) return false;
-        var reason = c.BaseReason ?? (a.NewsEffect == "Conflicts" ? "NewsConflict" : a.MemoryEffect == "AdverseReviewed" ? "AdverseReviewedMemory" : c.Role == "aegis" ? "RiskAllowed" : "CriteriaMet");
-        var action = reason == "CriteriaMet" ? c.CandidateAction : "HOLD";
-        if (a.ReasonCode != reason || a.Action != action || analysis.Direction != (action == "BUY" ? "Up" : action == "SELL" ? "Down" : "Uncertain")) return false;
+        var outcome = Outcome(c, a.NewsEffect, a.MemoryEffect);
+        var reason = outcome.ReasonCode;
+        if (a.ReasonCode != reason || a.Action != outcome.Action || analysis.Direction != outcome.Direction) return false;
         if (OfficeTechnicals.Read(context)?.State == "Ready" && (analysis.TechnicalIds?.Length ?? 0) == 0) return false;
         // Missing Fed statements are not contradictory evidence about Bitcoin.
         if (reason == "NewsConflict" && Regex.IsMatch(analysis.Hypothesis + " " + analysis.Uncertainty,
             @"\b(?:aguardar|esperar|faltam?|aus[eê]ncia|enquanto)\b.{0,70}\b(?:Fed|juros)\b|\bFed\b.{0,35}n[aã]o.{0,30}pronunci",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)) return false;
         return true;
+    }
+    private static OfficeCriterionOutcome Outcome(OfficeCriterionContext c, string news, string memory) {
+        var reason = c.BaseReason ?? (news == "Conflicts" ? "NewsConflict" : memory == "AdverseReviewed" ? "AdverseReviewedMemory" : c.Role == "aegis" ? "RiskAllowed" : "CriteriaMet");
+        var action = reason == "CriteriaMet" ? c.CandidateAction : "HOLD";
+        return new(action, action == "BUY" ? "Up" : action == "SELL" ? "Down" : "Uncertain", news, memory, reason);
+    }
+    public static IReadOnlyList<OfficeCriterionOutcome> Outcomes(OfficeCriterionContext c) {
+        var news = c.NewsIds.Length == 0 ? new[] { "Unavailable" } : new[] { "Supports", "Neutral", "Conflicts" };
+        var memory = c.MemoryIds.Length == 0 ? new[] { "Unavailable" } : c.AdverseMemoryIds.Length == 0 ? new[] { "Considered" } : new[] { "Considered", "AdverseReviewed" };
+        return news.SelectMany(n => memory.Select(m => Outcome(c, n, m))).Where(o => c.AllowedReasons.Contains(o.ReasonCode)).ToArray();
     }
     public static bool ValidMessage(OfficeAnalysis? analysis, string reason, string context) => Read(context) is null || analysis?.Assessment?.ReasonCode == reason;
     public static string Reason(string code) => code switch {

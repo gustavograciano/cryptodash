@@ -1,6 +1,7 @@
 namespace CryptoDash.Application.Trading;
 
-public record OfficeAutoEvaluation(string State, string Reason, string Interval, long? CloseTime, long? NextCheckAt = null);
+public record OfficeAutoEvaluation(string State, string Reason, string Interval, long? CloseTime, long? NextCheckAt = null,
+    string? AttemptState = null, Guid? RunId = null);
 
 // Pure admission policy. Runs, including failed ones, are the durable attempt journal.
 public static class OfficeMeetingSchedule
@@ -17,8 +18,11 @@ public static class OfficeMeetingSchedule
             close != now / OfficeTechnicals.Period(technical.Interval) * OfficeTechnicals.Period(technical.Interval) - 1)
             return State("WaitingData", "Aguardando o fechamento mais recente, completo e consecutivo; sem substituir por candles antigos.");
         if (runs.Any(r => r.State is "Queued" or "Running")) return State("InProgress", "Já existe uma reunião em andamento; sem chamadas concorrentes.");
-        if (runs.Any(r => r.Technical is { } t && t.DatasetId == technical.DatasetId && t.LastCloseTime == close && t.ParameterVersion == technical.ParameterVersion))
-            return State("AlreadyEvaluated", "Este fechamento já teve uma tentativa. Notícias, falhas e reinício não repetem a reunião paga.");
+        if (runs.FirstOrDefault(r => r.Technical is { } t && t.DatasetId == technical.DatasetId && t.LastCloseTime == close && t.ParameterVersion == technical.ParameterVersion) is { } attempted)
+            return State("AlreadyEvaluated", attempted.State == "Completed"
+                ? "Este fechamento já teve uma tentativa. Notícias e reinício não repetem a reunião paga."
+                : "A tentativa deste fechamento não concluiu uma decisão validada. Não será repetida no mesmo candle; consulte o parecer recusado ou o bloqueio na reunião.")
+                with { AttemptState = attempted.State, RunId = attempted.Id };
         if (!OfficeTradingCriteria.Setups(technical).Any(s => s.CandidateAction is "BUY" or "SELL"))
             return State("NoTrigger", "Sem gatilho de compra ou venda neste fechamento; monitoramento continua sem consumir IA.");
         var last = runs.Count == 0 ? (long?)null : runs.Max(r => r.CreatedAt);

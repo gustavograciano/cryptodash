@@ -36,6 +36,7 @@ public sealed class OfficeAgentModel(HttpClient http, OfficeAgentOptions options
         var criteria = OfficeTradingCriteria.Read(context);
         if (criteria is not null) system += " NOVO CONTRATO DE CRITÉRIOS: não herde dependência do Fed das memórias antigas. As regras atuais de compra, venda e espera estão em tradeCriteria. Nova interpreta cruzamentos novos; Lyra interpreta extremos das bandas. NewsEffect Supports ou Neutral é compatível com um gatilho técnico; notícia neutra não obriga esperar. Conflicts exige contradição concreta sobre BTC citada, nunca ausência de pronunciamento do Fed. MemoryEffect Considered exige citar um caso próprio disponível; Pending pode ser considerado com incerteza e não é um veto. AdverseReviewed só é permitido para um caso citado cujo resultado revisado foi incompatível. Se não há gatilho, use NoTechnicalTrigger; se faltam dados, use o código disponível. Explique o motivo efetivo e a condição de confirmação ou invalidação da sua função. Não copie alertas macroeconômicos antigos como requisito atual. Zero publicações Bitcoin Core não é falha de fonte. Use uma única notícia e um único caso próprio quando houver referências disponíveis. Para Aegis, RiskAllowed exige risk_stance AllowPaperExperiment; os demais códigos exigem Veto. Orion final segue o gatilho elegível de Nova ou Lyra; um parecer HOLD da outra função não impede seguir o elegível. Propostas opostas na mesma carteira exigem ConflictingSetups. Não invente um novo motivo de espera fora do contrato. Em HOLD use direction Uncertain; BUY Up; SELL Down. A hipótese e a incerteza devem explicar esses critérios locais, sem aguardar o Fed como condição genérica.";
         var technical = OfficeTechnicals.Read(context);
+        if (criteria is not null) system += " INVARIANTE OBRIGATÓRIO: escolha UMA combinação completa do oneOf de register_message, sem misturar campos de combinações diferentes. CriteriaMet exige action igual a tradeCriteria.CandidateAction e direction correspondente (BUY=Up; SELL=Down). HOLD com CriteriaMet é inválido. Neutral + Considered não é motivo para HOLD quando o gatilho está elegível; escreva a incerteza no texto sem contradizer a ação estruturada. Um veto deve usar uma combinação permitida de NewsConflict ou AdverseReviewedMemory e sua evidência real, sem inventar conflito para evitar o gatilho. Para Aegis, RiskAllowed continua action HOLD com risk_stance AllowPaperExperiment. stance e recommendation_code são fala consultiva, não substituem assessment ou paper_proposal.";
         if (technical is not null) system += " technical é evidência calculada pelo backend sobre candles BTCBRL já fechados no período indicado em technical.Interval (1h ou 15m). Use somente State Ready; caso contrário declare a lacuna. Nunca recalcule com preço em formação ou use valores históricos como atuais. Sma.Relation compara as médias atuais; Sma.Cross compara com a janela anterior, portanto Above não significa CrossedAbove. Bands é envelope percentual em torno da SMA lenta, não Bollinger. Position compara o fechamento, não a cotação intrabar. Cite o Id de Sma ou Bands em analysis.technical_ids somente quando usar essa evidência. Nova deve citar Sma; Lyra deve citar Bands quando disponíveis. Combine os indicadores com pertinência das notícias e memória; divergência não exige consenso nem força operação. Não espere pronunciamento do Fed por regra fixa: explique o que sustenta ou invalida sua hipótese dentro da sua especialidade. Indicador isolado não substitui notícia, memória própria, Aegis ou limites para BUY/SELL.";
         else if (AiPaperDecisionPolicy.Enabled(context)) system += " Este contexto não fornece indicadores técnicos utilizáveis para sua função. Não afirme cruzamentos de médias, banda acionada ou estado de sinal de outra estratégia.";
         if (structured) system += " Neste protocolo, register_message NÃO aceita texto livre. Escolha recommendation_code dentre os códigos permitidos pela sua função; o backend exibirá a recomendação correspondente. Não acrescente fatos, explicações ou campos de texto. Os fatos são mostrados separadamente pelo sistema.";
@@ -134,6 +135,26 @@ public sealed class OfficeAgentModel(HttpClient http, OfficeAgentOptions options
                 {"type":"object","properties":{"action":{"type":"string","enum":["HOLD","BUY","SELL"]},"evidence_ids":{"type":"array","maxItems":3,"items":{"type":"string"}},"memory_ids":{"type":"array","maxItems":3,"items":{"type":"string"}},"risk_stance":{"type":"string","enum":["Veto","AllowPaperExperiment"]}},"required":["action","evidence_ids","memory_ids","risk_stance"],"additionalProperties":false}
                 """);
             tool["input_schema"]!["required"]!.AsArray().Add("paper_proposal"); toolDefinitions[0] = tool;
+        }
+        if (criteria is not null && learns) {
+            var tool = JsonSerializer.SerializeToNode(toolDefinitions[0])!.AsObject();
+            // Couple fields instead of offering independent enums that suggest invalid HOLD/CriteriaMet combinations.
+            // This is schema guidance, not a replacement for the backend validator; no output is normalized into a trade.
+            tool["input_schema"]!["oneOf"] = new JsonArray(OfficeTradingCriteria.Outcomes(criteria).Select(o => {
+                var branch = JsonSerializer.SerializeToNode(new { properties = new {
+                    reason_code = new { @const = o.ReasonCode },
+                    analysis = new { properties = new { direction = new { @const = o.Direction }, assessment = new { properties = new {
+                        action = new { @const = o.Action }, news_effect = new { @const = o.NewsEffect },
+                        memory_effect = new { @const = o.MemoryEffect }, reason_code = new { @const = o.ReasonCode }
+                    } } } }
+                } })!.AsObject();
+                if (paperProposal) branch["properties"]!["paper_proposal"] = JsonSerializer.SerializeToNode(new { properties = new {
+                    action = new { @const = agentId == "aegis" ? "HOLD" : o.Action },
+                    risk_stance = new { @const = agentId == "aegis" && o.ReasonCode == "RiskAllowed" ? "AllowPaperExperiment" : "Veto" }
+                } });
+                return (JsonNode)branch;
+            }).ToArray());
+            toolDefinitions[0] = tool;
         }
         if (targets.Length > 0) toolDefinitions.Add(new { name = "consult_specialist", description = "Solicita uma verificação padronizada ao especialista permitido. A resposta será fornecida antes do seu parecer final; não cria ordens.",
             input_schema = new { type = "object", properties = new { target = new { type = "string", @enum = targets } }, required = new[] { "target" }, additionalProperties = false } });

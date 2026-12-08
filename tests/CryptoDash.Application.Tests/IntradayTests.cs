@@ -40,6 +40,7 @@ public sealed class IntradayTests
     public void Every_recorded_attempt_suppresses_same_bar_after_restart_even_if_news_or_values_change(string state) {
         var t = Technical(); var persisted = Run(t, state);
         Assert.Equal("AlreadyEvaluated", Schedule(t, [persisted]).State);
+        Assert.Equal(state, Schedule(t, [persisted]).AttemptState); Assert.Equal(persisted.Id, Schedule(t, [persisted]).RunId);
         var revised = t with { Id = "revised-data-hash" };
         Assert.Equal(OfficeMeetingSchedule.BarKey(t), OfficeMeetingSchedule.BarKey(revised));
         Assert.Equal("AlreadyEvaluated", Schedule(revised, [persisted]).State);

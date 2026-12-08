@@ -172,4 +172,30 @@ public sealed class OfficeTradingCriteriaTests
         Assert.Contains("CriteriaMet", properties.GetProperty("assessment").GetProperty("properties").GetProperty("reason_code").GetProperty("enum").EnumerateArray().Select(x => x.GetString()));
         Assert.Equal(1024, json.RootElement.GetProperty("max_tokens").GetInt32());
     }
+    [Theory] [InlineData("nova")] [InlineData("lyra")] [InlineData("aegis")] [InlineData("orion")]
+    public async Task Provider_schema_couples_action_direction_effects_reason_and_proposal_without_converting_a_hold_into_a_trade(string agent) {
+        var peers = new[] { Peer(0,"nova","BUY","CriteriaMet"), Peer(1,"lyra","BUY","CriteriaMet"), Risk(2) };
+        var context = Scope(Context(Technical(close:9)),agent,peers); var capture=new Capture();
+        await new OfficeAgentModel(new(capture),new(){ApiKey="isolated-fixture"}).CompleteAsync(agent,"fixture",agent=="orion"?"bolt":"orion",context,[],default);
+        using var json=JsonDocument.Parse(capture.Body);
+        var branches=json.RootElement.GetProperty("tools")[0].GetProperty("input_schema").GetProperty("oneOf").EnumerateArray().ToArray();
+        Assert.NotEmpty(branches);
+        foreach(var branch in branches) {
+            var properties=branch.GetProperty("properties");var analysis=properties.GetProperty("analysis").GetProperty("properties");
+            var assessment=analysis.GetProperty("assessment").GetProperty("properties");
+            var action=assessment.GetProperty("action").GetProperty("const").GetString();
+            var reason=assessment.GetProperty("reason_code").GetProperty("const").GetString();
+            Assert.Equal(reason,properties.GetProperty("reason_code").GetProperty("const").GetString());
+            Assert.Equal(action=="BUY"?"Up":action=="SELL"?"Down":"Uncertain",analysis.GetProperty("direction").GetProperty("const").GetString());
+            Assert.False(action=="HOLD" && reason=="CriteriaMet");
+            if(agent is "aegis" or "orion") {
+                var proposal=properties.GetProperty("paper_proposal").GetProperty("properties");
+                Assert.Equal(action,proposal.GetProperty("action").GetProperty("const").GetString());
+                Assert.Equal(agent=="aegis" && reason=="RiskAllowed"?"AllowPaperExperiment":"Veto",proposal.GetProperty("risk_stance").GetProperty("const").GetString());
+            }
+        }
+        // Real observed failure: neutral news + considered memory + CriteriaMet cannot coexist with HOLD.
+        var rejected=Analysis(agent,"HOLD","CriteriaMet");
+        Assert.False(OfficeTradingCriteria.Valid(rejected,context));
+    }
 }
