@@ -18,13 +18,14 @@ public class SharedOfficeBudgetTests
         public void Dispose(){if(File.Exists(Path))File.Delete(Path);}
     }
     static OfficeAgentCall Call(Guid? id=null) => new(){Id=id??Guid.NewGuid(),UserId=1,RunId=Guid.NewGuid(),DayUtc=OfficeAgentPolicy.Day(Now),CreatedAt=Now,ReservedMicros=OfficeAgentPolicy.MaxCallMicros};
-    [Fact] public async Task Frozen_and_sidecar_instances_contend_for_the_same_ten_dollar_cap() {
+    [Fact] public async Task Frozen_and_two_distinct_sidecar_instances_contend_for_the_same_ten_dollar_cap() {
         using var source=new Source();await source.Seed(8000000);var oldRun=new OfficeAgentRun{UserId=1,Fingerprint="frozen-run",CreatedAt=Now};
         await using(var db=source.Db()){db.Add(oldRun);await db.SaveChangesAsync();}
         var broker=new SharedOfficeBudget(source.Connection);await broker.BudgetAsync(OfficeAgentPolicy.Day(Now),default);
-        var results=await Task.WhenAll(Enumerable.Range(0,16).Select(i=>Task.Run(async()=>{
-            if(i%2==0){await using var db=source.Db();return await new OfficeAgentStore(db).ReserveAsync(oldRun,i,"orion",Now,10000000,default) is not null;}
-            return await broker.ReserveAsync(Call(),Guid.NewGuid(),10000000,default);
+        var secondBroker=new SharedOfficeBudget(source.Connection);await secondBroker.BudgetAsync(OfficeAgentPolicy.Day(Now),default);
+        var results=await Task.WhenAll(Enumerable.Range(0,18).Select(i=>Task.Run(async()=>{
+            if(i%3==0){await using var db=source.Db();return await new OfficeAgentStore(db).ReserveAsync(oldRun,i,"orion",Now,10000000,default) is not null;}
+            return await (i%3==1 ? broker : secondBroker).ReserveAsync(Call(),Guid.NewGuid(),10000000,default);
         })));
         Assert.Equal(4,results.Count(x=>x));var budget=await broker.BudgetAsync(OfficeAgentPolicy.Day(Now),default);
         Assert.Equal(8000000,budget.SpentMicros);Assert.Equal(4*OfficeAgentPolicy.MaxCallMicros,budget.ReservedMicros);Assert.True(budget.SpentMicros+budget.ReservedMicros<=10000000);

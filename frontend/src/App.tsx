@@ -17,6 +17,7 @@ export default function App() {
       <Route path="/trading" element={<AuthGuard><TradingPage /></AuthGuard>} />
       <Route path="/trading/lab" element={<AuthGuard><TradingPage view="lab" /></AuthGuard>} />
       <Route path="/trading/performance" element={<AuthGuard><TradingPage view="performance" /></AuthGuard>} />
+      <Route path="/trading/signal-financial" element={<AuthGuard><ParallelPaperPage version="v2" /></AuthGuard>} />
       <Route path="/trading/parallel" element={<AuthGuard><ParallelPaperPage /></AuthGuard>} />
       <Route path="/trading/ai-paper" element={<AuthGuard><AiPaperPage /></AuthGuard>} />
       <Route path="/trading/testnet" element={<AuthGuard><SpotTestnetPage /></AuthGuard>} />

@@ -14,7 +14,22 @@ public sealed class ParallelPaperService(IParallelPaperRepository repository, IP
         var sleeves = new List<ParallelPaperSleeve>();
         foreach (var (agent, wallet) in new[] { ("nova", experiment.NovaWalletId), ("lyra", experiment.LyraWalletId) }) {
             var report = await reports.GetAsync(userId, wallet, ct); var crew = await agents.GetAsync(userId, wallet, ct);
-            sleeves.Add(new(agent, agent == "nova" ? "Nova" : "Lyra", agent == "nova" ? "Tendência · cruzamento SMA 5/20 · 15m" : "Reversão · bandas de ±1% sobre SMA20 · 15m", report, crew.AutoEvaluation));
+            IReadOnlyList<AiPaperFinancialGate>? previews = null;
+            if (experiment.Protocol == SignalFinancialProtocol.Experiment) {
+                var account = await trading.FindWalletAsync(userId, wallet, ct) ?? throw new KeyNotFoundException();
+                var w = account.Wallets.Single(x => x.Id == wallet); var now = clock.GetUtcNow().ToUnixTimeMilliseconds();
+                var slots = await repository.OrderSlotsAsync(userId, OfficeAgentPolicy.Day(now), ct);
+                previews = new[] { "BUY", "SELL" }.Select(action => {
+                    var gate = TradingEngine.PreviewAiPaper(account, w, action, account.Paper?.LastPrice ?? 0, now, report.Wallet.Reconciled);
+                    return report.Freeze?.State != "Frozen" ? gate with { Allowed = false, Code = "RulesChanged", Reason = "Congelamento divergente." } :
+                        now >= experiment.EndsAt ? gate with { Allowed = false, Code = "ExperimentEnded", Reason = "Período encerrado." } :
+                        clock is IPaperClockCalibration { IsSynchronized: false } ? gate with { Allowed = false, Code = "ClockUnsynchronized", Reason = "Relógio do mercado sem sincronização." } :
+                        slots >= ParallelPaperPolicy.MaxIntentsPerDay ? gate with { Allowed = false, Code = "JointIntentLimit", Reason = "Teto conjunto de seis intenções IA atingido; proteções preservadas." } :
+                        account.Paper?.State != "Ready" || report.MarkState != "Live" || account.Paper.LastEventTime is not { } at || now - at is < -5000 or > 15000
+                            ? gate with { Allowed = false, Code = "QuoteStale", Reason = "Cotação ou sessão de execução indisponível; revalidar antes de ordenar." } : gate;
+                }).ToArray();
+            }
+            sleeves.Add(new(agent, agent == "nova" ? "Nova" : "Lyra", agent == "nova" ? "Tendência · cruzamento SMA 5/20 · 15m" : "Reversão · bandas de ±1% sobre SMA20 · 15m", report, crew.AutoEvaluation, previews));
         }
         var b = await budget.BudgetAsync(OfficeAgentPolicy.Day(clock.GetUtcNow().ToUnixTimeMilliseconds()), ct);
         var a = sleeves.Select(x => x.Report.Attribution!).ToArray();
@@ -51,7 +66,7 @@ public sealed class ParallelPaperService(IParallelPaperRepository repository, IP
                 Benchmark = 750, Reason = $"{agent}: parcela virtual R$750 (R$250 BTC + R$500 caixa). Não é transferência nem compra.", RiskReason = "Novo paper prospectivo; teste congelado original preservado." };
             w.PositionDecisionId = seed.Id; w.Decisions.Add(seed); account.Wallets.Add(w);
             var s = new AiPaperScenario { UserId = userId, AccountId = account.Id, WalletId = w.Id, Name = agent == "nova" ? "Nova · R$750" : "Lyra · R$750",
-                IdempotencyKey = ParallelPaperPolicy.Version + ":" + agent, PolicyVersion = AiPaperPolicy.Version, StartedAt = at, EndsAt = anchor.EndsAt,
+                IdempotencyKey = options.Protocol + ":" + agent, PolicyVersion = AiPaperPolicy.Version, StartedAt = at, EndsAt = anchor.EndsAt,
                 LocalDate = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(now, "America/Sao_Paulo").ToString("yyyy-MM-dd"), InitialBtcBrl = 250, InitialCashBrl = 500,
                 SeedPrice = price, SeedQuantity = quantity, SeedQuoteJson = JsonSerializer.Serialize(quote), LastMarkAt = at, LastEquityBrl = 750, LastPriceBrl = price };
             account.AiScenario = s;
@@ -63,7 +78,7 @@ public sealed class ParallelPaperService(IParallelPaperRepository repository, IP
             accounts.Add(account); observations.Add(observation);
         }
         var experiment = new ParallelPaperExperiment { UserId = userId, StartedAt = at, EndsAt = anchor.EndsAt, ParentWalletId = anchor.WalletId,
-            ParentRulesHash = anchor.RulesHash, NovaWalletId = accounts[0].Wallets.Single().Id, LyraWalletId = accounts[1].Wallets.Single().Id };
+            Protocol = options.Protocol, ParentRulesHash = anchor.RulesHash, NovaWalletId = accounts[0].Wallets.Single().Id, LyraWalletId = accounts[1].Wallets.Single().Id };
         await repository.CreateAsync(experiment, accounts, observations, freezes, ct);
         return (await CurrentAsync(userId, ct))!;
     }

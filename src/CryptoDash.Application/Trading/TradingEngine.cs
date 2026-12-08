@@ -209,37 +209,9 @@ public static partial class TradingEngine
 
     private static void AuthorizeEntry(TradingAccount account, TradingWallet w, TradingDecision d, Candle c, TradingParameters p, bool reconciled)
     {
-        var equity = d.Equity;
-        var lossPerUnit = c.Close * (p.StopFraction + 2 * (p.FeeRate + p.SlippageRate));
-        var totalCapital = account.Wallets.Sum(x => x.InitialCash);
-        var totalExposure = account.Wallets.Sum(x => (x.Quantity + x.LockedQuantity) * c.Close + x.LockedCash);
-        var exposureLimit = account.Wallets.Min(x => Parameters(x).MaxExposureFraction);
-        var remainingAccountExposure = Math.Max(0, totalCapital * exposureLimit - totalExposure);
-        var budget = Math.Min(Math.Min(w.InitialCash, equity) * p.MaxExposureFraction, remainingAccountExposure);
-        if (AiPaperPolicy.Is(w)) budget = Math.Min(budget, w.InitialCash * .10m);
-        budget = Math.Min(budget, w.InitialCash * p.MaxTradeLossFraction / lossPerUnit * c.Close);
-        var reserveUnit = c.Close * (1 + p.SlippageRate) * (1 + p.FeeRate) * 1.01m;
-        var qty = Floor(Math.Min(budget / reserveUnit, w.Cash / reserveUnit), p.QuantityStep);
-        d.PlannedLoss = Money(qty * lossPerUnit);
-        var dayStart = c.OpenTime / 86_400_000 * 86_400_000;
-        var dayOrders = account.Environment == "Paper"
-            ? account.Wallets.SelectMany(x => x.Decisions).SelectMany(x => x.Orders).Where(o => o.EligibleOpenTime >= dayStart && o.EligibleOpenTime < dayStart + 86_400_000).ToList()
-            : account.Wallets.SelectMany(x => x.Decisions).Where(x => x.OpenTime >= dayStart).SelectMany(x => x.Orders).ToList();
-        var dayLoss = account.Wallets.Sum(x => x.Decisions.SelectMany(y => y.Orders).SelectMany(y => y.Fills)
-            .Where(f => f.Time >= dayStart && f.RealizedPnl < 0).Sum(f => -f.RealizedPnl));
-        var reservedRisk = account.Wallets.Sum(x => (x.Quantity + x.LockedQuantity) * c.Close * Parameters(x).StopFraction +
-            x.Decisions.SelectMany(y => y.Orders).Where(o => o.Status == "Pending" && o.Side == "BUY").Sum(o => o.ReservedCash * Parameters(x).StopFraction));
-        var dailyLimit = account.Wallets.Min(x => Parameters(x).MaxDailyLossFraction);
-        var maxOrders = account.Wallets.Min(x => Parameters(x).MaxOrdersPerDay);
-        var reason = account.Paused ? "Conta pausada pelo operador." :
-            w.FeedState is not ("Replay" or "Ready") ? w.FeedReason : !reconciled ? "Divergência material no razão da conta." :
-            d.DrawdownPct >= p.MaxDrawdownFraction * 100 ? "Limite de drawdown atingido." :
-            dayOrders.Count >= maxOrders ? "Limite diário de ordens da conta atingido." :
-            dayLoss + reservedRisk + d.PlannedLoss > totalCapital * dailyLimit ? "Limite diário de perda e risco reservado atingido." :
-            totalExposure + qty * c.Close > totalCapital * exposureLimit ? "Limite total de exposição da conta atingido." :
-            qty <= 0 || qty * c.Close < p.MinNotional ? "Saldo ou valor mínimo insuficiente." : "";
-        d.RiskAllowed = reason.Length == 0;
-        d.RiskReason = d.RiskAllowed ? "Limites de perda, exposição, drawdown, ordens, saldo e integridade conferidos." : reason;
+        var gate = EntryGate(account, w, p, d.Equity, d.DrawdownPct, c.Close, c.OpenTime, reconciled);
+        var qty = gate.Quantity; var reserveUnit = gate.ReserveUnit;
+        d.PlannedLoss = gate.PlannedLoss; d.RiskAllowed = gate.Allowed; d.RiskReason = gate.Reason;
         if (!d.RiskAllowed) return;
         var reservation = Money(qty * reserveUnit);
         w.Cash = Money(w.Cash - reservation); w.LockedCash = Money(w.LockedCash + reservation);

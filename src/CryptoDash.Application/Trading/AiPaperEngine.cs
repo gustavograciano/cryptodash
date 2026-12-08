@@ -22,24 +22,17 @@ public static partial class TradingEngine
             DrawdownPct = Money((wallet.HighWater - equity) / wallet.HighWater * 100),
             Signal = action == "BUY" ? "COMPRAR" : action == "SELL" ? "VENDER" : "AGUARDAR",
             Reason = $"{AiPaperPolicy.Version}: {evidenceReason}", RiskReason = "Sem intenção de ordem." };
-        var hasPending = wallet.Decisions.SelectMany(x => x.Orders).Any(o => o.Status == "Pending");
-        var recentTrade = wallet.Decisions.Where(x => x.Orders.Count > 0).Any(x => now - x.CloseTime < 300000);
-        var dayStart = now / 86400000 * 86400000;
-        var orderCount = wallet.Decisions.SelectMany(x => x.Orders).Count(x => x.EligibleOpenTime >= dayStart);
-        var ready = !account.Paused && reconciled && wallet.FeedState == "Ready" && !hasPending && !recentTrade && orderCount < p.MaxOrdersPerDay;
-        if (action != "HOLD" && !ready) d.RiskReason = "Pausa, conciliação, feed, ordem pendente, intervalo mínimo ou teto diário recusou a proposta.";
-        else if (action == "BUY") {
-            var candle = new Candle(PaperData.HourFloor(DateTimeOffset.FromUnixTimeMilliseconds(now)), 0, price, price, price, price, 0);
-            AuthorizeEntry(account, wallet, d, candle, p, reconciled);
-        } else if (action == "SELL") {
-            var quantity = Floor(wallet.Quantity, p.QuantityStep);
-            d.RiskAllowed = quantity > 0 && quantity * price >= p.MinNotional;
-            d.RiskReason = d.RiskAllowed ? "Saída virtual limitada ao BTC livre e aos filtros fixados na ativação." : "BTC negociável insuficiente; possível saldo residual abaixo do lote mínimo.";
-            if (d.RiskAllowed) {
-                d.Orders.Add(new() { DecisionId = d.Id, Side = "SELL", Kind = "AiMarket", Quantity = quantity,
-                    EligibleOpenTime = candleOpen(now), NotBeforeEventTime = now, Reason = d.Reason });
-                wallet.Quantity -= quantity; wallet.LockedQuantity += quantity;
-            }
+        var gate = PreviewAiPaper(account, wallet, action, price, now, reconciled);
+        d.RiskAllowed = gate.Allowed; d.RiskReason = gate.Reason; d.PlannedLoss = gate.PlannedLoss;
+        if (gate.Allowed && action == "BUY") {
+            var reservation = Money(gate.Quantity * gate.ReserveUnit);
+            wallet.Cash = Money(wallet.Cash - reservation); wallet.LockedCash = Money(wallet.LockedCash + reservation);
+            d.Orders.Add(new TradingOrder { DecisionId = d.Id, Quantity = gate.Quantity, ReservedCash = reservation,
+                StopPrice = Floor(price * (1 - p.StopFraction), p.PriceTick), TargetPrice = Floor(price * (1 + p.TargetFraction), p.PriceTick) });
+        } else if (gate.Allowed && action == "SELL") {
+            d.Orders.Add(new() { DecisionId = d.Id, Side = "SELL", Kind = "AiMarket", Quantity = gate.Quantity,
+                EligibleOpenTime = candleOpen(now), NotBeforeEventTime = now, Reason = d.Reason });
+            wallet.Quantity -= gate.Quantity; wallet.LockedQuantity += gate.Quantity;
         }
         foreach (var order in d.Orders) { order.Kind = "AiMarket"; order.NotBeforeEventTime = now; order.EligibleOpenTime = candleOpen(now); }
         wallet.Decisions.Add(d); wallet.UpdatedAt = DateTimeOffset.FromUnixTimeMilliseconds(now);

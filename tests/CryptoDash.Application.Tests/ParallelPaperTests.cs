@@ -16,18 +16,18 @@ public class ParallelPaperTests
     sealed class Parent : IParallelPaperParent { public int Calls; public Task<ParallelPaperAnchor> AnchorAsync(int userId, Guid id, CancellationToken ct) { Calls++;return Task.FromResult(new ParallelPaperAnchor(id,Now+7L*86400000,"original-frozen")); } }
     sealed class NoModel : IOfficeAgentModel { public Task<OfficeAgentCompletion> CompleteAsync(string a,string b,string c,string d,IReadOnlyList<OfficeAgentTurn> e,CancellationToken ct) => throw new InvalidOperationException("Read-only report must not call a model"); }
     sealed class Research : IResearchStudy { public string ReportSha256 => "fixture"; public ResearchReport Report => new("fixture","fixture",DateTimeOffset.UnixEpoch,new("fixture","fixture",0,0,0,"fixture","fixture"),1,false,"fixture",[]); }
-    static ParallelPaperService Service(AppDbContext db, Quote quote, Parent parent) {
+    static ParallelPaperService Service(AppDbContext db, Quote quote, Parent parent, string protocol = ParallelPaperPolicy.Version) {
         var clock=new Clock();var trading=new TradingRepository(db,clock);var paper=new PaperRepository(db,clock);
         var view=new TradingService(trading,new BinanceDatasetSource(),paper,clock,new(){Enabled=true});var repository=new AiPaperRepository(db);
         var profile=new AiPaperFrozenProfile("fixed-fixture");var budget=new OfficeAgentStore(db);var config=new OfficeAgentOptions{OwnerUserId=1,DailyBudgetUsd=10};
         var agents=new OfficeAgentService(budget,new NoModel(),config,view,new Research(),new(clock),mandates:repository,frozenGate:new AiPaperFreezeGate(repository,profile));
         return new(new ParallelPaperRepository(db),parent,trading,quote,new(repository,trading,view,quote,new(){Enabled=true},config,clock,profile),agents,profile,
-            new(){Enabled=true,ParentWalletId=Guid.Parse("00000000-0000-0000-0000-000000000001")},config,budget,clock);
+            new(){Enabled=true,Protocol=protocol,ParentWalletId=Guid.Parse("00000000-0000-0000-0000-000000000001")},config,budget,clock);
     }
     static async Task Seed(TestDb db) {db.Db.Users.Add(new User{Id=1,Email="parallel@fixture",PasswordHash="fixture"});await db.Db.SaveChangesAsync();}
-    [Fact] public async Task Atomic_split_is_750_each_with_same_quote_no_fills_and_idempotent_after_restart() {
+    [Theory] [InlineData(ParallelPaperPolicy.Version)] [InlineData(SignalFinancialProtocol.Experiment)] public async Task Atomic_split_is_750_each_with_same_quote_no_fills_and_idempotent_after_restart(string protocol) {
         using var db=new TestDb();await Seed(db);var quote=new Quote();var parent=new Parent();
-        var r=await Service(db.Db,quote,parent).StartAsync(1,default);Assert.Equal(1500,r.Total.InitialBrl);Assert.Equal(1500,r.Total.EquityBrl);Assert.Equal(0,r.Total.NetBrl);
+        var r=await Service(db.Db,quote,parent,protocol).StartAsync(1,default);Assert.Equal(protocol,r.Experiment.Protocol);Assert.Equal(1500,r.Total.InitialBrl);Assert.Equal(1500,r.Total.EquityBrl);Assert.Equal(0,r.Total.NetBrl);
         Assert.Equal(2,r.Sleeves.Count);Assert.NotEqual(r.Experiment.NovaWalletId,r.Experiment.LyraWalletId);Assert.Equal(1,quote.Calls);
         foreach(var s in r.Sleeves) {
             Assert.Equal(750,s.Report.Wallet.Summary.InitialCash);Assert.Equal(500,s.Report.Wallet.FreeCash);Assert.Equal(.001m,s.Report.Wallet.FreeQuantity);
@@ -35,7 +35,7 @@ public class ParallelPaperTests
             Assert.Empty(s.Report.Wallet.Decisions.SelectMany(d=>d.Orders));
         }
         Assert.NotEqual(r.Sleeves[0].Report.Freeze!.Record.RulesHash,r.Sleeves[1].Report.Freeze!.Record.RulesHash);
-        var again=await Service(db.NewContext(),quote,parent).StartAsync(1,default);
+        var again=await Service(db.NewContext(),quote,parent,protocol).StartAsync(1,default);
         Assert.Equal(r.Experiment.Id,again.Experiment.Id);Assert.Equal(r.Experiment.EndsAt,again.Experiment.EndsAt);Assert.Equal(1,quote.Calls);Assert.Equal(1,parent.Calls);
         Assert.Equal(2,await db.NewContext().Set<AiPaperScenario>().CountAsync());
         await Assert.ThrowsAsync<KeyNotFoundException>(()=>Service(db.NewContext(),quote,parent).CurrentAsync(2,default));

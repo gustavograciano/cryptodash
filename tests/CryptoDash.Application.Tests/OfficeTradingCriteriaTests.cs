@@ -10,15 +10,15 @@ namespace CryptoDash.Application.Tests;
 
 public sealed class OfficeTradingCriteriaTests
 {
-    const long Now = 1796688000000;
-    static readonly Guid Wallet = Guid.Parse("00000000-0000-0000-0000-000000000001");
-    static Guid Case(string agent) => Guid.Parse(agent switch { "nova" => "10000000-0000-0000-0000-000000000001", "lyra" => "20000000-0000-0000-0000-000000000001", "aegis" => "30000000-0000-0000-0000-000000000001", _ => "40000000-0000-0000-0000-000000000001" });
-    static OfficeTechnicalSnapshot Technical(string cross = "CrossedAbove", decimal close = 10) => new(OfficeTechnicals.Version, "fixture", "Ready", "fixture", Now,
+    internal const long Now = 1796688000000;
+    internal static readonly Guid Wallet = Guid.Parse("00000000-0000-0000-0000-000000000001");
+    internal static Guid Case(string agent) => Guid.Parse(agent switch { "nova" => "10000000-0000-0000-0000-000000000001", "lyra" => "20000000-0000-0000-0000-000000000001", "aegis" => "30000000-0000-0000-0000-000000000001", _ => "40000000-0000-0000-0000-000000000001" });
+    internal static OfficeTechnicalSnapshot Technical(string cross = "CrossedAbove", decimal close = 10) => new(OfficeTechnicals.Version, "fixture", "Ready", "fixture", Now,
         AiPaperPolicy.DatasetId, "BTCBRL", "1h", "parameters", 5, 20, Now - 21 * 3600000, Now - 1, 21, close,
         new("fixture/sma", 11, 10, 9, 10, "Above", cross),
         new("fixture/bands", 10, 9, 11, .1m, close < 9 ? "BelowLower" : close == 9 ? "AtLower" : close > 11 ? "AboveUpper" : close == 11 ? "AtUpper" : "Inside", (close / 10 - 1) * 100));
-    static OfficeNewsItem News => new("btc-news", "cointelegraph", "Bitcoin market context from the public feed", "https://cointelegraph.com/news/fixture", Now - 1000, Now, Now + 600000, "Bitcoin context with uncertainty.", "Editorial", ["Bitcoin"]);
-    static string Context(OfficeTechnicalSnapshot? technical = null, bool news = true, bool memories = true) {
+    internal static OfficeNewsItem News => new("btc-news", "cointelegraph", "Bitcoin market context from the public feed", "https://cointelegraph.com/news/fixture", Now - 1000, Now, Now + 600000, "Bitcoin context with uncertainty.", "Editorial", ["Bitcoin"]);
+    internal static string Context(OfficeTechnicalSnapshot? technical = null, bool news = true, bool memories = true) {
         var cases = memories ? new[] { "nova", "lyra", "aegis", "orion" }.Select(agent => new OfficeMemory(Case(agent), Wallet, agent, Now - 1000, "Paper", "BTCBRL", AiPaperPolicy.Version,
             new("Análise anterior com incerteza explicitamente registrada.", "O caso anterior ainda não tem resultado revisado.", "Evitar atribuir causalidade a uma notícia isolada.", "Uncertain", [], []), "Pending", null, null, null, null, "Pending")).ToArray() : [];
         return JsonSerializer.Serialize(new { criteriaProtocol = OfficeTradingCriteria.Version, technicalProtocol = OfficeTechnicals.Version, technical = technical ?? Technical(),
@@ -27,14 +27,14 @@ public sealed class OfficeTradingCriteriaTests
             audit = new { Reconciled = true }, feed = new { State = "Ready" }, memory = cases,
             knowledge = new OfficeKnowledgeSnapshot(true, Now, 120, 600, [], news ? [News] : []), research = Array.Empty<object>() });
     }
-    static string Scope(string context, string agent, IReadOnlyList<OfficeAgentTurn>? turns = null) => OfficeAgentService.CallContext(context, agent, agent == "orion" ? "bolt" : "orion", false, Now, turns ?? []);
-    static OfficeAnalysis Analysis(string agent, string action, string reason, string news = "Neutral", string memory = "Considered") => new(
+    internal static string Scope(string context, string agent, IReadOnlyList<OfficeAgentTurn>? turns = null) => OfficeAgentService.CallContext(context, agent, agent == "orion" ? "bolt" : "orion", false, Now, turns ?? []);
+    internal static OfficeAnalysis Analysis(string agent, string action, string reason, string news = "Neutral", string memory = "Considered") => new(
         "A hipótese segue o critério local e reconhece a incerteza.", "Um fechamento futuro ou notícia contrária pode invalidar a hipótese.", "Reavaliar o próximo fechamento sem presumir causalidade ou acerto.", action == "BUY" ? "Up" : action == "SELL" ? "Down" : "Uncertain",
         news == "Unavailable" ? [] : [new(News.Id, News.Title)], memory == "Unavailable" ? [] : [Case(agent).ToString()],
         [agent == "lyra" ? "fixture/bands" : "fixture/sma"], new(action, news, memory, reason));
-    static OfficeAgentTurn Peer(int sequence, string agent, string action, string reason) => new(sequence, agent, "orion", "Anthropic", "Recorded", OfficeSpecialists.Recommendations["ObserveStrategy"], "Wait", Now,
+    internal static OfficeAgentTurn Peer(int sequence, string agent, string action, string reason) => new(sequence, agent, "orion", "Anthropic", "Recorded", OfficeSpecialists.Recommendations["ObserveStrategy"], "Wait", Now,
         ReasonCode: reason, Analysis: Analysis(agent, action, reason));
-    static OfficeAgentTurn Risk(int sequence, string reason = "RiskAllowed") => new(sequence, "aegis", "orion", "Anthropic", "Recorded", OfficeSpecialists.Recommendations["ReviewLimits"], "Wait", Now,
+    internal static OfficeAgentTurn Risk(int sequence, string reason = "RiskAllowed") => new(sequence, "aegis", "orion", "Anthropic", "Recorded", OfficeSpecialists.Recommendations["ReviewLimits"], "Wait", Now,
         ReasonCode: reason, Analysis: Analysis("aegis", "HOLD", reason), PaperProposal: new("HOLD", [], [], reason == "RiskAllowed" ? "AllowPaperExperiment" : "Veto"));
 
     [Theory] [InlineData("CrossedAbove", "BUY")] [InlineData("CrossedBelow", "SELL")] [InlineData("None", "HOLD")]

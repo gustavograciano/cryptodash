@@ -59,10 +59,15 @@ public sealed class AiPaperApplier(IServiceScopeFactory scopes, AiPaperOptions o
             if (ParallelPaperPolicy.AgentFor(scenario) is not null && await sp.GetRequiredService<IParallelPaperRepository>().OrderSlotsAsync(run.UserId, OfficeAgentPolicy.Day(now), ct) >= ParallelPaperPolicy.MaxIntentsPerDay) {
                 action = "HOLD"; reason = "Teto diário conjunto de seis intenções IA de Nova e Lyra atingido; proteções preservadas.";
             }
-            var d = TradingEngine.RecordAiPaper(account, wallet, run.Id, action, session.LastPrice > 0 ? session.LastPrice : scenario.LastPriceBrl, now, reconciled, reason);
+            var price = session.LastPrice > 0 ? session.LastPrice : scenario.LastPriceBrl;
+            var financial = SignalFinancialProtocol.Enabled(run.ContextJson) ? TradingEngine.PreviewAiPaper(account, wallet, requested, price, now, reconciled) : null;
+            var d = TradingEngine.RecordAiPaper(account, wallet, run.Id, action, price, now, reconciled, reason);
+            var technicalSignal = OfficeTradingCriteria.Setups(OfficeTechnicals.Read(run.ContextJson)).SingleOrDefault(s => s.AgentId == ParallelPaperPolicy.AgentFor(scenario))?.CandidateAction ?? "HOLD";
+            var trace = financial is null ? null : new AiPaperDecisionTrace(SignalFinancialProtocol.Version, technicalSignal, requested,
+                d.Orders.Count > 0 ? requested : "HOLD", reason + " " + d.RiskReason, financial, d.Orders.Count > 0);
             var intent = new AiPaperIntent { Id = run.Id, UserId = run.UserId, WalletId = wallet.Id, CreatedAt = now, RequestedAction = requested,
                 State = d.Orders.Count > 0 ? "PendingExecution" : requested == "HOLD" ? "Hold" : "Rejected", Reason = reason + " " + d.RiskReason,
-                DecisionId = d.Id, EvidenceJson = JsonSerializer.Serialize(new { run.Id, run.CorrelationId, Proposal = OfficeAgentService.Turns(run).LastOrDefault(t => t.AgentId == "orion" && t.RecipientId == "bolt" && t.Source == "Anthropic")?.PaperProposal }) };
+                DecisionId = d.Id, EvidenceJson = JsonSerializer.Serialize(new { run.Id, run.CorrelationId, Trace = trace, Proposal = OfficeAgentService.Turns(run).LastOrDefault(t => t.AgentId == "orion" && t.RecipientId == "bolt" && t.Source == "Anthropic")?.PaperProposal }) };
             try { await repo.CommitAsync(intent, account, ct); }
             catch (TradingConflictException) { /* Fresh read on the next cycle; unique run key and account CAS prevent duplicate effects. */ }
         }

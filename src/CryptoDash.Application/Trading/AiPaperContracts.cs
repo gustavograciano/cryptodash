@@ -29,6 +29,8 @@ public interface IOfficeIntradayFeed { Task<DatasetDto> GetAsync(CancellationTok
 public record AiPaperQuote(decimal Bid, decimal Ask, decimal QuantityStep, decimal PriceTick, decimal MinNotional, long ObservedAt, string Source);
 public interface IAiPaperQuoteFeed { Task<AiPaperQuote> QuoteAsync(CancellationToken ct); }
 public record AiPaperProposal(string Action, string[] EvidenceIds, string[] MemoryIds, string RiskStance = "Veto");
+public record AiPaperDecisionTrace(string Protocol, string TechnicalSignal, string StrategyAction, string ApplicationAction,
+    string ApplicationReason, AiPaperFinancialGate FinancialGate, bool OrderCreated);
 public record CreateAiPaperRequest(string Name = "Teste R$ 1.500", string IdempotencyKey = "brl-1500-v1");
 public interface IAiPaperRepository
 {
