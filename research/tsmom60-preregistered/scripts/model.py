@@ -123,4 +123,5 @@ def verdict(strategy,hold):
     a,b=metrics(strategy),metrics(hold)
     probability=psr(strategy.returns,b['daily_sharpe'])
     gates={'C1':a['return']>0,'C2':a['sharpe']>=b['sharpe'],'C3':abs(a['max_drawdown'])<abs(b['max_drawdown']),'C4':probability>=.95}
-    return {'verdict':'APROVADA' if all(gates.values()) else 'REPROVADA','gates':gates,'PSR_vs_fixed_hold':probability,'strategy':a,'hold':b}
+    return {'verdict':'APROVADA' if all(gates.values()) else 'REPROVADA','gates':gates,'PSR_vs_fixed_hold':probability,
+        'PSR_vs_zero_informative_only':psr(strategy.returns,0),'strategy':a,'hold':b}

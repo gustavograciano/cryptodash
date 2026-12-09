@@ -37,8 +37,9 @@ def main():
     args.output.mkdir(parents=True,exist_ok=True)
     claim=Path.home()/'backup-config-local/cryptodash-research/holdout-2025-2026-OPENED-ONCE.json'
     claim.parent.mkdir(parents=True,exist_ok=True)
+    started_at=datetime.datetime.now(datetime.timezone.utc).isoformat()
     with claim.open('x',encoding='utf-8') as f:
-        json.dump({'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'protocol':freeze['protocol'],'state':'Started'},f)
+        json.dump({'utc':started_at,'protocol':freeze['protocol'],'code_commit':freeze['code_commit'],'output':str(args.output.resolve()),'state':'Started'},f)
         f.flush();import os;os.fsync(f.fileno())
     # Single fixed asset. Never glob, enumerate or read any other sealed asset.
     path=args.sealed_root/'data/BTCUSDT_1d.csv.gz'
@@ -65,7 +66,12 @@ def main():
         raise
     finally:
         result.update({'verdict':state,'real_money_enabled':False,'protocol_sha256':freeze['protocol']['sha256'],'code_commit':freeze['code_commit']})
+        result.update({'started_at_utc':started_at,'completed_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            'holdout_sha256_expected':EXPECTED,'development_data':freeze['development_data'],'trials':freeze['trials'],
+            'environment':freeze['environment'],'opening_authorization_sha256':sha(args.approval)})
         report=args.output/'official-result.json';report.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n',encoding='utf-8')
         (args.output/'official-result.sha256').write_text(sha(report)+'\n',encoding='utf-8')
+        log={'started_at_utc':started_at,'completed_at_utc':result['completed_at_utc'],'verdict':state,'report_sha256':sha(report),'claim':str(claim),'protocol':freeze['protocol']}
+        (args.output/'execution-log.json').write_text(json.dumps(log,indent=2)+'\n',encoding='utf-8')
 
 if __name__=='__main__':main()
