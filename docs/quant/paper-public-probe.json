@@ -1,0 +1,16 @@
+{
+  "source": "official-public-Binance",
+  "symbol": "BTCUSDT",
+  "interval": "1h",
+  "strategies": 2,
+  "lastEventTime": 1796645286017,
+  "eventAgeSeconds": "1.386",
+  "reconnections": 1,
+  "restWindow": 201,
+  "clockOffsetMilliseconds": "46799.58203125",
+  "clockSynchronized": true,
+  "processRestart": "passed",
+  "reconciled": true,
+  "realMoneyEnabled": false,
+  "continuous24HourSoak": "not-executed; bounded connectivity/recovery probe"
+}

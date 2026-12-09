@@ -1,0 +1,17 @@
+{
+  "protocol": "analysis-v1",
+  "source": "authenticated-local-HTTP-and-persisted-journal",
+  "liveReplayMeetings": 2,
+  "states": [
+    "NeedsReview",
+    "NeedsReview"
+  ],
+  "acceptedOwnAnalyses": 16,
+  "specialistsWithMemory": 8,
+  "priorCasesCited": 5,
+  "replayNotScored": true,
+  "actualProspectiveResultsAvailable": false,
+  "recordedCostUsd": 0.225427,
+  "realMoneyEnabled": false,
+  "note": "Initial bounded-output reviews preserved, no blind POST retries. Only accepted stages enter working memory."
+}

@@ -1,0 +1,9 @@
+docs/quant/data/*.gz binary
+docs/quant/research-report.json text eol=lf
+docs/quant/research-report.sha256 text eol=lf
+docs/quant/RESEARCH-PROTOCOL-v1.md text eol=lf
+
+research/tsmom60-preregistered/** text eol=lf
+scripts/retirement/** text eol=lf
+research/strategy-study/legacy/** -whitespace
+PROTOCOLO-HOLDOUT-TSMOM60.md text eol=lf

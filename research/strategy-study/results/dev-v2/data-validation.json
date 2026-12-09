@@ -1,0 +1,186 @@
+{
+  "datasets": [
+    {
+      "first": "2022-01-01 00:00:00+00:00",
+      "interval": "1h",
+      "last": "2024-12-31 23:00:00+00:00",
+      "rows": 26303,
+      "sha256": "6f1a52d73fc931b53a5952ee26a96d771048ffc0a64d530829df75152dfe30e0",
+      "symbol": "ADAUSDT",
+      "zero_volume": 1
+    },
+    {
+      "first": "2018-04-17 00:00:00+00:00",
+      "interval": "1d",
+      "last": "2024-12-31 00:00:00+00:00",
+      "rows": 2451,
+      "sha256": "79198076372f0871530016f4863a2636038a4adf6dc980dd69024866e500266a",
+      "symbol": "ADAUSDT",
+      "zero_volume": 0
+    },
+    {
+      "first": "2022-01-01 00:00:00+00:00",
+      "interval": "1h",
+      "last": "2024-12-31 23:00:00+00:00",
+      "rows": 26303,
+      "sha256": "8460997907947fc811d8e4213ef120f10f177e493bd9308b284a46b6506f24ef",
+      "symbol": "AVAXUSDT",
+      "zero_volume": 1
+    },
+    {
+      "first": "2020-09-22 00:00:00+00:00",
+      "interval": "1d",
+      "last": "2024-12-31 00:00:00+00:00",
+      "rows": 1562,
+      "sha256": "31ff911681a07fd07a87d77ec01a2213c874d3b30bc416805da69943f069914f",
+      "symbol": "AVAXUSDT",
+      "zero_volume": 0
+    },
+    {
+      "first": "2022-01-01 00:00:00+00:00",
+      "interval": "1h",
+      "last": "2024-12-31 23:00:00+00:00",
+      "rows": 26303,
+      "sha256": "152b60a22afd009c62b181fd58cf00439084a2b7521ca85a7af44e8481bf9b03",
+      "symbol": "BNBUSDT",
+      "zero_volume": 1
+    },
+    {
+      "first": "2017-11-06 00:00:00+00:00",
+      "interval": "1d",
+      "last": "2024-12-31 00:00:00+00:00",
+      "rows": 2613,
+      "sha256": "8bd22dd4489b624d7df14c2be3c16abc47c5e92b37747e1bdf7efd34d054e6b9",
+      "symbol": "BNBUSDT",
+      "zero_volume": 0
+    },
+    {
+      "first": "2022-01-01 00:00:00+00:00",
+      "interval": "1h",
+      "last": "2024-12-31 23:00:00+00:00",
+      "rows": 26303,
+      "sha256": "f3621167ba45dd771577e7e59249107d24321cce1911aebbfd77fb1f4e875563",
+      "symbol": "BTCUSDT",
+      "zero_volume": 1
+    },
+    {
+      "first": "2017-08-17 00:00:00+00:00",
+      "interval": "1d",
+      "last": "2024-12-31 00:00:00+00:00",
+      "rows": 2694,
+      "sha256": "7e354413981894d57229028ab678d1fc5bc6c6622a55a682a60bc5d6bb30f339",
+      "symbol": "BTCUSDT",
+      "zero_volume": 0
+    },
+    {
+      "first": "2022-01-01 00:00:00+00:00",
+      "interval": "1h",
+      "last": "2024-12-31 23:00:00+00:00",
+      "rows": 26303,
+      "sha256": "a1428aefadf0a3a2a7410080be276b23d54c9db2ad44c79136177d02c708573b",
+      "symbol": "DOGEUSDT",
+      "zero_volume": 1
+    },
+    {
+      "first": "2019-07-05 00:00:00+00:00",
+      "interval": "1d",
+      "last": "2024-12-31 00:00:00+00:00",
+      "rows": 2007,
+      "sha256": "00647403b475d6377ded64625ae59870bbe00341f9e5fb437cc0bd9d76b017e2",
+      "symbol": "DOGEUSDT",
+      "zero_volume": 0
+    },
+    {
+      "first": "2022-01-01 00:00:00+00:00",
+      "interval": "1h",
+      "last": "2024-12-31 23:00:00+00:00",
+      "rows": 26303,
+      "sha256": "5b8012b9d079d13141bcc7593f8acdda639238e967e63232c34792df74dab112",
+      "symbol": "DOTUSDT",
+      "zero_volume": 1
+    },
+    {
+      "first": "2020-08-18 00:00:00+00:00",
+      "interval": "1d",
+      "last": "2024-12-31 00:00:00+00:00",
+      "rows": 1597,
+      "sha256": "26c012c5ad6fca2e30a6631f4c0dd996e25c679e9f618031fbd0e8b1e07a565c",
+      "symbol": "DOTUSDT",
+      "zero_volume": 0
+    },
+    {
+      "first": "2022-01-01 00:00:00+00:00",
+      "interval": "1h",
+      "last": "2024-12-31 23:00:00+00:00",
+      "rows": 26303,
+      "sha256": "ab1f39e4a733547a3cb337596300e3bdadef6153d1b91c6203be42d9582c0a4d",
+      "symbol": "ETHUSDT",
+      "zero_volume": 1
+    },
+    {
+      "first": "2017-08-17 00:00:00+00:00",
+      "interval": "1d",
+      "last": "2024-12-31 00:00:00+00:00",
+      "rows": 2694,
+      "sha256": "2d5e3945b92ece8dbc2b032f7cfce0248f7cd9fdbe520893a976277016d5d5c1",
+      "symbol": "ETHUSDT",
+      "zero_volume": 0
+    },
+    {
+      "first": "2022-01-01 00:00:00+00:00",
+      "interval": "1h",
+      "last": "2024-12-31 23:00:00+00:00",
+      "rows": 26303,
+      "sha256": "8711cb05352c91702b6b8915df62871d00e36b68d3ee80984087de893e838d2b",
+      "symbol": "LINKUSDT",
+      "zero_volume": 1
+    },
+    {
+      "first": "2019-01-16 00:00:00+00:00",
+      "interval": "1d",
+      "last": "2024-12-31 00:00:00+00:00",
+      "rows": 2177,
+      "sha256": "79dfdc8e0abb5781963edb88af23d85d12c0b7aafd34f9ccc7e546f31f4c0208",
+      "symbol": "LINKUSDT",
+      "zero_volume": 0
+    },
+    {
+      "first": "2022-01-01 00:00:00+00:00",
+      "interval": "1h",
+      "last": "2024-12-31 23:00:00+00:00",
+      "rows": 26303,
+      "sha256": "d45bb248810cb5bd82b1bb7a01976e7055d976877c1a4dd89c2aeef5f11a31c3",
+      "symbol": "SOLUSDT",
+      "zero_volume": 1
+    },
+    {
+      "first": "2020-08-11 00:00:00+00:00",
+      "interval": "1d",
+      "last": "2024-12-31 00:00:00+00:00",
+      "rows": 1604,
+      "sha256": "e09f87adb5b39d59036ae81e611782049ea45a5d5f3cc0f44f64b84380c3d88a",
+      "symbol": "SOLUSDT",
+      "zero_volume": 0
+    },
+    {
+      "first": "2022-01-01 00:00:00+00:00",
+      "interval": "1h",
+      "last": "2024-12-31 23:00:00+00:00",
+      "rows": 26303,
+      "sha256": "60f003dc44e17fef6a2511b5d6d6d26ba373c457ef7e9671b0013f9924f0935a",
+      "symbol": "XRPUSDT",
+      "zero_volume": 1
+    },
+    {
+      "first": "2018-05-04 00:00:00+00:00",
+      "interval": "1d",
+      "last": "2024-12-31 00:00:00+00:00",
+      "rows": 2434,
+      "sha256": "d9d8241e20fb7ba7a5ad209a9d6ba154c1a8e293b6bcf2e50ef132c1594d5267",
+      "symbol": "XRPUSDT",
+      "zero_volume": 0
+    }
+  ],
+  "holdout_reads": 0,
+  "network_requests": 0
+}

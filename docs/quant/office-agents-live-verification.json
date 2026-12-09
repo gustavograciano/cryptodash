@@ -1,0 +1,23 @@
+{
+  "provider": "Anthropic first-party API",
+  "model": "claude-haiku-4-5-20251001",
+  "protocol": "office-agents-v5",
+  "source": "local-demo-authenticated-HTTP",
+  "meeting": "Completed",
+  "actualGenerations": 5,
+  "inputTokens": 12413,
+  "outputTokens": 716,
+  "recordedCostUsd": 0.015993,
+  "authorizedDailyCapUsd": 5,
+  "reservationAfterCompletionUsd": 0,
+  "duplicateMeetingReused": true,
+  "replayBookUnchanged": true,
+  "evidenceCodesValidated": true,
+  "executionGate": "ResearchRejected",
+  "realMoneyEnabled": false,
+  "transcriptSha256": "BA3DA21CD48F117550FE7A9C3CBFF0CD2E61732655603309A5275DF97AA75A0E",
+  "restartStatePreserved": true,
+  "restartNoNewGenerations": true,
+  "dailySpentAfterAcceptanceUsd": 0.10099,
+  "dailyCallsAfterAcceptance": 27
+}

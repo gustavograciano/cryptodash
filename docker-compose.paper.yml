@@ -1,0 +1,16 @@
+# Use with docker-compose.quant.yml and a dedicated project name.
+# All balances and fills remain virtual; only PUBLIC market-data endpoints are used.
+services:
+  quant-db:
+    restart: unless-stopped
+  quant-api:
+    restart: unless-stopped
+    environment:
+      PaperTrading__Enabled: "true"
+      PaperTrading__MaxEventAgeSeconds: "15"
+      PaperTrading__ReceiveTimeoutSeconds: "20"
+      PaperTrading__ConnectionLifetimeSeconds: "82800"
+      Jobs__Enabled: "false"
+      Anthropic__ApiKey: ""
+  quant-ui:
+    restart: unless-stopped

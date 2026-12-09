@@ -23,6 +23,11 @@ public static class DependencyInjection
                    ?? throw new InvalidOperationException("ConnectionStrings:Default ausente");
 
         var provider = config["Database:Provider"] ?? "Npgsql";
+        if (provider.Equals("Sqlite",StringComparison.OrdinalIgnoreCase)) {
+            var file=Path.GetFileName(new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(conn).DataSource).ToLowerInvariant();
+            if(new[]{"cryptodash-office-demo-runtime.db","cryptodash-parallel-nova-lyra.db","cryptodash-signal-financial-v2.db"}.Contains(file))
+                throw new InvalidOperationException("Banco congelado legado: use somente seu executável preservado ou o relatório externo de leitura; não migrar nesta versão.");
+        }
         services.AddDbContext<AppDbContext>(opts =>
         {
             if (provider.Equals("Sqlite", StringComparison.OrdinalIgnoreCase))
@@ -31,6 +36,91 @@ public static class DependencyInjection
                 opts.UseNpgsql(conn).UseSnakeCaseNamingConvention();
         });
         services.AddScoped<IAppDbContext>(sp => sp.GetRequiredService<AppDbContext>());
+        services.AddScoped<CryptoDash.Application.Trading.ITradingRepository, TradingRepository>();
+        services.AddSingleton<CryptoDash.Application.Trading.ITradingDatasetSource, CryptoDash.Infrastructure.External.Binance.BinanceDatasetSource>();
+        services.AddSingleton<CryptoDash.Application.Trading.IResearchStudy, CryptoDash.Infrastructure.External.Binance.PublishedResearchStudy>();
+        services.AddSingleton<TimeProvider>(new CryptoDash.Infrastructure.External.Binance.PaperMarketClock(TimeProvider.System));
+        var paperOptions = new CryptoDash.Application.Trading.PaperOptions();
+        config.GetSection("PaperTrading").Bind(paperOptions);
+        CryptoDash.Infrastructure.External.Binance.BinancePublicFeed.ValidateOptions(paperOptions,
+            Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Testing");
+        services.AddSingleton(paperOptions);
+        services.AddScoped<CryptoDash.Application.Trading.IPaperRepository, PaperRepository>();
+        ResilienciaHttp.Aplicar(services.AddHttpClient<CryptoDash.Application.Trading.IPublicBinanceFeed, CryptoDash.Infrastructure.External.Binance.BinancePublicFeed>(c =>
+        {
+            c.BaseAddress = new Uri(paperOptions.RestBaseUrl);
+            c.Timeout = TimeSpan.FromSeconds(15);
+        }).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(5) }),
+            tentativas: 2, atrasoBase: TimeSpan.FromSeconds(2), timeoutTotal: TimeSpan.FromSeconds(45));
+        // BinancePaperWorker: historical component only; never registered in the deterministic product.
+        var aiPaper = new CryptoDash.Application.Trading.AiPaperOptions(); config.GetSection("AiPaper").Bind(aiPaper); aiPaper.Validate(); services.AddSingleton(aiPaper);
+        var parallel = new CryptoDash.Application.Trading.ParallelPaperOptions(); config.GetSection("ParallelPaper").Bind(parallel); services.AddSingleton(parallel);
+        services.AddScoped<CryptoDash.Application.Trading.IParallelPaperRepository, ParallelPaperRepository>();
+        services.AddSingleton<CryptoDash.Application.Trading.IParallelPaperParent, CryptoDash.Application.Trading.DisabledParallelPaperParent>();
+        if (parallel.Enabled) {
+            if (parallel.Protocol is not (CryptoDash.Application.Trading.ParallelPaperPolicy.Version or CryptoDash.Application.Trading.SignalFinancialProtocol.Experiment)) throw new InvalidOperationException("Unknown paper protocol.");
+            if (!provider.Equals("Sqlite", StringComparison.OrdinalIgnoreCase) || parallel.ParentWalletId == Guid.Empty || string.IsNullOrWhiteSpace(parallel.SharedBudgetConnectionString))
+                throw new InvalidOperationException("Paralelo exige SQLite isolado, carteira original e orçamento compartilhado existente.");
+            var ownPath = System.IO.Path.GetFullPath(new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(conn).DataSource);
+            var sharedPath = System.IO.Path.GetFullPath(new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(parallel.SharedBudgetConnectionString).DataSource);
+            if (ownPath.Equals(sharedPath, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("Banco paralelo deve ser separado do banco congelado.");
+            services.AddSingleton(new SharedOfficeBudget(parallel.SharedBudgetConnectionString));
+            services.AddSingleton<CryptoDash.Application.Trading.ISharedOfficeBudget>(sp => sp.GetRequiredService<SharedOfficeBudget>());
+            services.AddSingleton<CryptoDash.Application.Trading.IParallelPaperParent>(sp => sp.GetRequiredService<SharedOfficeBudget>());
+        }
+        services.AddScoped<AiPaperRepository>();
+        services.AddScoped<CryptoDash.Application.Trading.IAiPaperRepository>(sp => sp.GetRequiredService<AiPaperRepository>());
+        services.AddScoped<CryptoDash.Application.Trading.IAiPaperMandateReader>(sp => sp.GetRequiredService<AiPaperRepository>());
+        services.AddHttpClient("AiPaperPublic", c => c.Timeout = TimeSpan.FromSeconds(15))
+            .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
+        services.AddHttpClient<CryptoDash.Application.Trading.IAiPaperQuoteFeed, CryptoDash.Infrastructure.External.Binance.AiPaperQuoteFeed>(c => c.Timeout = TimeSpan.FromSeconds(15))
+            .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
+        services.AddSingleton<CryptoDash.Application.Trading.IOfficeIntradayFeed, CryptoDash.Infrastructure.External.Binance.OfficeIntradayFeed>();
+        // BinanceBrlPaperWorker: historical component only; never registered in the deterministic product.
+        // AiPaperApplier: historical component only; never registered in the deterministic product.
+
+        var testnet = new CryptoDash.Application.Trading.SpotTestnetOptions();
+        config.GetSection("BinanceSpotTestnet").Bind(testnet);
+        CryptoDash.Application.Trading.SpotTestnetRules.ValidateOptions(testnet);
+        if (testnet.Enabled && !(Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Testing" &&
+            testnet.ApiKey=="fixture-testnet-key" && testnet.ApiSecret=="fixture-testnet-secret"))
+            throw new InvalidOperationException("Testnet permanece bloqueada até aprovação do holdout e do paper prospectivo.");
+        services.AddSingleton(testnet);
+        // Signed query strings must never enter HttpClient's automatic URL logs.
+        // Mutating requests have no retry policy and redirects are prohibited.
+        services.AddHttpClient("BinanceSpotTestnet", c => c.Timeout = TimeSpan.FromSeconds(15))
+            .RemoveAllLoggers()
+            .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false, PooledConnectionLifetime = TimeSpan.FromMinutes(5) });
+        services.AddSingleton<CryptoDash.Infrastructure.External.Binance.BinanceSpotTestnetClient>(sp => new(
+            sp.GetRequiredService<IHttpClientFactory>().CreateClient("BinanceSpotTestnet"), testnet));
+        services.AddSingleton<CryptoDash.Application.Trading.ISpotTestnetClient>(sp => sp.GetRequiredService<CryptoDash.Infrastructure.External.Binance.BinanceSpotTestnetClient>());
+        services.AddScoped<CryptoDash.Application.Trading.ISpotTestnetRepository, SpotTestnetRepository>();
+        services.AddHostedService<BinanceSpotTestnetWorker>();
+
+        var officeAgents = new CryptoDash.Application.Trading.OfficeAgentOptions();
+        config.GetSection("OfficeAgents").Bind(officeAgents); officeAgents.Validate();
+        officeAgents.Enabled=false;officeAgents.AutoMeetings=false;officeAgents.DailyBudgetUsd=0;services.AddSingleton(officeAgents);
+        services.AddSingleton(new CryptoDash.Application.Trading.OfficeAgentClock(TimeProvider.System));
+        services.AddScoped<CryptoDash.Application.Trading.IOfficeAgentStore, OfficeAgentStore>();
+        services.AddScoped<CryptoDash.Application.Trading.IOfficeLearning, OfficeLearningStore>();
+        services.AddSingleton<CryptoDash.Application.Trading.IOfficeAgentModel, CryptoDash.Application.Trading.RetiredOfficeAgentModel>();
+        // OfficeAgentWorker: historical component only; never registered in the deterministic product.
+        // OfficeLearningWorker: historical component only; never registered in the deterministic product.
+        var knowledge = new CryptoDash.Application.Trading.OfficeKnowledgeOptions();
+        config.GetSection("OfficeKnowledge").Bind(knowledge); services.AddSingleton(knowledge);
+        services.AddSingleton(new CryptoDash.Application.Trading.AiPaperFrozenProfile(System.Text.Json.JsonSerializer.Serialize(new {
+            code = new[] { typeof(CryptoDash.Application.Trading.AiPaperPolicy).Assembly, typeof(DependencyInjection).Assembly, typeof(CryptoDash.Domain.Entities.TradingWallet).Assembly }
+                .Select(a => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(a.Location)))).ToArray(),
+            paperOptions, aiPaper, knowledge.Enabled,
+            parallel = new { parallel.Enabled, parallel.ParentWalletId, budgetSourceHash = CryptoDash.Application.Trading.AiPaperFrozenProfile.Hash(parallel.SharedBudgetConnectionString), protocol = parallel.Protocol },
+            agents = new { officeAgents.Enabled, officeAgents.AutoMeetings, officeAgents.Model, officeAgents.OwnerUserId, officeAgents.DailyBudgetUsd },
+            accounting = new { CryptoDash.Application.Trading.AiPaperAccounting.UsdBrlRate, CryptoDash.Application.Trading.AiPaperAccounting.FxDate, CryptoDash.Application.Trading.AiPaperAccounting.FxSource },
+            realMoneyEnabled = false, testnetEnabled = testnet.Enabled, liveEnabled = testnet.LiveEnabled
+        })));
+        services.AddScoped<CryptoDash.Application.Trading.IAiPaperFreezeGate, CryptoDash.Application.Trading.AiPaperFreezeGate>();
+        services.AddHttpClient<CryptoDash.Application.Trading.IOfficeKnowledge, OfficeKnowledge>(c => c.Timeout = TimeSpan.FromSeconds(15))
+            .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
+        // OfficeKnowledgeWorker: historical component only; never registered in the deterministic product.
 
         services.AddMemoryCache();
         services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
@@ -66,13 +156,17 @@ public static class DependencyInjection
             tentativas: 2, atrasoBase: TimeSpan.FromSeconds(3), timeoutTotal: TimeSpan.FromSeconds(60));
         services.AddScoped<INewsFeed, CryptoPanicNewsFeed>();
 
-        var anthBase = config["Anthropic:BaseUrl"] ?? "https://api.anthropic.com";
-        // A Anthropic é cara e lenta: uma tentativa extra, não três. Repetir uma geração que
-        // já consumiu tokens é gastar duas vezes pelo mesmo resultado.
-        ResilienciaHttp.Aplicar(services.AddRefitClient<IAnthropicApi>()
-            .ConfigureHttpClient(c => { c.BaseAddress = new Uri(anthBase); c.Timeout = TimeSpan.FromSeconds(60); }),
-            tentativas: 1, atrasoBase: TimeSpan.FromSeconds(5), timeoutTotal: TimeSpan.FromSeconds(150));
-        services.AddScoped<ILlmDigestGenerator, AnthropicDigestGenerator>();
+        // The legacy paid portfolio generator has no registration or automatic scheduler.
+        var digest = new CryptoDash.Application.Trading.DailyDigestOptions();
+        config.GetSection("DailyDigest").Bind(digest); digest.Validate(); services.AddSingleton(digest);
+        if (digest.Enabled) {
+            services.AddHttpClient("DailyDigest", c => c.Timeout=TimeSpan.FromSeconds(20)).RemoveAllLoggers()
+                .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect=false });
+            services.AddHostedService<DailyDigestWorker>();
+        }
+
+        // Offline replay must not invoke market jobs or the paid digest generator.
+        if (config["Jobs:Enabled"]?.Equals("false", StringComparison.OrdinalIgnoreCase) == true) return services;
 
         services.AddQuartz(q =>
         {
@@ -106,12 +200,6 @@ public static class DependencyInjection
             q.AddTrigger(t => t.ForJob(newsKey)
                 .WithIdentity("NewsFetchJob-trigger")
                 .WithCronSchedule("0 0 */2 * * ?"));
-
-            var aiKey = new JobKey("AIDigestJob");
-            q.AddJob<AIDigestJob>(opts => opts.WithIdentity(aiKey));
-            q.AddTrigger(t => t.ForJob(aiKey)
-                .WithIdentity("AIDigestJob-trigger")
-                .WithCronSchedule("0 0 7 * * ?"));
 
             var recKey = new JobKey("ReconciliationJob");
             q.AddJob<ReconciliationJob>(opts => opts.WithIdentity(recKey));

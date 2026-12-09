@@ -1,0 +1,20 @@
+{
+  "files": {
+    "btc-weekly-momentum/results/dev/registry.json": "53bc6c03cafde790336b10c6a5167160e8430d91bf799e19ba47a2041c051493",
+    "btc-weekly-momentum/results/dev/report.json": "2e8529f0a24c510496219f30eed0c0ae9eab04009ac8f78299b846c3877c83bc",
+    "dsr-calibration-v2/freeze.json": "6349c5279264bf4040da8da5451537a8e72c49eef97eb31490b40a69b14be8de",
+    "dsr-calibration-v2/results/dev/report.json": "c3c077227204e644788c6e26c023fb1d5596bcf99786aef2f5731aa9bed8758a",
+    "dsr-calibration-v2/results/dev/trial-scores.json": "66cc9223d7008a22c080688000985dfd2798b765f34582012da0436aff96d219",
+    "reassessment-158/PROTOCOL.md": "53e5866a13d0b23d00af227bd144af4876ba12d358316673b5ea96d83cc8927a",
+    "reassessment-158/requirements.txt": "2a86a9c9f3ad0863b34dbdf5b0e3d86627d3c047db3e3f0d1f987947ea0b966a",
+    "reassessment-158/scripts/freeze_procedure.py": "45e539eb554b45e3a568e0084f93164bfe16399174b450e1d9141a2ab2008985",
+    "reassessment-158/scripts/reassess.py": "23ea6b1fe056046d2d245db6455dea63ca6eb36e02829af402821b95cd8c017c",
+    "reassessment-158/scripts/verify_assessment.py": "aa0ab5c442961bf2845ed055fce5287bb2a93a799259838a9a327356472f8fc1",
+    "reassessment-158/tests/test_reassessment.py": "813c32abc1f93f7dc659ea35116f469f6cce6462b5379f0422a513498b6df7ae",
+    "strategy-study/results/dev-v2/fixed-trials.json": "53ceff696e2c085baacdb0f7bdc0f4f51f7e6dd141bf2ee16b28c660d66b04a2",
+    "strategy-study/results/dev-v2/guide-trials.json": "9aa2c2cc73631c9a2e14a6a3cc140bc15ac4488382e1a58d0ebc09e785088d79",
+    "strategy-study/results/dev-v2/report.json": "5d741b26a40d9f63de1a711128991a87a1dcfa58c6dcd793c4787d1090bfd850"
+  },
+  "holdout_allowed": false,
+  "procedure": "reassessment-158-v1"
+}

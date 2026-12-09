@@ -1,0 +1,38 @@
+{
+  "both_statistical_passes": 0,
+  "calibration": "dsr-tail-negative-degeneracy-v2",
+  "complete_research_passes": 0,
+  "freeze_sha256": "ae2b42139410ff0af54b2da65e2915725a93ffabfd72de8bf8096f0baaba8caa",
+  "global_confidence_passes": 0,
+  "groups": 18,
+  "holdout_opened": false,
+  "local_DSR_passes": 0,
+  "necessary_gates_passes": 0,
+  "new_independent_observations": 0,
+  "new_strategies": 0,
+  "office_agents_daily_budget_usd": 10,
+  "old_results_immutable": true,
+  "original_financial_three_gate_passes": 27,
+  "procedure": "reassessment-158-v1",
+  "real_money_enabled": false,
+  "requires_matched_window_validation": 0,
+  "research_ai_calls": 0,
+  "statistical_window": {
+    "end_exclusive": "2025-01-01 00:00:00+00:00",
+    "start": "2022-01-20 00:00:00+00:00"
+  },
+  "testnet_enabled": false,
+  "top_ten_statistical_trial_ids": [
+    "walkforward:BTCUSDT:tsmom",
+    "daily:BTCUSDT:tsmom:L30",
+    "daily:BTCUSDT:trend_sma:SMA150",
+    "daily:BTCUSDT:trend_sma:SMA50",
+    "daily:BTCUSDT:trend_sma:SMA200",
+    "daily:BTCUSDT:tsmom:L90",
+    "weekly:L45:sensitivity",
+    "weekly:L75:sensitivity",
+    "daily:L60:matched",
+    "daily:BTCUSDT:tsmom:L60"
+  ],
+  "trials": 158
+}

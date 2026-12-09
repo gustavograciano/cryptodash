@@ -1,0 +1,128 @@
+{
+  "protocol": "technical-indicators-live-v1",
+  "featureCommit": "8179a9c553df7cc3b8dddb9a71bd8c386a10160b",
+  "agentTextProtocol": "office-agents-v8",
+  "technicalSnapshot": {
+    "protocol": "closed-technicals-v1",
+    "id": "F5733A1B4E82F792955A",
+    "state": "Ready",
+    "reason": "SMA e envelope percentual calculados pelo backend sobre fechamentos horários consecutivos; não são ordens.",
+    "observedAt": 1796684336989,
+    "datasetId": "BINANCE-SPOT-BTCBRL-1h-PUBLIC-v1",
+    "symbol": "BTCBRL",
+    "interval": "1h",
+    "parameterVersion": "9C8649490FB367551AE159875A9DEF74FAA36BF56CD70E6483010AA652CDD5A3",
+    "fastPeriod": 5,
+    "slowPeriod": 20,
+    "firstOpenTime": 1796605200000,
+    "lastCloseTime": 1796680799999,
+    "candleCount": 21,
+    "close": 271911.0,
+    "sma": {
+      "id": "F5733A1B4E82F792955A/sma",
+      "fast": 270928.4,
+      "slow": 273390.3,
+      "previousFast": 270393.8,
+      "previousSlow": 273520.7,
+      "relation": "Below",
+      "cross": "None"
+    },
+    "bands": {
+      "id": "F5733A1B4E82F792955A/bands",
+      "middle": 273390.3,
+      "lower": 270656.397,
+      "upper": 276124.203,
+      "fraction": 0.01,
+      "position": "Inside",
+      "distanceFromMeanPct": -0.5410945450515252
+    }
+  },
+  "meetingState": "Completed",
+  "reviewState": "Completed",
+  "action": "HOLD",
+  "riskStance": "Veto",
+  "technicalCitations": [
+    {
+      "agentId": "nova",
+      "evidenceId": "F5733A1B4E82F792955A/sma",
+      "kind": "SMA"
+    },
+    {
+      "agentId": "lyra",
+      "evidenceId": "F5733A1B4E82F792955A/bands",
+      "kind": "Bands"
+    },
+    {
+      "agentId": "orion",
+      "evidenceId": "F5733A1B4E82F792955A/sma",
+      "kind": "SMA"
+    },
+    {
+      "agentId": "orion",
+      "evidenceId": "F5733A1B4E82F792955A/bands",
+      "kind": "Bands"
+    }
+  ],
+  "actualCitedNewsSourceIds": [
+    "coinbase-status",
+    "cointelegraph",
+    "sec"
+  ],
+  "actualMemoryCitations": 2,
+  "finalAnalystExplicitMemoryIds": 0,
+  "warnings": [
+    "Orion não citou explicitamente memória na análise final. Contexto disponível não comprova uso de cada caso.",
+    "Há memória citada sem resultado prospectivo revisado; ela não demonstra acerto nem aprendizado com lucro.",
+    "Bitcoin Core · publicações: consulta respondeu, mas não havia itens na janela selecionada. Isso não significa indisponibilidade da fonte."
+  ],
+  "sourcesAtMeeting": [
+    {
+      "id": "fed",
+      "state": "Ready"
+    },
+    {
+      "id": "sec",
+      "state": "Ready"
+    },
+    {
+      "id": "bitcoin-core",
+      "state": "Ready"
+    },
+    {
+      "id": "coinbase-status",
+      "state": "Ready"
+    },
+    {
+      "id": "coindesk",
+      "state": "Unavailable"
+    },
+    {
+      "id": "cointelegraph",
+      "state": "Ready"
+    },
+    {
+      "id": "decrypt",
+      "state": "Ready"
+    },
+    {
+      "id": "bitcoin-magazine",
+      "state": "Ready"
+    }
+  ],
+  "openingAndDeadlinePreserved": true,
+  "parametersPreserved": true,
+  "startedAt": 1796676559634,
+  "endsAt": 1796762959634,
+  "durationHours": 24,
+  "reconciled": true,
+  "dailyCapUsd": 10,
+  "spentUsdGlobal": 2.415164,
+  "reservedUsd": 0,
+  "spentBeforeIncrement": 2.106051,
+  "previousMeetingPreservedAsNeedsReview": true,
+  "previousFinalResponseOutputTokens": 640,
+  "newMaxOutputTokens": 1024,
+  "conservativeReservationPerCallUsd": 0.40512,
+  "realMoneyEnabled": false,
+  "interpretation": "Operational observation of evolving software; explicit technical citations do not validate causality, profit or learned skill. No automatic replay of the refused meeting."
+}

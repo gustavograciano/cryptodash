@@ -1,0 +1,63 @@
+{
+  "N": 158,
+  "V_ddof0": 0.008434259750555216,
+  "code": [
+    {
+      "path": "research/tsmom60-preregistered/scripts/model.py",
+      "sha256": "874e09d9fdf7613585b951d0f972066c8ab2ab84ad8f69c23ef78f85882a22a2"
+    },
+    {
+      "path": "research/tsmom60-preregistered/scripts/holdout_once.py",
+      "sha256": "8a8cd12f3362ee7ae373620fc2b4f556b042300b11e10027930ea5a4ab431f01"
+    },
+    {
+      "path": "research/tsmom60-preregistered/scripts/prepare_development.py",
+      "sha256": "946bcd98f6265f421b759767b2956aa6c5ddb76d1296b828ce0327fb692eb1c2"
+    },
+    {
+      "path": "research/strategy-study/scripts/data.py",
+      "sha256": "da86318dd7b9e9e9eacda93fdb99b69b8164af7c69f6bb0605801d43af0a3a9f"
+    },
+    {
+      "path": "research/strategy-study/scripts/common.py",
+      "sha256": "8519558b69c6f33eb7dfe2e54c0970d71e7d71791bf28c4545b05831b90ff6c5"
+    },
+    {
+      "path": "research/strategy-study/policy.json",
+      "sha256": "fe4a2ce0bd32852e2bb4c460159870976a251c05afe7c4749047a614a5b3a160"
+    },
+    {
+      "path": "research/strategy-study/requirements.txt",
+      "sha256": "b7b383e60166af3bd4b099260d71c8c716d5392916f0748af5960577387f4f48"
+    }
+  ],
+  "code_commit": "a892f3ed19442e8dcbdf3b5c188973a4e60437bd",
+  "criterion": "B",
+  "development_data": {
+    "path": "research/strategy-study/legacy/data/dev/BTCUSDT_1d.csv.gz",
+    "sha256": "7e354413981894d57229028ab678d1fc5bc6c6622a55a682a60bc5d6bb30f339"
+  },
+  "development_reference": {
+    "path": "research/tsmom60-preregistered/results/dev/reference.json",
+    "sha256": "1dd871dd8a0e22503c61eb62221004ee1b087ed0805fb75a7c4de7e086a704e8"
+  },
+  "environment": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.13"
+  },
+  "frozen_at_utc": "2026-12-09T04:11:09.749408+00:00",
+  "legacy_2025_exposure_disclosed": true,
+  "opening_authorized": false,
+  "protocol": {
+    "path": "PROTOCOLO-HOLDOUT-TSMOM60.md",
+    "sha256": "03f84bb68ae45f607e90e9c8aee0ba69f5224dbf0b4322bdf2771b90df4fed08"
+  },
+  "real_money_enabled": false,
+  "trials": {
+    "path": "research/tsmom60-preregistered/results/dev/trials-158.json",
+    "sha256": "1d1aeea2338663503b4a34f82164da2ae2b245450510a7b7bdf378c9c43f687b"
+  },
+  "version": "0.4"
+}

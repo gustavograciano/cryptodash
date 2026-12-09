@@ -1,0 +1,16 @@
+{
+  "verifier": "python -I research/reassessment-158/scripts/verify_assessment.py",
+  "reassessed_trials": 158,
+  "groups": 18,
+  "local_DSR_passes": 0,
+  "global_confidence_passes": 0,
+  "both_statistical_passes": 0,
+  "original_financial_three_gate_passes": 27,
+  "complete_research_passes": 0,
+  "holdout_opened": false,
+  "real_money_enabled": false,
+  "daily_budget_usd": 10,
+  "research_ai_calls": 0,
+  "procedure_published_before_classification_commit": "12f875b9ad47d7a4e333ac6e3b68fa5c0bb63fca",
+  "freeze_sha256": "ae2b42139410ff0af54b2da65e2915725a93ffabfd72de8bf8096f0baaba8caa"
+}

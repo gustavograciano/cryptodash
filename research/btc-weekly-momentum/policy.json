@@ -1,0 +1,32 @@
+{
+  "protocol": "btc-weekly-momentum60-v1",
+  "parent_commit": "446879e95a39119bb041ee8103c2dfb6336e6eee",
+  "parent_freeze_sha256": "7186003fbbce6c57144acf569b677dea0a2e438c45f712b606be5f6b6a82a709",
+  "symbol": "BTCUSDT",
+  "interval": "1d",
+  "evaluation_start": "2020-03-04T00:00:00Z",
+  "evaluation_end_exclusive": "2025-01-01T00:00:00Z",
+  "reporting_fold_days": 182,
+  "decision_weekday_utc": 0,
+  "candidate": "weekly:L60",
+  "cases": [
+    {"trial_id": "weekly:L60", "lookback_days": 60, "calendar": "weekly", "cost_multiplier": 1, "role": "candidate"},
+    {"trial_id": "daily:L60:matched", "lookback_days": 60, "calendar": "daily", "cost_multiplier": 1, "role": "matched_daily_control"},
+    {"trial_id": "weekly:L45:sensitivity", "lookback_days": 45, "calendar": "weekly", "cost_multiplier": 1, "role": "diagnostic_only"},
+    {"trial_id": "weekly:L75:sensitivity", "lookback_days": 75, "calendar": "weekly", "cost_multiplier": 1, "role": "diagnostic_only"},
+    {"trial_id": "weekly:L60:double_cost", "lookback_days": 60, "calendar": "weekly", "cost_multiplier": 2, "role": "diagnostic_only"}
+  ],
+  "prior_trials": 153,
+  "total_trials": 158,
+  "dsr_threshold": 0.95,
+  "dsr_variance": "population variance of daily unannualized Sharpes from all 153 historical plus all 5 new cases",
+  "no_diagnostic_can_promote": true,
+  "robustness_extra_veto": "candidate may advance to a prospective protocol only if L45, L75 and double-cost cases also have net return > 0",
+  "bootstrap": {"paths": 5000, "block_days": 14, "seed": 20261208, "batch_size": 100, "quantiles": [0.05, 0.5, 0.95]},
+  "already_seen_development": true,
+  "holdout_allowed": false,
+  "real_money_enabled": false,
+  "testnet_enabled": false,
+  "office_agents_daily_budget_usd": 10,
+  "research_ai_calls": 0
+}

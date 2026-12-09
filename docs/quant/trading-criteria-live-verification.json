@@ -1,0 +1,155 @@
+{
+  "protocol": "paper-criteria-live-v1",
+  "featureCommit": "07f057569c42194a2507fabd80e5074c9f8dab6c",
+  "agentTextProtocol": "office-agents-v10",
+  "meetingState": "Completed",
+  "reviewState": "Completed",
+  "action": "HOLD",
+  "riskStance": "Veto",
+  "criterionReason": "Nenhum parecer especializado liberou uma proposta elegível nesta reunião; consulte os critérios e as avaliações individuais.",
+  "tradeSetups": [
+    {
+      "agentId": "nova",
+      "candidateAction": "HOLD",
+      "reasonCode": "NoTechnicalTrigger",
+      "buyWhen": "Novo cruzamento horário: SMA rápida anterior menor ou igual à lenta, e rápida atual maior que a lenta.",
+      "sellWhen": "Novo cruzamento horário: SMA rápida anterior maior ou igual à lenta, e rápida atual menor que a lenta.",
+      "invalidation": "O cruzamento pertence ao fechamento registrado; um novo fechamento sem esse gatilho exige nova avaliação.",
+      "technicalId": "C812A565662772614C46/sma"
+    },
+    {
+      "agentId": "lyra",
+      "candidateAction": "HOLD",
+      "reasonCode": "NoTechnicalTrigger",
+      "buyWhen": "Fechamento horário na banda inferior ou abaixo dela; avaliar compra de reversão, sem presumir recuperação.",
+      "sellWhen": "Fechamento horário na banda superior ou acima dela; avaliar venda apenas do BTC livre.",
+      "invalidation": "Fechamento dentro das bandas remove o gatilho; movimento adverso ou evidência contrária exige reavaliação.",
+      "technicalId": "C812A565662772614C46/bands"
+    }
+  ],
+  "criterionReviews": [
+    {
+      "agentId": "aegis",
+      "assessment": {
+        "action": "HOLD",
+        "newsEffect": "Neutral",
+        "memoryEffect": "Considered",
+        "reasonCode": "NoEligibleSetup"
+      }
+    },
+    {
+      "agentId": "nova",
+      "assessment": {
+        "action": "HOLD",
+        "newsEffect": "Neutral",
+        "memoryEffect": "Considered",
+        "reasonCode": "NoTechnicalTrigger"
+      }
+    },
+    {
+      "agentId": "lyra",
+      "assessment": {
+        "action": "HOLD",
+        "newsEffect": "Neutral",
+        "memoryEffect": "Considered",
+        "reasonCode": "NoTechnicalTrigger"
+      }
+    },
+    {
+      "agentId": "aegis",
+      "assessment": {
+        "action": "HOLD",
+        "newsEffect": "Neutral",
+        "memoryEffect": "Considered",
+        "reasonCode": "NoEligibleSetup"
+      }
+    },
+    {
+      "agentId": "orion",
+      "assessment": {
+        "action": "HOLD",
+        "newsEffect": "Neutral",
+        "memoryEffect": "Considered",
+        "reasonCode": "NoEligibleSetup"
+      }
+    }
+  ],
+  "technicalSnapshot": {
+    "protocol": "closed-technicals-v1",
+    "id": "C812A565662772614C46",
+    "state": "Ready",
+    "reason": "SMA e envelope percentual calculados pelo backend sobre fechamentos horários consecutivos; não são ordens.",
+    "observedAt": 1796690210696,
+    "datasetId": "BINANCE-SPOT-BTCBRL-1h-PUBLIC-v1",
+    "symbol": "BTCBRL",
+    "interval": "1h",
+    "parameterVersion": "9C8649490FB367551AE159875A9DEF74FAA36BF56CD70E6483010AA652CDD5A3",
+    "fastPeriod": 5,
+    "slowPeriod": 20,
+    "firstOpenTime": 1796612400000,
+    "lastCloseTime": 1796687999999,
+    "candleCount": 21,
+    "close": 270741.0,
+    "sma": {
+      "id": "C812A565662772614C46/sma",
+      "fast": 271676.4,
+      "slow": 272674.55,
+      "previousFast": 271525.0,
+      "previousSlow": 273036.1,
+      "relation": "Below",
+      "cross": "None"
+    },
+    "bands": {
+      "id": "C812A565662772614C46/bands",
+      "middle": 272674.55,
+      "lower": 269947.8045,
+      "upper": 275401.2955,
+      "fraction": 0.01,
+      "position": "Inside",
+      "distanceFromMeanPct": -0.7091054152285206
+    }
+  },
+  "actualNewsSourceIds": [
+    "coinbase-status",
+    "cointelegraph",
+    "sec"
+  ],
+  "actualMemoryCitations": 4,
+  "finalAnalystOwnMemoryCitations": 1,
+  "auditWarnings": [
+    "aegis: o texto livre sugere espera pelo Fed; essa dependência não pertence aos critérios executáveis. Consulte o motivo verificável e os gatilhos registrados.",
+    "nova: o texto livre sugere espera pelo Fed; essa dependência não pertence aos critérios executáveis. Consulte o motivo verificável e os gatilhos registrados.",
+    "lyra: o texto livre sugere espera pelo Fed; essa dependência não pertence aos critérios executáveis. Consulte o motivo verificável e os gatilhos registrados.",
+    "orion: o texto livre sugere espera pelo Fed; essa dependência não pertence aos critérios executáveis. Consulte o motivo verificável e os gatilhos registrados.",
+    "Há memória citada sem resultado prospectivo revisado; ela não demonstra acerto nem aprendizado com lucro.",
+    "Bitcoin Core · publicações: consulta respondeu, mas não havia itens na janela selecionada. Isso não significa indisponibilidade da fonte."
+  ],
+  "openingAndDeadlinePreserved": true,
+  "parametersPreserved": true,
+  "startedAt": 1796676559634,
+  "endsAt": 1796762959634,
+  "durationHours": 24,
+  "dailyCapUsd": 10,
+  "utcBudgets": [
+    {
+      "day_utc": "2026-12-07",
+      "spent_micros": 2415164,
+      "reserved_micros": 0,
+      "halted": 0
+    },
+    {
+      "day_utc": "2026-12-08",
+      "spent_micros": 377911,
+      "reserved_micros": 0,
+      "halted": 0
+    }
+  ],
+  "spentCurrentUtcDayUsd": 0.377911,
+  "reservedCurrentUtcDayUsd": 0,
+  "reconciled": true,
+  "ordersInScenario": 0,
+  "realMoneyEnabled": false,
+  "previousRefusedMeetingPreserved": true,
+  "automaticPaidPostRetry": false,
+  "interpretation": "Explicit criteria are enforced by the backend. Free model narrative still contains generic Fed dependencies and is separately flagged; formal citations and directional cases do not demonstrate causality, profit or validated learning. Software changed during the 24h observation."
+}

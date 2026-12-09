@@ -1,0 +1,12 @@
+{
+  "source": "isolated-authenticated-HTTP",
+  "walletRobots": 9,
+  "sameStrategyWallets": 8,
+  "parametersAndBooks": "passed",
+  "sharedAccountPause": "passed",
+  "otherAccountIndependent": "passed",
+  "ownerIsolation": "passed",
+  "restartIdentityAndResults": "passed",
+  "paidGenerations": 0,
+  "realMoneyEnabled": false
+}

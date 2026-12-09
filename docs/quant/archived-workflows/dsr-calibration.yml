@@ -1,0 +1,43 @@
+name: DSR groups and correlation calibration
+on:
+  push:
+    paths:
+      - 'research/dsr-calibration/**'
+      - 'research/btc-weekly-momentum/**'
+      - 'research/strategy-study/**'
+      - '.github/workflows/dsr-calibration.yml'
+  pull_request:
+    paths:
+      - 'research/dsr-calibration/**'
+      - 'research/btc-weekly-momentum/**'
+      - 'research/strategy-study/**'
+      - '.github/workflows/dsr-calibration.yml'
+permissions:
+  contents: read
+jobs:
+  sealed-calibration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OfficeAgents__Enabled: 'false'
+      OfficeKnowledge__Enabled: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r research/dsr-calibration/requirements.txt
+      - name: Verify all published freezes before tests
+        run: >-
+          python -I -c "import sys; sys.path.insert(0, 'research/dsr-calibration/scripts');
+          from calibration import boundary, validate_lock;
+          boundary(); print(validate_lock())"
+      - run: python -I -m unittest discover -s research/strategy-study/tests -v
+      - run: python -I -m unittest discover -s research/btc-weekly-momentum/tests -v
+      - run: python -I -m unittest discover -s research/dsr-calibration/tests -v
+      - name: Replay all frozen calibration and null validation scenarios
+        if: hashFiles('research/dsr-calibration/results/dev/report.json') != ''
+        run: python -I research/dsr-calibration/scripts/run_calibration.py --output .cache/ci
+      - name: Reconcile null maxima, global errors and immutable decisions
+        if: hashFiles('research/dsr-calibration/results/dev/report.json') != ''
+        run: python -I research/dsr-calibration/scripts/verify_calibration.py --results .cache/ci --compare-to results/dev

@@ -98,7 +98,7 @@ public class ResilienceTests
     }
 
     [Fact]
-    public void QuatroClientesExternos_ContinuamResolvendo()
+    public void Market_clients_resolve_and_legacy_unbudgeted_Anthropic_is_not_registered()
     {
         // Guarda contra alguém adicionar integração nova sem passar pela política.
         var services = new ServiceCollection();
@@ -114,6 +114,6 @@ public class ResilienceTests
         Assert.NotNull(sp.GetRequiredService<ICoinGeckoApi>());
         Assert.NotNull(sp.GetRequiredService<IAlternativeMeApi>());
         Assert.NotNull(sp.GetRequiredService<ICryptoPanicApi>());
-        Assert.NotNull(sp.GetRequiredService<IAnthropicApi>());
+        Assert.Null(sp.GetService<IAnthropicApi>());
     }
 }

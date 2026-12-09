@@ -1,0 +1,17 @@
+{
+  "provider": "PostgreSQL 16",
+  "previousSchema": "20261207114323_AddContinuousPaperTrading",
+  "applied": [
+    "20261207125931_AddSpotTestnetAdapter",
+    "20261207131044_AddTestnetRiskEvidence"
+  ],
+  "paperBackupRestored": true,
+  "paperStateBeforeAndAfter": {
+    "sessions": 1,
+    "fills": 2,
+    "observations": 4,
+    "totalCash": "19382.436699992000"
+  },
+  "modelPendingChanges": false,
+  "realMoneyEnabled": false
+}
