@@ -1,0 +1,44 @@
+{
+  "protocol": "intraday-provider-schema-v1",
+  "source": "Anthropic count_tokens authenticated endpoint",
+  "endpoint": "https://api.anthropic.com/v1/messages/count_tokens",
+  "pricingReference": "https://platform.claude.com/docs/en/build-with-claude/token-counting#pricing-and-rate-limits",
+  "generatedMessages": 0,
+  "automaticRetries": 0,
+  "apiKeyStoredOrPrinted": false,
+  "validation": [
+    {
+      "case": "root-union-reproduction",
+      "httpStatus": 400,
+      "error": {
+        "error": "tools.0.custom.input_schema: input_schema does not support oneOf, allOf, or anyOf at the top level"
+      }
+    },
+    {
+      "case": "nova",
+      "httpStatus": 200,
+      "inputTokens": 11695,
+      "schemaSha256": "70dea3db5da39295f31bd863e9e9dc284a9c3619c851524589120d7d91287a10"
+    },
+    {
+      "case": "lyra",
+      "httpStatus": 200,
+      "inputTokens": 11736,
+      "schemaSha256": "fb93507d82e14bdabed5943e951f42fe666e400a35e80acb1ad43c69cd8dcef7"
+    },
+    {
+      "case": "aegis",
+      "httpStatus": 200,
+      "inputTokens": 12118,
+      "schemaSha256": "97111cf9687c54900c20553757fab9ba75f00da350ea51a6a457ed019c57d62b"
+    },
+    {
+      "case": "orion",
+      "httpStatus": 200,
+      "inputTokens": 12268,
+      "schemaSha256": "13c73b34991ccbbc5297b73d91680d2367688a179f055151828d90cbe0fa36dd"
+    }
+  ],
+  "limitation": "Token counting validates request structure, not the quality or acceptance of a generated analysis. Runtime reservations are preserved.",
+  "agentTextProtocol": "office-agents-v13"
+}

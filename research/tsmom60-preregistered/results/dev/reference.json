@@ -1,0 +1,77 @@
+{
+  "DSR_all_158": 2.7229633737447163e-21,
+  "DSR_power_T699_normal_kurtosis_min_annual_SR": 5.933276101701444,
+  "N": 158,
+  "PSR_power_approx_annual_advantage": 1.1894494167921554,
+  "PSR_vs_fixed_hold": 0.8299993919162227,
+  "V_ddof0": 0.008434259750555216,
+  "end": "2024-12-31 00:00:00+00:00",
+  "environment": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.13"
+  },
+  "hold": {
+    "cost": 3.4172904776573736,
+    "daily_sharpe": 0.04181594195246219,
+    "days": 2494,
+    "fills": 2,
+    "final_equity": 2025.5252379788976,
+    "max_drawdown": -0.7662925085545055,
+    "return": 7.10210095191559,
+    "round_trips": 1,
+    "sharpe": 0.7988924492700289,
+    "time_exposed_fraction": 1.0
+  },
+  "holdout_opened": false,
+  "legacy_corrected_risk_sized_L60": {
+    "DSR_primary": 1.1299215936014826e-20,
+    "configuration": {
+      "variant": "tsmom:L60"
+    },
+    "dataset_sha256": "7e354413981894d57229028ab678d1fc5bc6c6622a55a682a60bc5d6bb30f339",
+    "eligible_for_real_money": false,
+    "first_open": "2018-03-05 00:00:00+00:00",
+    "interval": "1d",
+    "kind": "daily-fixed",
+    "last_open": "2024-12-31 00:00:00+00:00",
+    "metrics": {
+      "daily_sharpe": 0.0632706909852172,
+      "days": 2494,
+      "fees": 13.181617265495522,
+      "final_equity": 835.1297745871788,
+      "final_quantity": 0.0,
+      "max_drawdown": -0.1456999531167159,
+      "rejects": {},
+      "return": 2.340519098348706,
+      "sharpe": 1.2087848540073616,
+      "slippage": 6.590959858334956,
+      "trades": 75,
+      "wins": 25
+    },
+    "numerical_gates_pass_development_only": false,
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:tsmom:L60"
+  },
+  "real_money_enabled": false,
+  "registry_source_sha256": "53bc6c03cafde790336b10c6a5167160e8430d91bf799e19ba47a2041c051493",
+  "scope": "Exploratory development only; not holdout; selected pure 100/0 policy without risk overlay",
+  "start": "2018-03-05 00:00:00+00:00",
+  "strategy": {
+    "cost": 331.9387514312825,
+    "daily_sharpe": 0.060707204173504996,
+    "days": 2494,
+    "fills": 136,
+    "final_equity": 4711.836569234263,
+    "max_drawdown": -0.6059187149300896,
+    "return": 17.847346276937053,
+    "round_trips": 68,
+    "sharpe": 1.1598095072363055,
+    "time_exposed_fraction": 0.5376904570970329
+  },
+  "trials": {
+    "path": "research/tsmom60-preregistered/results/dev/trials-158.json",
+    "sha256": "1d1aeea2338663503b4a34f82164da2ae2b245450510a7b7bdf378c9c43f687b"
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "protocol": "intraday-live-v1",
+  "source": "authenticated-read-only-loopback",
+  "implementationCommit": "7a5d0d29781a3abd48832e27497e09d928e29d48",
+  "profile": "intraday-15m-v1",
+  "startedAt": 1796676559634,
+  "endsAt": 1796762959634,
+  "parameterVersion": "9C8649490FB367551AE159875A9DEF74FAA36BF56CD70E6483010AA652CDD5A3",
+  "financialParametersPreserved": true,
+  "realMoneyEnabled": false,
+  "dailyBudgetUsd": 10,
+  "spentUsdCurrentUtcDay": 0.844228,
+  "reservedUsd": 0.40512,
+  "technical": {
+    "protocol": "closed-technicals-v1",
+    "id": "F959C857A2185C4FF33E",
+    "state": "Ready",
+    "reason": "SMA e envelope percentual calculados pelo backend sobre fechamentos consecutivos de 15m; não são ordens.",
+    "observedAt": 1796695206840,
+    "datasetId": "BINANCE-SPOT-BTCBRL-15m-PUBLIC-v1",
+    "symbol": "BTCBRL",
+    "interval": "15m",
+    "parameterVersion": "9C8649490FB367551AE159875A9DEF74FAA36BF56CD70E6483010AA652CDD5A3",
+    "fastPeriod": 5,
+    "slowPeriod": 20,
+    "firstOpenTime": 1796676300000,
+    "lastCloseTime": 1796695199999,
+    "candleCount": 21,
+    "close": 267630.0,
+    "sma": {
+      "id": "F959C857A2185C4FF33E/sma",
+      "fast": 267880.0,
+      "slow": 270645.9,
+      "previousFast": 267878.8,
+      "previousSlow": 270856.7,
+      "relation": "Below",
+      "cross": "None"
+    },
+    "bands": {
+      "id": "F959C857A2185C4FF33E/bands",
+      "middle": 270645.9,
+      "lower": 267939.441,
+      "upper": 273352.359,
+      "fraction": 0.01,
+      "position": "BelowLower",
+      "distanceFromMeanPct": -1.1143342648087409
+    }
+  },
+  "hourlyComparisonInterval": "1h",
+  "executionDatasetInterval": "1h",
+  "autoEvaluation": {
+    "state": "AlreadyEvaluated",
+    "reason": "Este fechamento já teve uma tentativa. Notícias e reinício não repetem a reunião paga.",
+    "interval": "15m",
+    "closeTime": 1796695199999,
+    "nextCheckAt": null,
+    "attemptState": "Completed",
+    "runId": "45020e74-cbc5-4cb1-ab51-98eb17a29c33"
+  },
+  "firstRejectedRunPreserved": true,
+  "restartDidNotRepeatFirstBar": true,
+  "completedRunId": "45020e74-cbc5-4cb1-ab51-98eb17a29c33",
+  "meetingState": "Completed",
+  "reviewState": "Completed",
+  "action": "BUY",
+  "criterionReason": "Gatilho especializado, notícia compatível ou neutra e memória própria citada conferidos; revisão de risco e limites do motor continuam obrigatórios.",
+  "criterionReviews": [
+    {
+      "agentId": "aegis",
+      "assessment": {
+        "action": "HOLD",
+        "newsEffect": "Neutral",
+        "memoryEffect": "Considered",
+        "reasonCode": "NoEligibleSetup"
+      }
+    },
+    {
+      "agentId": "nova",
+      "assessment": {
+        "action": "HOLD",
+        "newsEffect": "Neutral",
+        "memoryEffect": "Considered",
+        "reasonCode": "NoTechnicalTrigger"
+      }
+    },
+    {
+      "agentId": "lyra",
+      "assessment": {
+        "action": "BUY",
+        "newsEffect": "Neutral",
+        "memoryEffect": "Considered",
+        "reasonCode": "CriteriaMet"
+      }
+    },
+    {
+      "agentId": "aegis",
+      "assessment": {
+        "action": "HOLD",
+        "newsEffect": "Neutral",
+        "memoryEffect": "Considered",
+        "reasonCode": "RiskAllowed"
+      }
+    },
+    {
+      "agentId": "orion",
+      "assessment": {
+        "action": "BUY",
+        "newsEffect": "Neutral",
+        "memoryEffect": "Considered",
+        "reasonCode": "CriteriaMet"
+      }
+    }
+  ],
+  "newsReferences": [
+    {
+      "agent": "aegis",
+      "sourceId": "coindesk",
+      "url": "https://www.coindesk.com/tech/2026/12/07/quantum-safe-bitcoin-payments-now-cost-about-usd1-down-from-as-much-as-usd200"
+    },
+    {
+      "agent": "orion",
+      "sourceId": "coindesk",
+      "url": "https://www.coindesk.com/tech/2026/12/07/quantum-safe-bitcoin-payments-now-cost-about-usd1-down-from-as-much-as-usd200"
+    },
+    {
+      "agent": "macro",
+      "sourceId": "fed",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm"
+    },
+    {
+      "agent": "nomos",
+      "sourceId": "sec",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-124-sec-charges-recently-extradited-russian-national-40-million-fake-cd-investment-scheme"
+    },
+    {
+      "agent": "bit",
+      "sourceId": "coindesk",
+      "url": "https://www.coindesk.com/business/2026/12/07/bitcoin-developers-propose-new-security-upgrade-as-cryptography-fears-rock-markets"
+    },
+    {
+      "agent": "relay",
+      "sourceId": "coinbase-status",
+      "url": "https://status.coinbase.com/incidents/djgtrkkpk9mt"
+    },
+    {
+      "agent": "nova",
+      "sourceId": "coindesk",
+      "url": "https://www.coindesk.com/business/2026/12/07/bitcoin-developers-propose-new-security-upgrade-as-cryptography-fears-rock-markets"
+    },
+    {
+      "agent": "lyra",
+      "sourceId": "coindesk",
+      "url": "https://www.coindesk.com/tech/2026/12/07/quantum-safe-bitcoin-payments-now-cost-about-usd1-down-from-as-much-as-usd200"
+    }
+  ],
+  "memoryReferences": [
+    {
+      "agent": "aegis",
+      "id": "d94c21b1-0600-378b-9d3f-e88907920fae",
+      "state": "Pending"
+    },
+    {
+      "agent": "bit",
+      "id": "e234b8c7-a8c8-ab9a-6854-4b59cf453ad8",
+      "state": "Pending"
+    },
+    {
+      "agent": "bit",
+      "id": "b192b0ce-d1e7-cbdd-09bd-48068c504b3c",
+      "state": "Pending"
+    },
+    {
+      "agent": "nova",
+      "id": "0bf13225-41b0-3a73-1309-874749b3e9ed",
+      "state": "Pending"
+    },
+    {
+      "agent": "lyra",
+      "id": "ee800a08-004f-c52f-9024-12fdc39ce563",
+      "state": "Pending"
+    },
+    {
+      "agent": "orion",
+      "id": "bd1946bc-bab2-a534-ae0f-7783359e8652",
+      "state": "Pending"
+    }
+  ],
+  "technicalReferences": [
+    {
+      "agentId": "aegis",
+      "evidenceId": "F959C857A2185C4FF33E/bands",
+      "kind": "Bands"
+    },
+    {
+      "agentId": "orion",
+      "evidenceId": "F959C857A2185C4FF33E/bands",
+      "kind": "Bands"
+    },
+    {
+      "agentId": "nova",
+      "evidenceId": "F959C857A2185C4FF33E/sma",
+      "kind": "SMA"
+    },
+    {
+      "agentId": "lyra",
+      "evidenceId": "F959C857A2185C4FF33E/bands",
+      "kind": "Bands"
+    }
+  ],
+  "intentStates": [
+    "PendingExecution"
+  ],
+  "orders": 1,
+  "fills": 1,
+  "feeBrl": 0.1474814,
+  "reconciled": true,
+  "anonymousApi": 401,
+  "limitations": [
+    "Technical comparison only; no second wallet or separate performance series.",
+    "Accumulated result includes the earlier hourly phase.",
+    "Memory review retains its prospective 24h horizon; this is not proven intraday skill or profitability.",
+    "Schema guidance is validated by the backend; inconsistent model output is rejected, never normalized into a trade."
+  ],
+  "filledOrders": [
+    {
+      "time": 1796695323116,
+      "side": "BUY",
+      "kind": "AiMarket",
+      "status": "Filled",
+      "price": 268148.0,
+      "quantity": 0.00055,
+      "commission": 0.1474814,
+      "realizedPnl": 0.0,
+      "referencePrice": 268013.0
+    }
+  ],
+  "unknownUsageReservePreservedUsd": 0.40512,
+  "failedProviderRunPreserved": true,
+  "agentTextProtocol": "office-agents-v13"
+}

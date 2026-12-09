@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { login } from './api';
 import { useAuthStore } from '@/stores/authStore';
 
@@ -10,6 +10,7 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const setSession = useAuthStore((s) => s.setSession);
   const navigate = useNavigate();
+  const location = useLocation();
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -18,7 +19,8 @@ export default function LoginPage() {
     try {
       const r = await login(email, password);
       setSession(r.token, r.expiresAt);
-      navigate('/portfolio');
+      const from = location.state?.from;
+      navigate(typeof from === 'string' && from.startsWith('/') && !from.startsWith('//') ? from : '/portfolio');
     } catch (err: any) {
       setError(err?.response?.data?.error ?? 'Erro ao autenticar');
     } finally {

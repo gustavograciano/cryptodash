@@ -1,0 +1,128 @@
+[
+  {
+    "complete_research_passes": 0,
+    "group": "BTCUSDT/donchian",
+    "original_financial_passes": 3,
+    "statistical_passes": 0,
+    "trials": 4
+  },
+  {
+    "complete_research_passes": 0,
+    "group": "BTCUSDT/guide_breakout_1h",
+    "original_financial_passes": 0,
+    "statistical_passes": 0,
+    "trials": 27
+  },
+  {
+    "complete_research_passes": 0,
+    "group": "BTCUSDT/meanrev",
+    "original_financial_passes": 0,
+    "statistical_passes": 0,
+    "trials": 4
+  },
+  {
+    "complete_research_passes": 0,
+    "group": "BTCUSDT/regime",
+    "original_financial_passes": 0,
+    "statistical_passes": 0,
+    "trials": 4
+  },
+  {
+    "complete_research_passes": 0,
+    "group": "BTCUSDT/trend_sma",
+    "original_financial_passes": 5,
+    "statistical_passes": 0,
+    "trials": 7
+  },
+  {
+    "complete_research_passes": 0,
+    "group": "BTCUSDT/tsmom",
+    "original_financial_passes": 8,
+    "statistical_passes": 0,
+    "trials": 10
+  },
+  {
+    "complete_research_passes": 0,
+    "group": "DOGEUSDT/donchian",
+    "original_financial_passes": 1,
+    "statistical_passes": 0,
+    "trials": 4
+  },
+  {
+    "complete_research_passes": 0,
+    "group": "DOGEUSDT/guide_breakout_1h",
+    "original_financial_passes": 0,
+    "statistical_passes": 0,
+    "trials": 27
+  },
+  {
+    "complete_research_passes": 0,
+    "group": "DOGEUSDT/meanrev",
+    "original_financial_passes": 0,
+    "statistical_passes": 0,
+    "trials": 4
+  },
+  {
+    "complete_research_passes": 0,
+    "group": "DOGEUSDT/regime",
+    "original_financial_passes": 0,
+    "statistical_passes": 0,
+    "trials": 4
+  },
+  {
+    "complete_research_passes": 0,
+    "group": "DOGEUSDT/trend_sma",
+    "original_financial_passes": 1,
+    "statistical_passes": 0,
+    "trials": 7
+  },
+  {
+    "complete_research_passes": 0,
+    "group": "DOGEUSDT/tsmom",
+    "original_financial_passes": 1,
+    "statistical_passes": 0,
+    "trials": 5
+  },
+  {
+    "complete_research_passes": 0,
+    "group": "ETHUSDT/donchian",
+    "original_financial_passes": 3,
+    "statistical_passes": 0,
+    "trials": 4
+  },
+  {
+    "complete_research_passes": 0,
+    "group": "ETHUSDT/guide_breakout_1h",
+    "original_financial_passes": 0,
+    "statistical_passes": 0,
+    "trials": 27
+  },
+  {
+    "complete_research_passes": 0,
+    "group": "ETHUSDT/meanrev",
+    "original_financial_passes": 0,
+    "statistical_passes": 0,
+    "trials": 4
+  },
+  {
+    "complete_research_passes": 0,
+    "group": "ETHUSDT/regime",
+    "original_financial_passes": 1,
+    "statistical_passes": 0,
+    "trials": 4
+  },
+  {
+    "complete_research_passes": 0,
+    "group": "ETHUSDT/trend_sma",
+    "original_financial_passes": 2,
+    "statistical_passes": 0,
+    "trials": 7
+  },
+  {
+    "complete_research_passes": 0,
+    "group": "ETHUSDT/tsmom",
+    "original_financial_passes": 2,
+    "statistical_passes": 0,
+    "trials": 5
+  }
+]

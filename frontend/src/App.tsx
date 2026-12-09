@@ -1,12 +1,25 @@
+import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import LoginPage from './features/auth/LoginPage';
 import AuthGuard from './features/auth/AuthGuard';
 import PortfolioPage from './features/portfolio/PortfolioPage';
+const DeterministicDeskPage = lazy(() => import('./features/trading/DeterministicDeskPage'));
+const TradingOfficePage = lazy(() => import('./features/trading/office3d/OfficeExperience'));
+const TradingResearchPage = lazy(() => import('./features/trading/TradingResearchPage'));
 
 export default function App() {
   return (
-    <Routes>
+    <Suspense fallback={<p role="status">Carregando…</p>}><Routes>
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/trading" element={<AuthGuard><DeterministicDeskPage /></AuthGuard>} />
+      <Route path="/trading/lab" element={<Navigate to="/trading" replace />} />
+      <Route path="/trading/performance" element={<Navigate to="/trading" replace />} />
+      <Route path="/trading/signal-financial" element={<Navigate to="/trading" replace />} />
+      <Route path="/trading/parallel" element={<Navigate to="/trading" replace />} />
+      <Route path="/trading/ai-paper" element={<Navigate to="/trading" replace />} />
+      <Route path="/trading/testnet" element={<Navigate to="/trading" replace />} />
+      <Route path="/trading/office" element={<AuthGuard><TradingOfficePage /></AuthGuard>} />
+      <Route path="/trading/research" element={<AuthGuard><TradingResearchPage /></AuthGuard>} />
       <Route
         path="/portfolio"
         element={
@@ -16,6 +29,6 @@ export default function App() {
         }
       />
       <Route path="*" element={<Navigate to="/portfolio" replace />} />
-    </Routes>
+    </Routes></Suspense>
   );
 }

@@ -1,0 +1,52 @@
+{
+  "provider": "Anthropic first-party API",
+  "model": "claude-haiku-4-5-20251001",
+  "protocol": "specialists-v1",
+  "source": "local-demo-authenticated-HTTP",
+  "meeting": "NeedsReview",
+  "actualGenerations": 13,
+  "specialistConsultations": 2,
+  "publicNewsSources": [
+    {
+      "id": "fed",
+      "state": "Ready",
+      "checkedAt": 1796669674526,
+      "availableItems": 2
+    },
+    {
+      "id": "sec",
+      "state": "Ready",
+      "checkedAt": 1796669674620,
+      "availableItems": 6
+    },
+    {
+      "id": "bitcoin-core",
+      "state": "Ready",
+      "checkedAt": 1796669674864,
+      "availableItems": 0
+    },
+    {
+      "id": "coinbase-status",
+      "state": "Ready",
+      "checkedAt": 1796669676307,
+      "availableItems": 6
+    }
+  ],
+  "inputTokens": 64581,
+  "outputTokens": 1775,
+  "recordedCostUsd": 0.073456,
+  "authorizedDailyCapUsd": 5,
+  "reservationAfterCompletionUsd": 0,
+  "duplicateMeetingReused": true,
+  "questionAnswerContinuation": "passed",
+  "newsReferencesValidated": true,
+  "replayBookUnchanged": true,
+  "evidenceCodesValidated": true,
+  "executionGate": "ResearchRejected",
+  "realMoneyEnabled": false,
+  "transcriptSha256": "BA2C23C440AA0656ECB955137A004385840A5FEF6BDDDDD20E2523E11A2EA0EB",
+  "actualRestartPreservedTranscripts": true,
+  "actualRestartNoExtraGenerations": true,
+  "actualRestartBudgetUnchanged": true,
+  "qualityIssue": "Free-form recommendations contained unsupported feed-state and strategy-consensus assertions; superseded by specialists-v2 structured recommendations. Historical database turns preserved."
+}

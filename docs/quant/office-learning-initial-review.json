@@ -1,0 +1,10 @@
+{
+  "protocol": "analysis-v1",
+  "meeting": "NeedsReview",
+  "acceptedAnalyses": 6,
+  "rejectedStages": 4,
+  "actualGenerations": 11,
+  "recordedCostUsd": 0.097807,
+  "realMoneyEnabled": false,
+  "source": "initial-live-analysis-quality-review; no blind retry"
+}

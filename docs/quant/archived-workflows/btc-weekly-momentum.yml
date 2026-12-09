@@ -1,0 +1,40 @@
+name: BTC weekly momentum experiment
+on:
+  push:
+    paths:
+      - 'research/btc-weekly-momentum/**'
+      - 'research/strategy-study/**'
+      - '.github/workflows/btc-weekly-momentum.yml'
+  pull_request:
+    paths:
+      - 'research/btc-weekly-momentum/**'
+      - 'research/strategy-study/**'
+      - '.github/workflows/btc-weekly-momentum.yml'
+permissions:
+  contents: read
+jobs:
+  sealed-development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OfficeAgents__Enabled: 'false'
+      OfficeKnowledge__Enabled: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r research/btc-weekly-momentum/requirements.txt
+      - name: Validate the published freezes before tests
+        run: >-
+          python -I -c "import sys; sys.path.insert(0, 'research/btc-weekly-momentum/scripts');
+          from experiment import boundary, validate_lock;
+          boundary(); print(validate_lock())"
+      - run: python -I -m unittest discover -s research/strategy-study/tests -v
+      - run: python -I -m unittest discover -s research/btc-weekly-momentum/tests -v
+      - name: Replay the single candidate and fixed auxiliary cases
+        if: hashFiles('research/btc-weekly-momentum/results/dev/report.json') != ''
+        run: python -I research/btc-weekly-momentum/scripts/run_experiment.py --output .cache/ci
+      - name: Reconcile every daily mark and compare the published results
+        if: hashFiles('research/btc-weekly-momentum/results/dev/report.json') != ''
+        run: python -I research/btc-weekly-momentum/scripts/weekly_verify.py --results .cache/ci --compare-to results/dev

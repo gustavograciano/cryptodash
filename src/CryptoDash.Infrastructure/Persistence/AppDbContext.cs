@@ -25,6 +25,26 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     protected override void OnModelCreating(ModelBuilder b)
     {
         var isPostgres = Database.IsNpgsql();
+        b.Entity<OfficeLearningNote>(e => {
+            e.ToTable("office_learning_notes"); e.HasKey(x => x.Id);
+            foreach (var property in e.Metadata.GetProperties())
+                property.SetColumnName(System.Text.RegularExpressions.Regex.Replace(property.Name, "([a-z0-9])([A-Z])", "$1_$2").ToLowerInvariant());
+            e.HasIndex(x => new { x.RunId, x.AgentId }).IsUnique();
+            e.HasIndex(x => new { x.UserId, x.AgentId, x.CreatedAt });
+            e.Property(x => x.MarketReturnPct).HasPrecision(20, 6);
+            e.Property(x => x.AgentId).HasMaxLength(40); e.Property(x => x.State).HasMaxLength(32);
+            e.HasOne<OfficeAgentRun>().WithMany().HasForeignKey(x => x.RunId).OnDelete(DeleteBehavior.Restrict);
+        });
+        b.Entity<OfficeNewsFeed>(e => {
+            e.ToTable("office_news_feeds"); e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id").HasMaxLength(40);
+            e.Property(x => x.CheckedAt).HasColumnName("checked_at");
+            e.Property(x => x.SucceededAt).HasColumnName("succeeded_at");
+            e.Property(x => x.State).HasColumnName("state").HasMaxLength(24);
+            e.Property(x => x.ItemsJson).HasColumnName("items_json");
+            e.Property(x => x.ETag).HasColumnName("etag").HasMaxLength(200);
+            e.Property(x => x.LastModified).HasColumnName("last_modified").HasMaxLength(80);
+        });
 
         b.Entity<Coin>(e =>
         {
@@ -169,6 +189,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(u => u.PasswordHash).HasMaxLength(255).IsRequired();
         });
 
+        TradingMapping.Configure(b);
+        SpotTestnetMapping.Configure(b);
+        OfficeAgentMapping.Configure(b);
         base.OnModelCreating(b);
     }
 

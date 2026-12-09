@@ -1,15 +1,22 @@
 bin/
 obj/
+TestResults/
 *.user
 .vs/
 .idea/
 .vscode/
 node_modules/
+__pycache__/
+.cache/
 docs/package-lock.json
 dist/
 .env
 .env.local
 .env.production
+.env.*.local
+*testnet*.env
+*agents*.env
+.env.agents
 *.db
 *.db-shm
 *.db-wal
@@ -22,3 +29,7 @@ backups/
 deploy/letsencrypt/
 *.pem
 *.key
+
+# Private prospective accounting and daily summaries
+reports/
+.cache-development-reference.txt

@@ -1,0 +1,30 @@
+{
+  "provider": "Npgsql",
+  "snapshot": "CF873A185BD5B24B8E00034E49583FCB49928E0C3A45C6FC27A632A683655417",
+  "candles": 744,
+  "fills": 78,
+  "cash": "9719.297574262900",
+  "btc": "0.000000000000",
+  "feesUsdt": "190.009319837100",
+  "equityUsdt": "9719.297574262900",
+  "restart": "passed",
+  "duplicate": "passed",
+  "blockedEntry": "passed",
+  "disconnect": "passed",
+  "anonymous": "401",
+  "aiCalls": 0,
+  "comparisonSameSnapshot": {
+    "trend-sma-v1": {
+      "cash": "9719.297574262900",
+      "btc": "0.000000000000",
+      "feesUsdt": "190.009319837100",
+      "equityUsdt": "9719.297574262900"
+    },
+    "mean-reversion-v1": {
+      "cash": "7472.715661238400",
+      "btc": "0.057690000000",
+      "feesUsdt": "120.918869761600",
+      "equityUsdt": "9929.155861238400"
+    }
+  }
+}

@@ -1,0 +1,212 @@
+[
+  {
+    "first_open": "2020-03-04 00:00:00+00:00",
+    "hold": {
+      "daily_sharpe": 0.06233203097336011,
+      "days": 182,
+      "max_drawdown": -0.4743689141775844,
+      "return": 0.3589055665213723,
+      "sharpe": 1.1908517796608158
+    },
+    "last_close": "2020-09-01 23:59:59.999000+00:00",
+    "last_known_signal_close": "2020-03-03 23:59:59.999000+00:00",
+    "portfolio_reset": false,
+    "selection": "none; fixed lookback and calendar",
+    "strategy": {
+      "daily_sharpe": 0.05918456242804909,
+      "days": 182,
+      "max_drawdown": -0.027041380764040945,
+      "return": 0.04720343958419693,
+      "sharpe": 1.1307194775349316
+    }
+  },
+  {
+    "first_open": "2020-09-02 00:00:00+00:00",
+    "hold": {
+      "daily_sharpe": 0.2109155427383235,
+      "days": 182,
+      "max_drawdown": -0.2517484619719528,
+      "return": 3.0631414103541585,
+      "sharpe": 4.029535786109806
+    },
+    "last_close": "2021-03-02 23:59:59.999000+00:00",
+    "last_known_signal_close": "2020-09-01 23:59:59.999000+00:00",
+    "portfolio_reset": false,
+    "selection": "none; fixed lookback and calendar",
+    "strategy": {
+      "daily_sharpe": 0.1558551548312772,
+      "days": 182,
+      "max_drawdown": -0.11547846718711863,
+      "return": 0.5243413627282376,
+      "sharpe": 2.9776085521657656
+    }
+  },
+  {
+    "first_open": "2021-03-03 00:00:00+00:00",
+    "hold": {
+      "daily_sharpe": 0.017303327846524805,
+      "days": 182,
+      "max_drawdown": -0.531414077860794,
+      "return": -0.027657762643564232,
+      "sharpe": 0.33057961433817584
+    },
+    "last_close": "2021-08-31 23:59:59.999000+00:00",
+    "last_known_signal_close": "2021-03-02 23:59:59.999000+00:00",
+    "portfolio_reset": false,
+    "selection": "none; fixed lookback and calendar",
+    "strategy": {
+      "daily_sharpe": 0.014057927216799174,
+      "days": 182,
+      "max_drawdown": -0.14259784733106107,
+      "return": 0.016188317489802984,
+      "sharpe": 0.2685763223666233
+    }
+  },
+  {
+    "first_open": "2021-09-01 00:00:00+00:00",
+    "hold": {
+      "daily_sharpe": 0.008759568586363906,
+      "days": 182,
+      "max_drawdown": -0.480622155995713,
+      "return": -0.056892555533452405,
+      "sharpe": 0.1673513228630502
+    },
+    "last_close": "2022-03-01 23:59:59.999000+00:00",
+    "last_known_signal_close": "2021-08-31 23:59:59.999000+00:00",
+    "portfolio_reset": false,
+    "selection": "none; fixed lookback and calendar",
+    "strategy": {
+      "daily_sharpe": 0.010660686570487016,
+      "days": 182,
+      "max_drawdown": -0.04890264642595887,
+      "return": 0.006252279397539695,
+      "sharpe": 0.2036721309513631
+    }
+  },
+  {
+    "first_open": "2022-03-02 00:00:00+00:00",
+    "hold": {
+      "daily_sharpe": -0.10797588821692744,
+      "days": 182,
+      "max_drawdown": -0.6000659853103631,
+      "return": -0.5540043942982182,
+      "sharpe": -2.0628764478818304
+    },
+    "last_close": "2022-08-30 23:59:59.999000+00:00",
+    "last_known_signal_close": "2022-03-01 23:59:59.999000+00:00",
+    "portfolio_reset": false,
+    "selection": "none; fixed lookback and calendar",
+    "strategy": {
+      "daily_sharpe": -0.13805412444566098,
+      "days": 182,
+      "max_drawdown": -0.035559135411326936,
+      "return": -0.03383408170760782,
+      "sharpe": -2.637520344169346
+    }
+  },
+  {
+    "first_open": "2022-08-31 00:00:00+00:00",
+    "hold": {
+      "daily_sharpe": 0.044635452474409296,
+      "days": 182,
+      "max_drawdown": -0.2953441145503568,
+      "return": 0.1680782932878906,
+      "sharpe": 0.8527591221571696
+    },
+    "last_close": "2023-02-28 23:59:59.999000+00:00",
+    "last_known_signal_close": "2022-08-30 23:59:59.999000+00:00",
+    "portfolio_reset": false,
+    "selection": "none; fixed lookback and calendar",
+    "strategy": {
+      "daily_sharpe": 0.08788661227781154,
+      "days": 182,
+      "max_drawdown": -0.03763598505106325,
+      "return": 0.09827283087559824,
+      "sharpe": 1.6790713699690334
+    }
+  },
+  {
+    "first_open": "2023-03-01 00:00:00+00:00",
+    "hold": {
+      "daily_sharpe": 0.05385705673522402,
+      "days": 182,
+      "max_drawdown": -0.17521719451221307,
+      "return": 0.19768624168541837,
+      "sharpe": 1.0289376241862844
+    },
+    "last_close": "2023-08-29 23:59:59.999000+00:00",
+    "last_known_signal_close": "2023-02-28 23:59:59.999000+00:00",
+    "portfolio_reset": false,
+    "selection": "none; fixed lookback and calendar",
+    "strategy": {
+      "daily_sharpe": 0.03252784284863307,
+      "days": 182,
+      "max_drawdown": -0.07840476004760533,
+      "return": 0.04290393319742147,
+      "sharpe": 0.6214435650488785
+    }
+  },
+  {
+    "first_open": "2023-08-30 00:00:00+00:00",
+    "hold": {
+      "daily_sharpe": 0.18806478868348805,
+      "days": 182,
+      "max_drawdown": -0.15724933888578418,
+      "return": 1.0578958116403525,
+      "sharpe": 3.5929727428740996
+    },
+    "last_close": "2024-02-27 23:59:59.999000+00:00",
+    "last_known_signal_close": "2023-08-29 23:59:59.999000+00:00",
+    "portfolio_reset": false,
+    "selection": "none; fixed lookback and calendar",
+    "strategy": {
+      "daily_sharpe": 0.1275042817349834,
+      "days": 182,
+      "max_drawdown": -0.05035469132772574,
+      "return": 0.13722323348370424,
+      "sharpe": 2.4359658821862054
+    }
+  },
+  {
+    "first_open": "2024-02-28 00:00:00+00:00",
+    "hold": {
+      "daily_sharpe": 0.02240414978362069,
+      "days": 182,
+      "max_drawdown": -0.2607495770291409,
+      "return": 0.041686025330074594,
+      "sharpe": 0.42803068061451216
+    },
+    "last_close": "2024-08-27 23:59:59.999000+00:00",
+    "last_known_signal_close": "2024-02-27 23:59:59.999000+00:00",
+    "portfolio_reset": false,
+    "selection": "none; fixed lookback and calendar",
+    "strategy": {
+      "daily_sharpe": -0.00407641319232419,
+      "days": 182,
+      "max_drawdown": -0.06935277763386438,
+      "return": -0.007270172306547917,
+      "sharpe": -0.07787976468770602
+    }
+  },
+  {
+    "first_open": "2024-08-28 00:00:00+00:00",
+    "hold": {
+      "daily_sharpe": 0.15910482017980898,
+      "days": 126,
+      "max_drawdown": -0.1257063964767473,
+      "return": 0.572594172986618,
+      "sharpe": 3.0396933214757063
+    },
+    "last_close": "2024-12-31 23:59:59.999000+00:00",
+    "last_known_signal_close": "2024-08-27 23:59:59.999000+00:00",
+    "portfolio_reset": false,
+    "selection": "none; fixed lookback and calendar",
+    "strategy": {
+      "daily_sharpe": 0.10846988107108436,
+      "days": 126,
+      "max_drawdown": -0.037399191138422716,
+      "return": 0.07534232668128049,
+      "sharpe": 2.0723141681089143
+    }
+  }
+]

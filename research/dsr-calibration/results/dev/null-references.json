@@ -1,0 +1,554 @@
+{
+  "conditional_empirical_block_null": {
+    "BTCUSDT/donchian": {
+      "MC_standard_error": 0.013077909173510432,
+      "expected_maximum": 0.39436468152545756,
+      "reference_upper": 0.4247884477281528
+    },
+    "BTCUSDT/guide_breakout_1h": {
+      "MC_standard_error": 0.010073097825533348,
+      "expected_maximum": 1.063499161373198,
+      "reference_upper": 1.086932691084633
+    },
+    "BTCUSDT/meanrev": {
+      "MC_standard_error": 0.010265123187503307,
+      "expected_maximum": 0.5605487159123137,
+      "reference_upper": 0.5844289634163293
+    },
+    "BTCUSDT/regime": {
+      "MC_standard_error": 0.012901486972954746,
+      "expected_maximum": 0.22159306310361845,
+      "reference_upper": 0.25160640989511734
+    },
+    "BTCUSDT/trend_sma": {
+      "MC_standard_error": 0.013208130257736385,
+      "expected_maximum": 0.4643423784147646,
+      "reference_upper": 0.49506908415990414
+    },
+    "BTCUSDT/tsmom": {
+      "MC_standard_error": 0.012787067326482517,
+      "expected_maximum": 0.5507744639396361,
+      "reference_upper": 0.5805216308298159
+    },
+    "DOGEUSDT/donchian": {
+      "MC_standard_error": 0.012843690207391303,
+      "expected_maximum": 0.29009868188268517,
+      "reference_upper": 0.31997757329148907
+    },
+    "DOGEUSDT/guide_breakout_1h": {
+      "MC_standard_error": 0.010377025871978545,
+      "expected_maximum": 1.0435985766899047,
+      "reference_upper": 1.0677391487660488
+    },
+    "DOGEUSDT/meanrev": {
+      "MC_standard_error": 0.01113577127084648,
+      "expected_maximum": 0.5476343530364457,
+      "reference_upper": 0.5735400308581845
+    },
+    "DOGEUSDT/regime": {
+      "MC_standard_error": 0.013623105282868597,
+      "expected_maximum": 0.08220054089927713,
+      "reference_upper": 0.11389262291191304
+    },
+    "DOGEUSDT/trend_sma": {
+      "MC_standard_error": 0.013131047538469567,
+      "expected_maximum": 0.35014951472117184,
+      "reference_upper": 0.38069689924621974
+    },
+    "DOGEUSDT/tsmom": {
+      "MC_standard_error": 0.013085120302597989,
+      "expected_maximum": 0.33247207975035126,
+      "reference_upper": 0.36291262154786874
+    },
+    "ETHUSDT/donchian": {
+      "MC_standard_error": 0.012801389942656123,
+      "expected_maximum": 0.5074978646050319,
+      "reference_upper": 0.5372783508828978
+    },
+    "ETHUSDT/guide_breakout_1h": {
+      "MC_standard_error": 0.01006245742772543,
+      "expected_maximum": 1.0932320190057216,
+      "reference_upper": 1.1166407954503372
+    },
+    "ETHUSDT/meanrev": {
+      "MC_standard_error": 0.01037465379030857,
+      "expected_maximum": 0.5599586453180909,
+      "reference_upper": 0.584093699107085
+    },
+    "ETHUSDT/regime": {
+      "MC_standard_error": 0.013445921751605213,
+      "expected_maximum": 0.25984265056844424,
+      "reference_upper": 0.29112254204981053
+    },
+    "ETHUSDT/trend_sma": {
+      "MC_standard_error": 0.01256047694853024,
+      "expected_maximum": 0.5377874997393101,
+      "reference_upper": 0.5670075385854624
+    },
+    "ETHUSDT/tsmom": {
+      "MC_standard_error": 0.01253910109839767,
+      "expected_maximum": 0.6362327333366953,
+      "reference_upper": 0.6654030445193359
+    }
+  },
+  "grouped_normal": {
+    "BTCUSDT/donchian": {
+      "MC_standard_error": 0.013361142610995374,
+      "expected_maximum": 0.453156201283734,
+      "reference_upper": 0.4842388669915796
+    },
+    "BTCUSDT/guide_breakout_1h": {
+      "MC_standard_error": 0.012995286695226423,
+      "expected_maximum": 0.8851259679428393,
+      "reference_upper": 0.9153575255188304
+    },
+    "BTCUSDT/meanrev": {
+      "MC_standard_error": 0.013259478161981506,
+      "expected_maximum": 0.4543131414338732,
+      "reference_upper": 0.4851593002668898
+    },
+    "BTCUSDT/regime": {
+      "MC_standard_error": 0.013306955293328149,
+      "expected_maximum": 0.45648700069654335,
+      "reference_upper": 0.4874436078531338
+    },
+    "BTCUSDT/trend_sma": {
+      "MC_standard_error": 0.013303960530157827,
+      "expected_maximum": 0.5972287534634677,
+      "reference_upper": 0.6281783937591237
+    },
+    "BTCUSDT/tsmom": {
+      "MC_standard_error": 0.013164235284559489,
+      "expected_maximum": 0.6773378421904767,
+      "reference_upper": 0.707962432958085
+    },
+    "DOGEUSDT/donchian": {
+      "MC_standard_error": 0.013485760736689242,
+      "expected_maximum": 0.4570022716779891,
+      "reference_upper": 0.4883748424976096
+    },
+    "DOGEUSDT/guide_breakout_1h": {
+      "MC_standard_error": 0.012971708882952276,
+      "expected_maximum": 0.8753929691689402,
+      "reference_upper": 0.9055696765514729
+    },
+    "DOGEUSDT/meanrev": {
+      "MC_standard_error": 0.0136670527578802,
+      "expected_maximum": 0.45577817120899555,
+      "reference_upper": 0.48757249033669414
+    },
+    "DOGEUSDT/regime": {
+      "MC_standard_error": 0.01363115118601757,
+      "expected_maximum": 0.44828846347459167,
+      "reference_upper": 0.47999926305691293
+    },
+    "DOGEUSDT/trend_sma": {
+      "MC_standard_error": 0.013184413629959089,
+      "expected_maximum": 0.5792672814454267,
+      "reference_upper": 0.6099388140639571
+    },
+    "DOGEUSDT/tsmom": {
+      "MC_standard_error": 0.01332111807149537,
+      "expected_maximum": 0.5051061896947314,
+      "reference_upper": 0.5360957444002017
+    },
+    "ETHUSDT/donchian": {
+      "MC_standard_error": 0.013407415304674413,
+      "expected_maximum": 0.44884810090397087,
+      "reference_upper": 0.4800384129943828
+    },
+    "ETHUSDT/guide_breakout_1h": {
+      "MC_standard_error": 0.013004712654662739,
+      "expected_maximum": 0.8879957779771281,
+      "reference_upper": 0.9182492636138149
+    },
+    "ETHUSDT/meanrev": {
+      "MC_standard_error": 0.013708839219664495,
+      "expected_maximum": 0.46086100254417267,
+      "reference_upper": 0.49275253151840687
+    },
+    "ETHUSDT/regime": {
+      "MC_standard_error": 0.01349262788475071,
+      "expected_maximum": 0.4529558850661208,
+      "reference_upper": 0.48434443126103477
+    },
+    "ETHUSDT/trend_sma": {
+      "MC_standard_error": 0.012937569149110333,
+      "expected_maximum": 0.5913436861106333,
+      "reference_upper": 0.6214409725959225
+    },
+    "ETHUSDT/tsmom": {
+      "MC_standard_error": 0.013609616743611278,
+      "expected_maximum": 0.5102156823550699,
+      "reference_upper": 0.5418763853330806
+    }
+  },
+  "grouped_t5": {
+    "BTCUSDT/donchian": {
+      "MC_standard_error": 0.014011300598441662,
+      "expected_maximum": 0.40526258209582844,
+      "reference_upper": 0.43785774145556033
+    },
+    "BTCUSDT/guide_breakout_1h": {
+      "MC_standard_error": 0.013823665291622586,
+      "expected_maximum": 0.8513764156217217,
+      "reference_upper": 0.8835350699843401
+    },
+    "BTCUSDT/meanrev": {
+      "MC_standard_error": 0.013284766054449728,
+      "expected_maximum": 0.4093524964426507,
+      "reference_upper": 0.44025748371054974
+    },
+    "BTCUSDT/regime": {
+      "MC_standard_error": 0.013312828959043572,
+      "expected_maximum": 0.4015034991208861,
+      "reference_upper": 0.43247377046722646
+    },
+    "BTCUSDT/trend_sma": {
+      "MC_standard_error": 0.013307163019564515,
+      "expected_maximum": 0.5521021876968111,
+      "reference_upper": 0.5830592780968898
+    },
+    "BTCUSDT/tsmom": {
+      "MC_standard_error": 0.013790176564295882,
+      "expected_maximum": 0.6377153124235836,
+      "reference_upper": 0.6697960603565811
+    },
+    "DOGEUSDT/donchian": {
+      "MC_standard_error": 0.013645353367930753,
+      "expected_maximum": 0.4234640862964575,
+      "reference_upper": 0.4552079250944792
+    },
+    "DOGEUSDT/guide_breakout_1h": {
+      "MC_standard_error": 0.013892418693477623,
+      "expected_maximum": 0.8226924233463767,
+      "reference_upper": 0.8550110220392336
+    },
+    "DOGEUSDT/meanrev": {
+      "MC_standard_error": 0.013270460694627074,
+      "expected_maximum": 0.46102029318954973,
+      "reference_upper": 0.491892001214038
+    },
+    "DOGEUSDT/regime": {
+      "MC_standard_error": 0.013573129665380834,
+      "expected_maximum": 0.44780810586120706,
+      "reference_upper": 0.47938392720234646
+    },
+    "DOGEUSDT/trend_sma": {
+      "MC_standard_error": 0.013439251257957379,
+      "expected_maximum": 0.5431712865551765,
+      "reference_upper": 0.5744356601478264
+    },
+    "DOGEUSDT/tsmom": {
+      "MC_standard_error": 0.01337385287460325,
+      "expected_maximum": 0.4515262704876174,
+      "reference_upper": 0.48263850469018565
+    },
+    "ETHUSDT/donchian": {
+      "MC_standard_error": 0.0133877434479387,
+      "expected_maximum": 0.41833424780988915,
+      "reference_upper": 0.44947879631820553
+    },
+    "ETHUSDT/guide_breakout_1h": {
+      "MC_standard_error": 0.01354674846730109,
+      "expected_maximum": 0.8337376831773625,
+      "reference_upper": 0.8652521326744345
+    },
+    "ETHUSDT/meanrev": {
+      "MC_standard_error": 0.013592146529394408,
+      "expected_maximum": 0.4035416897883355,
+      "reference_upper": 0.43516175097064375
+    },
+    "ETHUSDT/regime": {
+      "MC_standard_error": 0.013585386599592382,
+      "expected_maximum": 0.4223296647551737,
+      "reference_upper": 0.45393399998915834
+    },
+    "ETHUSDT/trend_sma": {
+      "MC_standard_error": 0.013937019903741282,
+      "expected_maximum": 0.5793407018743143,
+      "reference_upper": 0.6117630584978477
+    },
+    "ETHUSDT/tsmom": {
+      "MC_standard_error": 0.013240207647042713,
+      "expected_maximum": 0.4648916104220052,
+      "reference_upper": 0.49569293933356234
+    }
+  },
+  "independent_normal": {
+    "BTCUSDT/donchian": {
+      "MC_standard_error": 0.010067330779206329,
+      "expected_maximum": 1.036014398769366,
+      "reference_upper": 1.0594345123248385
+    },
+    "BTCUSDT/guide_breakout_1h": {
+      "MC_standard_error": 0.007193420756410377,
+      "expected_maximum": 2.0060955557049462,
+      "reference_upper": 2.022829954788703
+    },
+    "BTCUSDT/meanrev": {
+      "MC_standard_error": 0.009833296564052154,
+      "expected_maximum": 1.0282809820563852,
+      "reference_upper": 1.051156650612981
+    },
+    "BTCUSDT/regime": {
+      "MC_standard_error": 0.009917645870231306,
+      "expected_maximum": 1.037345747528033,
+      "reference_upper": 1.0604176419137354
+    },
+    "BTCUSDT/trend_sma": {
+      "MC_standard_error": 0.008961707916488225,
+      "expected_maximum": 1.3442362499955849,
+      "reference_upper": 1.3650843001548822
+    },
+    "BTCUSDT/tsmom": {
+      "MC_standard_error": 0.008364634706981488,
+      "expected_maximum": 1.5418943657658795,
+      "reference_upper": 1.561353415933594
+    },
+    "DOGEUSDT/donchian": {
+      "MC_standard_error": 0.010077010041897478,
+      "expected_maximum": 1.0319478836066653,
+      "reference_upper": 1.0553905144943216
+    },
+    "DOGEUSDT/guide_breakout_1h": {
+      "MC_standard_error": 0.007198962490762019,
+      "expected_maximum": 2.0056047620249293,
+      "reference_upper": 2.0223520531106134
+    },
+    "DOGEUSDT/meanrev": {
+      "MC_standard_error": 0.010095691702395267,
+      "expected_maximum": 1.0321657412107241,
+      "reference_upper": 1.0556518321395632
+    },
+    "DOGEUSDT/regime": {
+      "MC_standard_error": 0.009733627573508487,
+      "expected_maximum": 1.0334308136631594,
+      "reference_upper": 1.0560746174754962
+    },
+    "DOGEUSDT/trend_sma": {
+      "MC_standard_error": 0.008911494893209734,
+      "expected_maximum": 1.3572776979086754,
+      "reference_upper": 1.3780089351080196
+    },
+    "DOGEUSDT/tsmom": {
+      "MC_standard_error": 0.009445092165487138,
+      "expected_maximum": 1.159010570288337,
+      "reference_upper": 1.1809831403676379
+    },
+    "ETHUSDT/donchian": {
+      "MC_standard_error": 0.009935827546545845,
+      "expected_maximum": 1.0358751390655951,
+      "reference_upper": 1.0589893303553386
+    },
+    "ETHUSDT/guide_breakout_1h": {
+      "MC_standard_error": 0.007170172020395216,
+      "expected_maximum": 2.008310042483276,
+      "reference_upper": 2.0249903569194294
+    },
+    "ETHUSDT/meanrev": {
+      "MC_standard_error": 0.009940985091692117,
+      "expected_maximum": 1.0346900275543016,
+      "reference_upper": 1.0578162170882313
+    },
+    "ETHUSDT/regime": {
+      "MC_standard_error": 0.009881670452616398,
+      "expected_maximum": 1.0179054815529154,
+      "reference_upper": 1.0408936846023318
+    },
+    "ETHUSDT/trend_sma": {
+      "MC_standard_error": 0.00877416781605455,
+      "expected_maximum": 1.365780974728636,
+      "reference_upper": 1.386192741373992
+    },
+    "ETHUSDT/tsmom": {
+      "MC_standard_error": 0.009649428889723873,
+      "expected_maximum": 1.1499410368947385,
+      "reference_upper": 1.172388965278056
+    }
+  },
+  "near_duplicate_normal": {
+    "BTCUSDT/donchian": {
+      "MC_standard_error": 0.014252555309030272,
+      "expected_maximum": 0.09959243915477516,
+      "reference_upper": 0.13274884089758723
+    },
+    "BTCUSDT/guide_breakout_1h": {
+      "MC_standard_error": 0.013936784111090145,
+      "expected_maximum": 0.19972854953819225,
+      "reference_upper": 0.23215035762599298
+    },
+    "BTCUSDT/meanrev": {
+      "MC_standard_error": 0.013837600454966353,
+      "expected_maximum": 0.10508998703041875,
+      "reference_upper": 0.1372810594306563
+    },
+    "BTCUSDT/regime": {
+      "MC_standard_error": 0.014167048346624887,
+      "expected_maximum": 0.0995618977831317,
+      "reference_upper": 0.1325193805857363
+    },
+    "BTCUSDT/trend_sma": {
+      "MC_standard_error": 0.013972682497792216,
+      "expected_maximum": 0.1174802626610192,
+      "reference_upper": 0.14998558288440578
+    },
+    "BTCUSDT/tsmom": {
+      "MC_standard_error": 0.014034653622436208,
+      "expected_maximum": 0.15468535167195235,
+      "reference_upper": 0.18733483828940642
+    },
+    "DOGEUSDT/donchian": {
+      "MC_standard_error": 0.01428993635373553,
+      "expected_maximum": 0.0911938429668971,
+      "reference_upper": 0.12443720602358868
+    },
+    "DOGEUSDT/guide_breakout_1h": {
+      "MC_standard_error": 0.014184856990420675,
+      "expected_maximum": 0.20407303085364994,
+      "reference_upper": 0.23707194275688845
+    },
+    "DOGEUSDT/meanrev": {
+      "MC_standard_error": 0.014098802261704936,
+      "expected_maximum": 0.10831374859018301,
+      "reference_upper": 0.1411124672582225
+    },
+    "DOGEUSDT/regime": {
+      "MC_standard_error": 0.013854520924327077,
+      "expected_maximum": 0.10276455556193259,
+      "reference_upper": 0.13499499086009523
+    },
+    "DOGEUSDT/trend_sma": {
+      "MC_standard_error": 0.01388225578885304,
+      "expected_maximum": 0.14447758546860945,
+      "reference_upper": 0.17677254170989887
+    },
+    "DOGEUSDT/tsmom": {
+      "MC_standard_error": 0.014057818499517304,
+      "expected_maximum": 0.11514434656863827,
+      "reference_upper": 0.14784772274864236
+    },
+    "ETHUSDT/donchian": {
+      "MC_standard_error": 0.01398373738943152,
+      "expected_maximum": 0.07415389866197877,
+      "reference_upper": 0.10668493640902821
+    },
+    "ETHUSDT/guide_breakout_1h": {
+      "MC_standard_error": 0.013825989042053725,
+      "expected_maximum": 0.18263793676548423,
+      "reference_upper": 0.21480199697997787
+    },
+    "ETHUSDT/meanrev": {
+      "MC_standard_error": 0.014164659386386842,
+      "expected_maximum": 0.09306493164000913,
+      "reference_upper": 0.1260168568900428
+    },
+    "ETHUSDT/regime": {
+      "MC_standard_error": 0.014056193349546085,
+      "expected_maximum": 0.11088766127291913,
+      "reference_upper": 0.14358725678874268
+    },
+    "ETHUSDT/trend_sma": {
+      "MC_standard_error": 0.013982046196016984,
+      "expected_maximum": 0.1282437125964582,
+      "reference_upper": 0.16077081603930313
+    },
+    "ETHUSDT/tsmom": {
+      "MC_standard_error": 0.014009397310776776,
+      "expected_maximum": 0.1120014752337311,
+      "reference_upper": 0.14459220688425012
+    }
+  },
+  "signed_group_normal": {
+    "BTCUSDT/donchian": {
+      "MC_standard_error": 0.008702584060396475,
+      "expected_maximum": 0.9864115059410553,
+      "reference_upper": 1.0066567438686203
+    },
+    "BTCUSDT/guide_breakout_1h": {
+      "MC_standard_error": 0.0080695547459549,
+      "expected_maximum": 1.4837944530472156,
+      "reference_upper": 1.502567044574924
+    },
+    "BTCUSDT/meanrev": {
+      "MC_standard_error": 0.008765481179865892,
+      "expected_maximum": 0.9912195616079429,
+      "reference_upper": 1.011611120115669
+    },
+    "BTCUSDT/regime": {
+      "MC_standard_error": 0.008863076304853876,
+      "expected_maximum": 0.9999276978807311,
+      "reference_upper": 1.0205462965999896
+    },
+    "BTCUSDT/trend_sma": {
+      "MC_standard_error": 0.008626366616721476,
+      "expected_maximum": 1.1664791734180746,
+      "reference_upper": 1.1865471030575816
+    },
+    "BTCUSDT/tsmom": {
+      "MC_standard_error": 0.008391483899093641,
+      "expected_maximum": 1.235914927026629,
+      "reference_upper": 1.2554364377553333
+    },
+    "DOGEUSDT/donchian": {
+      "MC_standard_error": 0.008697152286768789,
+      "expected_maximum": 0.9963756428772144,
+      "reference_upper": 1.0166082446097484
+    },
+    "DOGEUSDT/guide_breakout_1h": {
+      "MC_standard_error": 0.007966038112945856,
+      "expected_maximum": 1.471530670150936,
+      "reference_upper": 1.490062445979516
+    },
+    "DOGEUSDT/meanrev": {
+      "MC_standard_error": 0.008725659937837584,
+      "expected_maximum": 0.9797450662159181,
+      "reference_upper": 1.0000439866619097
+    },
+    "DOGEUSDT/regime": {
+      "MC_standard_error": 0.008687396937157798,
+      "expected_maximum": 0.9939553781402559,
+      "reference_upper": 1.014165285535962
+    },
+    "DOGEUSDT/trend_sma": {
+      "MC_standard_error": 0.008585598342966358,
+      "expected_maximum": 1.1634729433255113,
+      "reference_upper": 1.1834460317780398
+    },
+    "DOGEUSDT/tsmom": {
+      "MC_standard_error": 0.008512448626353971,
+      "expected_maximum": 1.0469845129447695,
+      "reference_upper": 1.0667874297095699
+    },
+    "ETHUSDT/donchian": {
+      "MC_standard_error": 0.008699969620892697,
+      "expected_maximum": 0.9986098012511171,
+      "reference_upper": 1.0188489570829007
+    },
+    "ETHUSDT/guide_breakout_1h": {
+      "MC_standard_error": 0.00816901510815723,
+      "expected_maximum": 1.4891768295745027,
+      "reference_upper": 1.5081808005043718
+    },
+    "ETHUSDT/meanrev": {
+      "MC_standard_error": 0.009021308837098922,
+      "expected_maximum": 1.0103617053852532,
+      "reference_upper": 1.0313484080195041
+    },
+    "ETHUSDT/regime": {
+      "MC_standard_error": 0.008885747917923523,
+      "expected_maximum": 1.0074402194922787,
+      "reference_upper": 1.028111560270403
+    },
+    "ETHUSDT/trend_sma": {
+      "MC_standard_error": 0.008643712808853036,
+      "expected_maximum": 1.1675321787816617,
+      "reference_upper": 1.1876404616983565
+    },
+    "ETHUSDT/tsmom": {
+      "MC_standard_error": 0.008584506965105543,
+      "expected_maximum": 1.045191212270486,
+      "reference_upper": 1.0651617617984481
+    }
+  }
+}

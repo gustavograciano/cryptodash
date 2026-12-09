@@ -1,6 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <EmbeddedResource Include="..\..\docs\quant\data\BTCUSDT-1h-2024-01.zip" LogicalName="CryptoDash.BinanceDemo.zip" />
+    <EmbeddedResource Include="..\..\docs\quant\research-report.json" LogicalName="CryptoDash.Research.report.json" Condition="Exists('..\..\docs\quant\research-report.json')" />
+    <EmbeddedResource Include="..\..\docs\quant\research-report.sha256" LogicalName="CryptoDash.Research.report.sha256" Condition="Exists('..\..\docs\quant\research-report.sha256')" />
     <ProjectReference Include="..\CryptoDash.Application\CryptoDash.Application.csproj" />
     <ProjectReference Include="..\CryptoDash.Domain\CryptoDash.Domain.csproj" />
   </ItemGroup>
@@ -19,6 +22,7 @@
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.11" />
     <PackageReference Include="Quartz.Extensions.Hosting" Version="3.13.1" />
     <PackageReference Include="Refit.HttpClientFactory" Version="7.2.22" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.2.1" />
   </ItemGroup>
 

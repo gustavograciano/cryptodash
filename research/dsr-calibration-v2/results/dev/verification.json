@@ -1,0 +1,15 @@
+{
+  "verifier": "python -I research/dsr-calibration-v2/scripts/verify_revision.py",
+  "trials_reconciled": 158,
+  "groups_reconciled": 18,
+  "null_validations_reconciled": 14,
+  "actual_return_checkpoints": 12,
+  "calibration_status": "CONDITIONAL_PASS_RESEARCH_ONLY",
+  "legacy_weekly_status": "REJECT",
+  "holdout_opened": false,
+  "real_money_enabled": false,
+  "daily_budget_usd": 10,
+  "research_ai_calls": 0,
+  "protocol_published_before_tests_commit": "c97a594f202abd2406f441ad13c74be498b1b3f3",
+  "freeze_sha256": "6349c5279264bf4040da8da5451537a8e72c49eef97eb31490b40a69b14be8de"
+}

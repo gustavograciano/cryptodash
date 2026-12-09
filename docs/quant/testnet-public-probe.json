@@ -1,0 +1,24 @@
+{
+  "source": "official-Binance-Spot-Testnet",
+  "observedAt": "2026-12-07T13:09:57.4726277+00:00",
+  "host": "https://testnet.binance.vision/",
+  "symbol": "BTCUSDT",
+  "status": "TRADING",
+  "orderTypes": [
+    "LIMIT",
+    "LIMIT_MAKER",
+    "MARKET",
+    "STOP_LOSS",
+    "STOP_LOSS_LIMIT",
+    "TAKE_PROFIT",
+    "TAKE_PROFIT_LIMIT"
+  ],
+  "price": 46809.63000000,
+  "serverTime": 1796649043765,
+  "minNotional": 5.00000000,
+  "quantityStep": 0.00001000,
+  "priceTick": 0.01000000,
+  "realMoneyEnabled": false,
+  "authenticatedAcceptance": "not-executed; testnet credentials required",
+  "partialFillAndLostResponse": "controlled-contract-tests-only"
+}

@@ -75,6 +75,206 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                     b.ToTable("ai_digests", (string)null);
                 });
 
+            modelBuilder.Entity("CryptoDash.Domain.Entities.AiPaperExtension", b =>
+                {
+                    b.Property<Guid>("WalletId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("wallet_id");
+
+                    b.Property<string>("BaselineJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("baseline_json");
+
+                    b.Property<long>("EndsAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("ends_at");
+
+                    b.Property<long>("FrozenAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("frozen_at");
+
+                    b.Property<long>("PreviousEndsAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("previous_ends_at");
+
+                    b.Property<string>("RulesHash")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("rules_hash");
+
+                    b.Property<string>("RulesJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("rules_json");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("WalletId")
+                        .HasName("pk_ai_paper_extensions");
+
+                    b.ToTable("ai_paper_extensions", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.AiPaperIntent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<long>("CreatedAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("DecisionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("decision_id");
+
+                    b.Property<string>("EvidenceJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("evidence_json");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("reason");
+
+                    b.Property<string>("RequestedAction")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("requested_action");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("state");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.Property<Guid>("WalletId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("wallet_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_ai_paper_intents");
+
+                    b.HasIndex("WalletId")
+                        .HasDatabaseName("ix_ai_paper_intents_wallet_id");
+
+                    b.HasIndex("UserId", "WalletId", "CreatedAt")
+                        .HasDatabaseName("ix_ai_paper_intents_user_id_wallet_id_created_at");
+
+                    b.ToTable("ai_paper_intents", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.AiPaperScenario", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("AccountId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("account_id");
+
+                    b.Property<long>("EndsAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("ends_at");
+
+                    b.Property<string>("IdempotencyKey")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("idempotency_key");
+
+                    b.Property<decimal>("InitialBtcBrl")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("initial_btc_brl");
+
+                    b.Property<decimal>("InitialCashBrl")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("initial_cash_brl");
+
+                    b.Property<decimal>("LastEquityBrl")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("last_equity_brl");
+
+                    b.Property<long>("LastMarkAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("last_mark_at");
+
+                    b.Property<decimal>("LastPriceBrl")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("last_price_brl");
+
+                    b.Property<string>("LocalDate")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("local_date");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("name");
+
+                    b.Property<string>("PolicyVersion")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("policy_version");
+
+                    b.Property<decimal>("SeedPrice")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("seed_price");
+
+                    b.Property<decimal>("SeedQuantity")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("seed_quantity");
+
+                    b.Property<string>("SeedQuoteJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("seed_quote_json");
+
+                    b.Property<long>("StartedAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("started_at");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.Property<Guid>("WalletId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("wallet_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_ai_paper_scenarios");
+
+                    b.HasIndex("AccountId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_ai_paper_scenarios_account_id");
+
+                    b.HasIndex("WalletId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_ai_paper_scenarios_wallet_id");
+
+                    b.HasIndex("UserId", "IdempotencyKey")
+                        .IsUnique()
+                        .HasDatabaseName("ix_ai_paper_scenarios_user_id_idempotency_key");
+
+                    b.ToTable("ai_paper_scenarios", (string)null);
+                });
+
             modelBuilder.Entity("CryptoDash.Domain.Entities.AportExecuted", b =>
                 {
                     b.Property<int>("Id")
@@ -372,6 +572,406 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                     b.ToTable("news_cache", (string)null);
                 });
 
+            modelBuilder.Entity("CryptoDash.Domain.Entities.OfficeAgentBudget", b =>
+                {
+                    b.Property<string>("DayUtc")
+                        .HasColumnType("text")
+                        .HasColumnName("day_utc");
+
+                    b.Property<bool>("Halted")
+                        .HasColumnType("boolean")
+                        .HasColumnName("halted");
+
+                    b.Property<long>("ReservedMicros")
+                        .HasColumnType("bigint")
+                        .HasColumnName("reserved_micros");
+
+                    b.Property<long>("SpentMicros")
+                        .HasColumnType("bigint")
+                        .HasColumnName("spent_micros");
+
+                    b.HasKey("DayUtc")
+                        .HasName("pk_office_agent_budgets");
+
+                    b.ToTable("office_agent_budgets", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.OfficeAgentCall", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<long>("ActualMicros")
+                        .HasColumnType("bigint")
+                        .HasColumnName("actual_micros");
+
+                    b.Property<string>("AgentId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("agent_id");
+
+                    b.Property<long>("CreatedAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("DayUtc")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("day_utc");
+
+                    b.Property<int>("InputTokens")
+                        .HasColumnType("integer")
+                        .HasColumnName("input_tokens");
+
+                    b.Property<int>("OutputTokens")
+                        .HasColumnType("integer")
+                        .HasColumnName("output_tokens");
+
+                    b.Property<string>("ProviderRequestId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("provider_request_id");
+
+                    b.Property<long>("ReservedMicros")
+                        .HasColumnType("bigint")
+                        .HasColumnName("reserved_micros");
+
+                    b.Property<Guid>("RunId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("run_id");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("integer")
+                        .HasColumnName("sequence");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("state");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_office_agent_calls");
+
+                    b.HasIndex("DayUtc", "UserId")
+                        .HasDatabaseName("ix_office_agent_calls_day_utc_user_id");
+
+                    b.HasIndex("RunId", "Sequence")
+                        .IsUnique()
+                        .HasDatabaseName("ix_office_agent_calls_run_id_sequence");
+
+                    b.ToTable("office_agent_calls", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.OfficeAgentRun", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("ActiveAgentId")
+                        .HasColumnType("text")
+                        .HasColumnName("active_agent_id");
+
+                    b.Property<long?>("CompletedAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("completed_at");
+
+                    b.Property<string>("ContextJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("context_json");
+
+                    b.Property<Guid?>("CorrelationId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("correlation_id");
+
+                    b.Property<long>("CreatedAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("ExecutionGate")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("execution_gate");
+
+                    b.Property<string>("Fingerprint")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("fingerprint");
+
+                    b.Property<long>("LeaseUntil")
+                        .HasColumnType("bigint")
+                        .HasColumnName("lease_until");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("state");
+
+                    b.Property<string>("TurnsJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("turns_json");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.Property<Guid>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uuid")
+                        .HasColumnName("version");
+
+                    b.Property<Guid>("WalletId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("wallet_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_office_agent_runs");
+
+                    b.HasIndex("State", "CreatedAt")
+                        .HasDatabaseName("ix_office_agent_runs_state_created_at");
+
+                    b.HasIndex("UserId", "Fingerprint")
+                        .IsUnique()
+                        .HasDatabaseName("ix_office_agent_runs_user_id_fingerprint");
+
+                    b.ToTable("office_agent_runs", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.OfficeLearningNote", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("AgentId")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
+                        .HasColumnName("agent_id");
+
+                    b.Property<string>("AnalysisJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("analysis_json");
+
+                    b.Property<long?>("AnchorCloseTime")
+                        .HasColumnType("bigint")
+                        .HasColumnName("anchor_close_time");
+
+                    b.Property<long>("CreatedAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("DatasetId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("dataset_id");
+
+                    b.Property<bool?>("DirectionMatched")
+                        .HasColumnType("boolean")
+                        .HasColumnName("direction_matched");
+
+                    b.Property<string>("Environment")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("environment");
+
+                    b.Property<decimal?>("MarketReturnPct")
+                        .HasPrecision(20, 6)
+                        .HasColumnType("numeric(20,6)")
+                        .HasColumnName("market_return_pct");
+
+                    b.Property<string>("ReviewNote")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("review_note");
+
+                    b.Property<long?>("ReviewedAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("reviewed_at");
+
+                    b.Property<Guid>("RunId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("run_id");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("state");
+
+                    b.Property<string>("StrategyVersion")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("strategy_version");
+
+                    b.Property<string>("Symbol")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("symbol");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.Property<Guid>("WalletId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("wallet_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_office_learning_notes");
+
+                    b.HasIndex("RunId", "AgentId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_office_learning_notes_run_id_agent_id");
+
+                    b.HasIndex("UserId", "AgentId", "CreatedAt")
+                        .HasDatabaseName("ix_office_learning_notes_user_id_agent_id_created_at");
+
+                    b.ToTable("office_learning_notes", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.OfficeNewsFeed", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
+                        .HasColumnName("id");
+
+                    b.Property<long>("CheckedAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("checked_at");
+
+                    b.Property<string>("ETag")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("etag");
+
+                    b.Property<string>("ItemsJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("items_json");
+
+                    b.Property<string>("LastModified")
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)")
+                        .HasColumnName("last_modified");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("character varying(24)")
+                        .HasColumnName("state");
+
+                    b.Property<long?>("SucceededAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("succeeded_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_office_news_feeds");
+
+                    b.ToTable("office_news_feeds", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.ParallelPaperExperiment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<long>("EndsAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("ends_at");
+
+                    b.Property<Guid>("LyraWalletId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("lyra_wallet_id");
+
+                    b.Property<Guid>("NovaWalletId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("nova_wallet_id");
+
+                    b.Property<string>("ParentRulesHash")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("parent_rules_hash");
+
+                    b.Property<Guid>("ParentWalletId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("parent_wallet_id");
+
+                    b.Property<string>("Protocol")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("protocol");
+
+                    b.Property<long>("StartedAt")
+                        .HasColumnType("bigint")
+                        .HasColumnName("started_at");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_parallel_paper_experiments");
+
+                    b.HasIndex("LyraWalletId")
+                        .HasDatabaseName("ix_parallel_paper_experiments_lyra_wallet_id");
+
+                    b.HasIndex("NovaWalletId")
+                        .HasDatabaseName("ix_parallel_paper_experiments_nova_wallet_id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_parallel_paper_experiments_user_id");
+
+                    b.ToTable("parallel_paper_experiments", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.ParallelPaperOrderSlot", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.Property<string>("DayUtc")
+                        .HasColumnType("text")
+                        .HasColumnName("day_utc");
+
+                    b.Property<int>("Slot")
+                        .HasColumnType("integer")
+                        .HasColumnName("slot");
+
+                    b.Property<Guid>("IntentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("intent_id");
+
+                    b.HasKey("UserId", "DayUtc", "Slot")
+                        .HasName("pk_parallel_paper_order_slots");
+
+                    b.HasIndex("IntentId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_parallel_paper_order_slots_intent_id");
+
+                    b.ToTable("parallel_paper_order_slots", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_parallel_slot", "slot >= 0 AND slot < 6");
+                        });
+                });
+
             modelBuilder.Entity("CryptoDash.Domain.Entities.PriceHistory", b =>
                 {
                     b.Property<long>("Id")
@@ -489,6 +1089,245 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                     b.ToTable("price_snapshots", (string)null);
                 });
 
+            modelBuilder.Entity("CryptoDash.Domain.Entities.SpotTestnetOrder", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<bool>("CancelRequested")
+                        .HasColumnType("boolean")
+                        .HasColumnName("cancel_requested");
+
+                    b.Property<string>("ClientOrderId")
+                        .IsRequired()
+                        .HasMaxLength(36)
+                        .HasColumnType("character varying(36)")
+                        .HasColumnName("client_order_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<long?>("ExchangeOrderId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("exchange_order_id");
+
+                    b.Property<decimal>("ExecutedQuantity")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("executed_quantity");
+
+                    b.Property<string>("IdempotencyKey")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("idempotency_key");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("price");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("quantity");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("reason");
+
+                    b.Property<decimal>("ReferencePrice")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("reference_price");
+
+                    b.Property<decimal>("ReservedQuote")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("reserved_quote");
+
+                    b.Property<string>("RiskSnapshotJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("risk_snapshot_json");
+
+                    b.Property<Guid>("SessionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("session_id");
+
+                    b.Property<string>("Side")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("side");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("status");
+
+                    b.Property<decimal>("StopPrice")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("stop_price");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("type");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_spot_testnet_orders");
+
+                    b.HasIndex("ClientOrderId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_spot_testnet_orders_client_order_id");
+
+                    b.HasIndex("SessionId", "IdempotencyKey")
+                        .IsUnique()
+                        .HasDatabaseName("ix_spot_testnet_orders_session_id_idempotency_key");
+
+                    b.ToTable("spot_testnet_orders", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.SpotTestnetSession", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("BalancesJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("balances_json");
+
+                    b.Property<string>("BaselineJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("baseline_json");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("KeyFingerprint")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("key_fingerprint");
+
+                    b.Property<bool>("Paused")
+                        .HasColumnType("boolean")
+                        .HasColumnName("paused");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("reason");
+
+                    b.Property<DateTimeOffset?>("ReconciledAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("reconciled_at");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("state");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.Property<Guid>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uuid")
+                        .HasColumnName("version");
+
+                    b.HasKey("Id")
+                        .HasName("pk_spot_testnet_sessions");
+
+                    b.HasIndex("KeyFingerprint")
+                        .IsUnique()
+                        .HasDatabaseName("ix_spot_testnet_sessions_key_fingerprint");
+
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_spot_testnet_sessions_user_id");
+
+                    b.ToTable("spot_testnet_sessions", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.SpotTestnetTrade", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<decimal>("Commission")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("commission");
+
+                    b.Property<string>("CommissionAsset")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("commission_asset");
+
+                    b.Property<long>("ExchangeTradeId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("exchange_trade_id");
+
+                    b.Property<Guid>("OrderId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("order_id");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("price");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("quantity");
+
+                    b.Property<decimal>("QuoteQuantity")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("quote_quantity");
+
+                    b.Property<Guid>("SessionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("session_id");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("source");
+
+                    b.Property<long>("Time")
+                        .HasColumnType("bigint")
+                        .HasColumnName("time");
+
+                    b.HasKey("Id")
+                        .HasName("pk_spot_testnet_trades");
+
+                    b.HasIndex("OrderId")
+                        .HasDatabaseName("ix_spot_testnet_trades_order_id");
+
+                    b.HasIndex("SessionId", "ExchangeTradeId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_spot_testnet_trades_session_id_exchange_trade_id");
+
+                    b.ToTable("spot_testnet_trades", (string)null);
+                });
+
             modelBuilder.Entity("CryptoDash.Domain.Entities.TargetAllocation", b =>
                 {
                     b.Property<int>("Id")
@@ -522,6 +1361,639 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                         {
                             t.HasCheckConstraint("ck_target_pct_range", "target_pct >= 0 AND target_pct <= 100");
                         });
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingAccount", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Environment")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("environment");
+
+                    b.Property<string>("PauseReason")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("pause_reason");
+
+                    b.Property<bool>("Paused")
+                        .HasColumnType("boolean")
+                        .HasColumnName("paused");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.Property<Guid>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uuid")
+                        .HasColumnName("version");
+
+                    b.HasKey("Id")
+                        .HasName("pk_trading_accounts");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("ix_trading_accounts_user_id");
+
+                    b.ToTable("trading_accounts", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingCandle", b =>
+                {
+                    b.Property<string>("DatasetId")
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("dataset_id");
+
+                    b.Property<long>("OpenTime")
+                        .HasColumnType("bigint")
+                        .HasColumnName("open_time");
+
+                    b.Property<decimal>("Close")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("close");
+
+                    b.Property<long>("CloseTime")
+                        .HasColumnType("bigint")
+                        .HasColumnName("close_time");
+
+                    b.Property<decimal>("High")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("high");
+
+                    b.Property<decimal>("Low")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("low");
+
+                    b.Property<decimal>("Open")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("open");
+
+                    b.Property<DateTimeOffset>("RecordedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("recorded_at");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("source");
+
+                    b.Property<decimal>("Volume")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("volume");
+
+                    b.HasKey("DatasetId", "OpenTime")
+                        .HasName("pk_trading_candles");
+
+                    b.ToTable("trading_candles", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingDataset", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("id");
+
+                    b.Property<string>("BaseAsset")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("base_asset");
+
+                    b.Property<string>("CandlesJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("candles_json");
+
+                    b.Property<string>("Exchange")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("exchange");
+
+                    b.Property<DateTimeOffset>("ImportedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("imported_at");
+
+                    b.Property<string>("Interval")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("interval");
+
+                    b.Property<string>("QuoteAsset")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("quote_asset");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("source");
+
+                    b.Property<string>("SourceChecksum")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("source_checksum");
+
+                    b.Property<string>("Symbol")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("symbol");
+
+                    b.Property<string>("VolumeUnit")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("volume_unit");
+
+                    b.HasKey("Id")
+                        .HasName("pk_trading_datasets");
+
+                    b.ToTable("trading_datasets", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingDecision", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<decimal>("Benchmark")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("benchmark");
+
+                    b.Property<decimal>("Cash")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("cash");
+
+                    b.Property<long>("CloseTime")
+                        .HasColumnType("bigint")
+                        .HasColumnName("close_time");
+
+                    b.Property<decimal>("DrawdownPct")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("drawdown_pct");
+
+                    b.Property<decimal>("Equity")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("equity");
+
+                    b.Property<decimal?>("Fast")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("fast");
+
+                    b.Property<string>("ObservationId")
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("observation_id");
+
+                    b.Property<long>("OpenTime")
+                        .HasColumnType("bigint")
+                        .HasColumnName("open_time");
+
+                    b.Property<decimal>("PlannedLoss")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("planned_loss");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("quantity");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("reason");
+
+                    b.Property<bool>("RiskAllowed")
+                        .HasColumnType("boolean")
+                        .HasColumnName("risk_allowed");
+
+                    b.Property<string>("RiskReason")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("risk_reason");
+
+                    b.Property<string>("Signal")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("signal");
+
+                    b.Property<decimal?>("Slow")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("slow");
+
+                    b.Property<Guid>("WalletId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("wallet_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_trading_decisions");
+
+                    b.HasIndex("ObservationId")
+                        .HasDatabaseName("ix_trading_decisions_observation_id");
+
+                    b.HasIndex("WalletId", "OpenTime")
+                        .IsUnique()
+                        .HasDatabaseName("ix_trading_decisions_wallet_id_open_time");
+
+                    b.ToTable("trading_decisions", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingFill", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<decimal>("AssetDelta")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("asset_delta");
+
+                    b.Property<decimal>("CashDelta")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("cash_delta");
+
+                    b.Property<decimal>("Commission")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("commission");
+
+                    b.Property<string>("CommissionAsset")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("commission_asset");
+
+                    b.Property<string>("ObservationId")
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("observation_id");
+
+                    b.Property<Guid>("OrderId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("order_id");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("price");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("quantity");
+
+                    b.Property<decimal>("RealizedPnl")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("realized_pnl");
+
+                    b.Property<decimal?>("ReferencePrice")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("reference_price");
+
+                    b.Property<long>("Time")
+                        .HasColumnType("bigint")
+                        .HasColumnName("time");
+
+                    b.HasKey("Id")
+                        .HasName("pk_trading_fills");
+
+                    b.HasIndex("ObservationId")
+                        .HasDatabaseName("ix_trading_fills_observation_id");
+
+                    b.HasIndex("OrderId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_trading_fills_order_id");
+
+                    b.ToTable("trading_fills", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingObservation", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("id");
+
+                    b.Property<long>("EventTime")
+                        .HasColumnType("bigint")
+                        .HasColumnName("event_time");
+
+                    b.Property<long>("OpenTime")
+                        .HasColumnType("bigint")
+                        .HasColumnName("open_time");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("price");
+
+                    b.Property<string>("RawPayload")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("raw_payload");
+
+                    b.Property<DateTimeOffset>("ReceivedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("received_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_trading_observations");
+
+                    b.ToTable("trading_observations", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingOrder", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("DecisionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("decision_id");
+
+                    b.Property<long>("EligibleOpenTime")
+                        .HasColumnType("bigint")
+                        .HasColumnName("eligible_open_time");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("kind");
+
+                    b.Property<long?>("NotBeforeEventTime")
+                        .HasColumnType("bigint")
+                        .HasColumnName("not_before_event_time");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("quantity");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("reason");
+
+                    b.Property<decimal>("ReservedCash")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("reserved_cash");
+
+                    b.Property<string>("Side")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("side");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("status");
+
+                    b.Property<decimal>("StopPrice")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("stop_price");
+
+                    b.Property<decimal>("TargetPrice")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("target_price");
+
+                    b.HasKey("Id")
+                        .HasName("pk_trading_orders");
+
+                    b.HasIndex("DecisionId")
+                        .HasDatabaseName("ix_trading_orders_decision_id");
+
+                    b.ToTable("trading_orders", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingPaperSession", b =>
+                {
+                    b.Property<Guid>("AccountId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("account_id");
+
+                    b.Property<DateTimeOffset>("ActivatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("activated_at");
+
+                    b.Property<long>("DuplicateEvents")
+                        .HasColumnType("bigint")
+                        .HasColumnName("duplicate_events");
+
+                    b.Property<bool>("Enabled")
+                        .HasColumnType("boolean")
+                        .HasColumnName("enabled");
+
+                    b.Property<long?>("LastClosedOpenTime")
+                        .HasColumnType("bigint")
+                        .HasColumnName("last_closed_open_time");
+
+                    b.Property<long?>("LastEventTime")
+                        .HasColumnType("bigint")
+                        .HasColumnName("last_event_time");
+
+                    b.Property<decimal>("LastPrice")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("last_price");
+
+                    b.Property<DateTimeOffset?>("LastReceivedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_received_at");
+
+                    b.Property<DateTimeOffset?>("LastRecoveryAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_recovery_at");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("reason");
+
+                    b.Property<int>("Reconnections")
+                        .HasColumnType("integer")
+                        .HasColumnName("reconnections");
+
+                    b.Property<long>("RejectedEvents")
+                        .HasColumnType("bigint")
+                        .HasColumnName("rejected_events");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("state");
+
+                    b.HasKey("AccountId")
+                        .HasName("pk_trading_paper_sessions");
+
+                    b.ToTable("trading_paper_sessions", (string)null);
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingWallet", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("AccountId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("account_id");
+
+                    b.Property<decimal>("BenchmarkCash")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("benchmark_cash");
+
+                    b.Property<string>("BenchmarkObservationId")
+                        .HasColumnType("text")
+                        .HasColumnName("benchmark_observation_id");
+
+                    b.Property<decimal>("BenchmarkQuantity")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("benchmark_quantity");
+
+                    b.Property<decimal>("Cash")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("cash");
+
+                    b.Property<decimal>("CostBasis")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("cost_basis");
+
+                    b.Property<string>("DatasetId")
+                        .IsRequired()
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("dataset_id");
+
+                    b.Property<string>("FeedReason")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("feed_reason");
+
+                    b.Property<string>("FeedState")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("feed_state");
+
+                    b.Property<decimal>("Fees")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("fees");
+
+                    b.Property<decimal>("HighWater")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("high_water");
+
+                    b.Property<decimal>("InitialAssetCost")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasDefaultValue(0m)
+                        .HasColumnName("initial_asset_cost");
+
+                    b.Property<decimal>("InitialCash")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("initial_cash");
+
+                    b.Property<decimal>("InitialQuantity")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasDefaultValue(0m)
+                        .HasColumnName("initial_quantity");
+
+                    b.Property<long?>("LastOpenTime")
+                        .HasColumnType("bigint")
+                        .HasColumnName("last_open_time");
+
+                    b.Property<decimal>("LockedCash")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("locked_cash");
+
+                    b.Property<decimal>("LockedQuantity")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("locked_quantity");
+
+                    b.Property<string>("ParametersJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("parameters_json");
+
+                    b.Property<Guid?>("PositionDecisionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("position_decision_id");
+
+                    b.Property<decimal>("PositionStop")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("position_stop");
+
+                    b.Property<decimal>("PositionTarget")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("position_target");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("quantity");
+
+                    b.Property<string>("QuoteAsset")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("USDT")
+                        .HasColumnName("quote_asset");
+
+                    b.Property<decimal>("RealizedPnl")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)")
+                        .HasColumnName("realized_pnl");
+
+                    b.Property<string>("StrategyVersion")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("strategy_version");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_trading_wallets");
+
+                    b.HasIndex("AccountId")
+                        .HasDatabaseName("ix_trading_wallets_account_id");
+
+                    b.HasIndex("DatasetId")
+                        .HasDatabaseName("ix_trading_wallets_dataset_id");
+
+                    b.ToTable("trading_wallets", (string)null);
                 });
 
             modelBuilder.Entity("CryptoDash.Domain.Entities.Transaction", b =>
@@ -619,6 +2091,50 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                     b.ToTable("users", (string)null);
                 });
 
+            modelBuilder.Entity("CryptoDash.Domain.Entities.AiPaperExtension", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.TradingWallet", null)
+                        .WithOne()
+                        .HasForeignKey("CryptoDash.Domain.Entities.AiPaperExtension", "WalletId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_ai_paper_extensions_trading_wallets_wallet_id");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.AiPaperIntent", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.OfficeAgentRun", null)
+                        .WithMany()
+                        .HasForeignKey("Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_ai_paper_intents_office_agent_run_id");
+
+                    b.HasOne("CryptoDash.Domain.Entities.TradingWallet", null)
+                        .WithMany()
+                        .HasForeignKey("WalletId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_ai_paper_intents_trading_wallets_wallet_id");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.AiPaperScenario", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.TradingAccount", null)
+                        .WithOne("AiScenario")
+                        .HasForeignKey("CryptoDash.Domain.Entities.AiPaperScenario", "AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_ai_paper_scenarios_trading_accounts_account_id");
+
+                    b.HasOne("CryptoDash.Domain.Entities.TradingWallet", null)
+                        .WithMany()
+                        .HasForeignKey("WalletId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_ai_paper_scenarios_trading_wallets_wallet_id");
+                });
+
             modelBuilder.Entity("CryptoDash.Domain.Entities.AportExecuted", b =>
                 {
                     b.HasOne("CryptoDash.Domain.Entities.AportPlan", "Plan")
@@ -641,6 +2157,53 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_holdings_coins_coin_id");
 
                     b.Navigation("Coin");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.OfficeAgentCall", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.OfficeAgentRun", null)
+                        .WithMany()
+                        .HasForeignKey("RunId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_office_agent_calls_office_agent_runs_run_id");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.OfficeLearningNote", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.OfficeAgentRun", null)
+                        .WithMany()
+                        .HasForeignKey("RunId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_office_learning_notes_office_agent_run_run_id");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.ParallelPaperExperiment", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.TradingWallet", null)
+                        .WithMany()
+                        .HasForeignKey("LyraWalletId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_parallel_paper_experiments_trading_wallets_lyra_wallet_id");
+
+                    b.HasOne("CryptoDash.Domain.Entities.TradingWallet", null)
+                        .WithMany()
+                        .HasForeignKey("NovaWalletId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_parallel_paper_experiments_trading_wallets_nova_wallet_id");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.ParallelPaperOrderSlot", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.AiPaperIntent", null)
+                        .WithOne()
+                        .HasForeignKey("CryptoDash.Domain.Entities.ParallelPaperOrderSlot", "IntentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_parallel_paper_order_slots_ai_paper_intent_intent_id");
                 });
 
             modelBuilder.Entity("CryptoDash.Domain.Entities.PriceHistory", b =>
@@ -667,6 +2230,36 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                     b.Navigation("Coin");
                 });
 
+            modelBuilder.Entity("CryptoDash.Domain.Entities.SpotTestnetOrder", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.SpotTestnetSession", null)
+                        .WithMany("Orders")
+                        .HasForeignKey("SessionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_spot_testnet_orders_spot_testnet_sessions_session_id");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.SpotTestnetSession", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_spot_testnet_sessions_users_user_id");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.SpotTestnetTrade", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.SpotTestnetOrder", null)
+                        .WithMany("Trades")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_spot_testnet_trades_spot_testnet_orders_order_id");
+                });
+
             modelBuilder.Entity("CryptoDash.Domain.Entities.TargetAllocation", b =>
                 {
                     b.HasOne("CryptoDash.Domain.Entities.Coin", "Coin")
@@ -677,6 +2270,95 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_target_allocations_coins_coin_id");
 
                     b.Navigation("Coin");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingAccount", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_trading_accounts_users_user_id");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingCandle", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.TradingDataset", null)
+                        .WithMany()
+                        .HasForeignKey("DatasetId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_trading_candles_trading_datasets_dataset_id");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingDecision", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.TradingObservation", null)
+                        .WithMany()
+                        .HasForeignKey("ObservationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_trading_decisions_trading_observation_observation_id");
+
+                    b.HasOne("CryptoDash.Domain.Entities.TradingWallet", null)
+                        .WithMany("Decisions")
+                        .HasForeignKey("WalletId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_trading_decisions_trading_wallets_wallet_id");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingFill", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.TradingObservation", null)
+                        .WithMany()
+                        .HasForeignKey("ObservationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_trading_fills_trading_observation_observation_id");
+
+                    b.HasOne("CryptoDash.Domain.Entities.TradingOrder", null)
+                        .WithMany("Fills")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_trading_fills_trading_orders_order_id");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingOrder", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.TradingDecision", null)
+                        .WithMany("Orders")
+                        .HasForeignKey("DecisionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_trading_orders_trading_decisions_decision_id");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingPaperSession", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.TradingAccount", null)
+                        .WithOne("Paper")
+                        .HasForeignKey("CryptoDash.Domain.Entities.TradingPaperSession", "AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_trading_paper_sessions_trading_accounts_account_id");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingWallet", b =>
+                {
+                    b.HasOne("CryptoDash.Domain.Entities.TradingAccount", null)
+                        .WithMany("Wallets")
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_trading_wallets_trading_accounts_account_id");
+
+                    b.HasOne("CryptoDash.Domain.Entities.TradingDataset", null)
+                        .WithMany()
+                        .HasForeignKey("DatasetId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_trading_wallets_trading_datasets_dataset_id");
                 });
 
             modelBuilder.Entity("CryptoDash.Domain.Entities.Transaction", b =>
@@ -702,6 +2384,40 @@ namespace CryptoDash.Infrastructure.Persistence.Migrations
                     b.Navigation("TargetAllocation");
 
                     b.Navigation("Transactions");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.SpotTestnetOrder", b =>
+                {
+                    b.Navigation("Trades");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.SpotTestnetSession", b =>
+                {
+                    b.Navigation("Orders");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingAccount", b =>
+                {
+                    b.Navigation("AiScenario");
+
+                    b.Navigation("Paper");
+
+                    b.Navigation("Wallets");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingDecision", b =>
+                {
+                    b.Navigation("Orders");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingOrder", b =>
+                {
+                    b.Navigation("Fills");
+                });
+
+            modelBuilder.Entity("CryptoDash.Domain.Entities.TradingWallet", b =>
+                {
+                    b.Navigation("Decisions");
                 });
 #pragma warning restore 612, 618
         }

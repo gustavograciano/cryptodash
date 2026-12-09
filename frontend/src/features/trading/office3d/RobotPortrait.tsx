@@ -1,0 +1,3 @@
+export default function RobotPortrait({ color, size = 42 }: { color: string; size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="8" width="28" height="24" rx="10" fill={color} /><rect x="5" y="15" width="6" height="12" rx="3" fill="#bfc9c7" /><rect x="37" y="15" width="6" height="12" rx="3" fill="#bfc9c7" /><rect x="13" y="16" width="22" height="11" rx="5" fill="#0b1921" /><path d="M18 21h3m6 0h3" stroke="#8ef5e4" strokeWidth="2" strokeLinecap="round" /><path d="M15 34h18l4 10H11z" fill={color} /><rect x="21" y="35" width="6" height="3" rx="1" fill="#e3c282" /></svg>;
+}

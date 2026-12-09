@@ -1,0 +1,12 @@
+{
+  "deadlineEpochMs": 1797367759634,
+  "deadlineLocal": "2026-12-15T17:49:19.634-03:00",
+  "globalDailyBudgetUsd": 10,
+  "fxUsdBrl": "5.6878",
+  "fxDate": "2026-12-07",
+  "phases": [
+    { "id": "original-15m", "runtime": "interactive-office", "database": "cryptodash-office-demo-runtime.db", "wallets": ["af2d02c3-165b-4d23-bb92-d82efdf17539"], "costSource": "local" },
+    { "id": "split-v1-15m", "runtime": "parallel-strategies", "database": "cryptodash-parallel-nova-lyra.db", "wallets": ["0e6aa416-b402-414a-87ae-76b8a68955b5", "79f2564d-df9f-4c66-a39f-bf53f818184a"], "costSource": "shared" },
+    { "id": "split-v2-15m", "runtime": "signal-financial-v2", "database": "cryptodash-signal-financial-v2.db", "wallets": ["f1257c7a-3e05-4128-8766-4ce79142f24d", "81f79906-dac5-4833-bd4d-4d7d51dd081e"], "costSource": "shared" }
+  ]
+}

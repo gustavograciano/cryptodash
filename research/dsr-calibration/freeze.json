@@ -1,0 +1,20 @@
+{
+  "files": {
+    "btc-weekly-momentum/freeze.json": "b0eddf1a040d7e88df4be2297de1be70096858d599b4e951e410d703aeb437c0",
+    "btc-weekly-momentum/results/dev/registry.json": "53bc6c03cafde790336b10c6a5167160e8430d91bf799e19ba47a2041c051493",
+    "btc-weekly-momentum/results/dev/report.json": "2e8529f0a24c510496219f30eed0c0ae9eab04009ac8f78299b846c3877c83bc",
+    "btc-weekly-momentum/results/dev/returns.jsonl.gz": "5974bbd6965e662f8b030ff4d1c2e2fefa555e479580171bca652d45d6b0652f",
+    "dsr-calibration/PROTOCOL.md": "c4846a5fe1c516628bccdfbdfbcc05860eedf97f98dbf705a565086f6d5fd9f2",
+    "dsr-calibration/groups.json": "a853a1da2ce3609aeab05252250d460ef72493a0fe5831ff6f53aafb69441ceb",
+    "dsr-calibration/policy.json": "9cf55766d94509d1c39530b07b5f5551e7e69125bab4d52bf06634a8c88515a6",
+    "dsr-calibration/requirements.txt": "7eacebe1b298ee8748ad94d57da200e5950361c3d249041781857b244247bbb2",
+    "dsr-calibration/scripts/calibration.py": "5e47cda58da3254977a78316b7bec7418086d2182e619f312ec6870a137a96a2",
+    "dsr-calibration/scripts/freeze_protocol.py": "6d0c84132c303b8a562644b9e85cf380929d6729185417aad1021e8fd2ecce91",
+    "dsr-calibration/scripts/run_calibration.py": "1c57ec5c2235d805544dc6622a8438e24e0d43bb738a52e717336932a018e621",
+    "dsr-calibration/scripts/verify_calibration.py": "0e18dd935fa0e7e791176d4e78a370c4854c3878b8167e9625a6fdf82fdd1e69",
+    "dsr-calibration/tests/test_calibration.py": "df6c71f8a59b8762244874f1645cd28fc818b9baf73331d65349c99650e076bf"
+  },
+  "groups_use_metadata_only": true,
+  "holdout_allowed": false,
+  "protocol": "dsr-group-correlation-calibration-v1"
+}

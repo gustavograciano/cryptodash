@@ -1,0 +1,70 @@
+{
+  "protocol": "crypto-news-live-verification-v1",
+  "softwareCommit": "dedfc7bfc8b1cd0291bce6b2f435b560f8c40e4c",
+  "source": "owned-local-runtime-read-only-audit",
+  "observedAt": 1796681949333,
+  "newsProtocol": "crypto-news-v1",
+  "sourceCount": 8,
+  "editorialSources": [
+    {
+      "id": "coindesk",
+      "state": "Unavailable",
+      "availableItems": 0
+    },
+    {
+      "id": "cointelegraph",
+      "state": "Ready",
+      "availableItems": 17
+    },
+    {
+      "id": "decrypt",
+      "state": "Ready",
+      "availableItems": 13
+    },
+    {
+      "id": "bitcoin-magazine",
+      "state": "Ready",
+      "availableItems": 11
+    }
+  ],
+  "snapshotItems": 14,
+  "snapshotEditorialItems": 8,
+  "snapshotEditorialSourceIds": [
+    "bitcoin-magazine",
+    "coindesk",
+    "cointelegraph",
+    "decrypt"
+  ],
+  "pollSeconds": 120,
+  "freshnessSeconds": 600,
+  "maxItemsPerCall": 8,
+  "meetingRecordedState": "Completed",
+  "meetingReviewState": "Completed",
+  "action": "HOLD",
+  "riskStance": "Veto",
+  "actualNewsCitations": 8,
+  "actualCitedSourceIds": [
+    "coinbase-status",
+    "cointelegraph",
+    "sec"
+  ],
+  "actualMemoryCitations": 4,
+  "finalAnalystExplicitMemoryIds": 0,
+  "auditWarnings": [
+    "Orion não citou explicitamente memória na análise final. Contexto disponível não comprova uso de cada caso.",
+    "Há memória citada sem resultado prospectivo revisado; ela não demonstra acerto nem aprendizado com lucro.",
+    "Bitcoin Core · publicações: consulta respondeu, mas não havia itens na janela selecionada. Isso não significa indisponibilidade da fonte."
+  ],
+  "openingAndDeadlinePreserved": true,
+  "startedAt": 1796676559634,
+  "endsAt": 1796762959634,
+  "durationHours": 24,
+  "initialBtcBrl": 500,
+  "initialCashBrl": 1000,
+  "reconciled": true,
+  "dailyCapUsd": 5,
+  "spentUsdGlobal": 2.106051,
+  "reservedUsd": 0,
+  "realMoneyEnabled": false,
+  "interpretation": "Four editorial sources supplied context; only the sources explicitly cited above establish recorded use. HOLD does not demonstrate profitability or validated learning. Software changed during the observation window."
+}

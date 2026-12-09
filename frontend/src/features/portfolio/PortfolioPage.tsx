@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { portfolioApi } from './api';
 import { formatBRL, formatPct } from '@/lib/format';
@@ -43,6 +44,8 @@ export default function PortfolioPage() {
             )}
           </div>
           <div className="flex items-center gap-2">
+            <Link className="btn-ghost" to="/trading">Mesa quantitativa</Link>
+            <Link className="btn-ghost" to="/trading/office">Escritório virtual</Link>
             <button className="btn-primary" onClick={() => setOpenModal(true)}>+ Transação</button>
             <button className="btn-ghost" onClick={logout}>Sair</button>
           </div>

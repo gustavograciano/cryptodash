@@ -1,0 +1,1606 @@
+[
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 10,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.3556348953482335,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L10:A1:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 10,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.2509042399365511,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L10:A1:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 10,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.1691214178359367,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L10:A1:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 10,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.17937735739692806,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L10:A1.5:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 10,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.12803556008835465,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L10:A1.5:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 10,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.048663898665269524,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L10:A1.5:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 10,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.11388028860519732,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L10:A2:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 10,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.054471052413539986,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L10:A2:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 10,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.025388254295471074,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L10:A2:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 20,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.2909242290031416,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L20:A1:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 20,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.21311602528864984,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L20:A1:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 20,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.1459084276034138,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L20:A1:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 20,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.16676079760695833,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L20:A1.5:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 20,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.12002316030315904,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L20:A1.5:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 20,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.05780802937390652,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L20:A1.5:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 20,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.09285748063211391,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L20:A2:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 20,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.0538114127333105,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L20:A2:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 20,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.015688084395874696,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L20:A2:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 40,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.22706675139068933,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L40:A1:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 40,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.15776651324567692,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L40:A1:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 40,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.10742003259896431,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L40:A1:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 40,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.13890022237177835,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L40:A1.5:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 40,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.08852694536319994,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L40:A1.5:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 40,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.04790855454489436,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L40:A1.5:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 40,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.06659764373455508,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L40:A2:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 40,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.041760070847140215,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L40:A2:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 40,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.0017923761393593175,
+    "kind": "guide-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "guide:BTCUSDT:L40:A2:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 10,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.21743779232737287,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L10:A1:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 10,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.1486375490407756,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L10:A1:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 10,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.14774695442449567,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L10:A1:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 10,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.10288628965423514,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L10:A1.5:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 10,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.1129389724913898,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L10:A1.5:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 10,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.07643959127620135,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L10:A1.5:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 10,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.1165245483969079,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L10:A2:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 10,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.08391766069030841,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L10:A2:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 10,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.05671316746593502,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L10:A2:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 20,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.19872558856479106,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L20:A1:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 20,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.14061377011893744,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L20:A1:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 20,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.1348896448669382,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L20:A1:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 20,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.10281056246090471,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L20:A1.5:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 20,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.09383216793039928,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L20:A1.5:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 20,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.0505822965424764,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L20:A1.5:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 20,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.09584561304870232,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L20:A2:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 20,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.05690190657068023,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L20:A2:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 20,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.05226516066597084,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L20:A2:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 40,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.18588296662798465,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L40:A1:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 40,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.13413858179224705,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L40:A1:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 40,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.13051168345337544,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L40:A1:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 40,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.08143122037070356,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L40:A1.5:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 40,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.08204347092939598,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L40:A1.5:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 40,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.040337957505493356,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L40:A1.5:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 40,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.0824861055492251,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L40:A2:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 40,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.07144505690967183,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L40:A2:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 40,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.04754144609464597,
+    "kind": "guide-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "guide:DOGEUSDT:L40:A2:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 10,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.2923929154851669,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L10:A1:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 10,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.21484331912564972,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L10:A1:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 10,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.12792800491769896,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L10:A1:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 10,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.17331796086035423,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L10:A1.5:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 10,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.11413609360966474,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L10:A1.5:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 10,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.06657655140013695,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L10:A1.5:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 10,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.0750360027159498,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L10:A2:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 10,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.07200965933581593,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L10:A2:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 10,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.03052521713377627,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L10:A2:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 20,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.24467322925125778,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L20:A1:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 20,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.16446755851723643,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L20:A1:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 20,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.11210194977706195,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L20:A1:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 20,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.15444620099873468,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L20:A1.5:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 20,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.12209914194953282,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L20:A1.5:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 20,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.08093630988599518,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L20:A1.5:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 20,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.09474470204325411,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L20:A2:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 20,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.06518817997995932,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L20:A2:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 20,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.04960653943402004,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L20:A2:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 40,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.19737788266928433,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L40:A1:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 40,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.1295205128843449,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L40:A1:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.0,
+      "lookback": 40,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.08008817386164534,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L40:A1:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 40,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.0966894820297333,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L40:A1.5:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 40,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.06007463948622057,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L40:A1.5:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 1.5,
+      "lookback": 40,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.029233809143781663,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L40:A1.5:R3"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 40,
+      "nominal_r": 1.5
+    },
+    "daily_sharpe": -0.03960709526181279,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L40:A2:R1.5"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 40,
+      "nominal_r": 2.0
+    },
+    "daily_sharpe": -0.03568521923121581,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L40:A2:R2"
+  },
+  {
+    "configuration": {
+      "atr_multiple": 2.0,
+      "lookback": 40,
+      "nominal_r": 3.0
+    },
+    "daily_sharpe": -0.006124186038518389,
+    "kind": "guide-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "guide:ETHUSDT:L40:A2:R3"
+  },
+  {
+    "configuration": {
+      "variant": "trend_sma:SMA50"
+    },
+    "daily_sharpe": 0.06798102295658164,
+    "kind": "daily-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:trend_sma:SMA50"
+  },
+  {
+    "configuration": {
+      "variant": "trend_sma:SMA100"
+    },
+    "daily_sharpe": 0.056720496667202934,
+    "kind": "daily-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:trend_sma:SMA100"
+  },
+  {
+    "configuration": {
+      "variant": "trend_sma:SMA150"
+    },
+    "daily_sharpe": 0.04954595168949446,
+    "kind": "daily-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:trend_sma:SMA150"
+  },
+  {
+    "configuration": {
+      "variant": "trend_sma:SMA200"
+    },
+    "daily_sharpe": 0.03848783908177494,
+    "kind": "daily-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:trend_sma:SMA200"
+  },
+  {
+    "configuration": {
+      "variant": "trend_sma:X20/100"
+    },
+    "daily_sharpe": 0.04872831104786937,
+    "kind": "daily-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:trend_sma:X20/100"
+  },
+  {
+    "configuration": {
+      "variant": "trend_sma:X50/200"
+    },
+    "daily_sharpe": 0.03344171986416575,
+    "kind": "daily-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:trend_sma:X50/200"
+  },
+  {
+    "configuration": {
+      "variant": "tsmom:L30"
+    },
+    "daily_sharpe": 0.06841004492844377,
+    "kind": "daily-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:tsmom:L30"
+  },
+  {
+    "configuration": {
+      "variant": "tsmom:L60"
+    },
+    "daily_sharpe": 0.0632706909852172,
+    "kind": "daily-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:tsmom:L60"
+  },
+  {
+    "configuration": {
+      "variant": "tsmom:L90"
+    },
+    "daily_sharpe": 0.05185129771928592,
+    "kind": "daily-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:tsmom:L90"
+  },
+  {
+    "configuration": {
+      "variant": "tsmom:L180"
+    },
+    "daily_sharpe": 0.031203163867980502,
+    "kind": "daily-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:tsmom:L180"
+  },
+  {
+    "configuration": {
+      "variant": "donchian:20/10"
+    },
+    "daily_sharpe": 0.06303002249203919,
+    "kind": "daily-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:donchian:20/10"
+  },
+  {
+    "configuration": {
+      "variant": "donchian:55/20"
+    },
+    "daily_sharpe": 0.04459298195506194,
+    "kind": "daily-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:donchian:55/20"
+  },
+  {
+    "configuration": {
+      "variant": "donchian:100/50"
+    },
+    "daily_sharpe": 0.040852733961917534,
+    "kind": "daily-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:donchian:100/50"
+  },
+  {
+    "configuration": {
+      "variant": "meanrev:RSI2<5"
+    },
+    "daily_sharpe": 0.015578371996125641,
+    "kind": "daily-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:meanrev:RSI2<5"
+  },
+  {
+    "configuration": {
+      "variant": "meanrev:RSI2<10"
+    },
+    "daily_sharpe": 0.02082891985490644,
+    "kind": "daily-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:meanrev:RSI2<10"
+  },
+  {
+    "configuration": {
+      "variant": "meanrev:RSI2<20"
+    },
+    "daily_sharpe": 0.011707336189991091,
+    "kind": "daily-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:meanrev:RSI2<20"
+  },
+  {
+    "configuration": {
+      "variant": "regime:SMA200&breadth>0.4"
+    },
+    "daily_sharpe": 0.03379251792218049,
+    "kind": "daily-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:regime:SMA200&breadth>0.4"
+  },
+  {
+    "configuration": {
+      "variant": "regime:SMA200&breadth>0.5"
+    },
+    "daily_sharpe": 0.032793891983611004,
+    "kind": "daily-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:regime:SMA200&breadth>0.5"
+  },
+  {
+    "configuration": {
+      "variant": "regime:SMA200&breadth>0.6"
+    },
+    "daily_sharpe": 0.03707076753213109,
+    "kind": "daily-fixed",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:BTCUSDT:regime:SMA200&breadth>0.6"
+  },
+  {
+    "configuration": {
+      "family": "donchian"
+    },
+    "daily_sharpe": 0.06729290290998667,
+    "kind": "adaptive-walkforward",
+    "symbol": "BTCUSDT",
+    "trial_id": "walkforward:BTCUSDT:donchian"
+  },
+  {
+    "configuration": {
+      "family": "meanrev"
+    },
+    "daily_sharpe": 0.022282150147168774,
+    "kind": "adaptive-walkforward",
+    "symbol": "BTCUSDT",
+    "trial_id": "walkforward:BTCUSDT:meanrev"
+  },
+  {
+    "configuration": {
+      "family": "regime"
+    },
+    "daily_sharpe": 0.030031283292493285,
+    "kind": "adaptive-walkforward",
+    "symbol": "BTCUSDT",
+    "trial_id": "walkforward:BTCUSDT:regime"
+  },
+  {
+    "configuration": {
+      "family": "trend_sma"
+    },
+    "daily_sharpe": 0.06831578587204998,
+    "kind": "adaptive-walkforward",
+    "symbol": "BTCUSDT",
+    "trial_id": "walkforward:BTCUSDT:trend_sma"
+  },
+  {
+    "configuration": {
+      "family": "tsmom"
+    },
+    "daily_sharpe": 0.08225033852163717,
+    "kind": "adaptive-walkforward",
+    "symbol": "BTCUSDT",
+    "trial_id": "walkforward:BTCUSDT:tsmom"
+  },
+  {
+    "configuration": {
+      "variant": "trend_sma:SMA50"
+    },
+    "daily_sharpe": 0.041090439883971965,
+    "kind": "daily-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "daily:DOGEUSDT:trend_sma:SMA50"
+  },
+  {
+    "configuration": {
+      "variant": "trend_sma:SMA100"
+    },
+    "daily_sharpe": 0.04570667979822048,
+    "kind": "daily-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "daily:DOGEUSDT:trend_sma:SMA100"
+  },
+  {
+    "configuration": {
+      "variant": "trend_sma:SMA150"
+    },
+    "daily_sharpe": 0.046822719552587794,
+    "kind": "daily-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "daily:DOGEUSDT:trend_sma:SMA150"
+  },
+  {
+    "configuration": {
+      "variant": "trend_sma:SMA200"
+    },
+    "daily_sharpe": 0.04607417854080129,
+    "kind": "daily-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "daily:DOGEUSDT:trend_sma:SMA200"
+  },
+  {
+    "configuration": {
+      "variant": "trend_sma:X20/100"
+    },
+    "daily_sharpe": 0.043990052566568544,
+    "kind": "daily-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "daily:DOGEUSDT:trend_sma:X20/100"
+  },
+  {
+    "configuration": {
+      "variant": "trend_sma:X50/200"
+    },
+    "daily_sharpe": 0.044453403660719676,
+    "kind": "daily-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "daily:DOGEUSDT:trend_sma:X50/200"
+  },
+  {
+    "configuration": {
+      "variant": "tsmom:L30"
+    },
+    "daily_sharpe": 0.041810481827491544,
+    "kind": "daily-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "daily:DOGEUSDT:tsmom:L30"
+  },
+  {
+    "configuration": {
+      "variant": "tsmom:L60"
+    },
+    "daily_sharpe": 0.03813176585148142,
+    "kind": "daily-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "daily:DOGEUSDT:tsmom:L60"
+  },
+  {
+    "configuration": {
+      "variant": "tsmom:L90"
+    },
+    "daily_sharpe": 0.04125231773864744,
+    "kind": "daily-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "daily:DOGEUSDT:tsmom:L90"
+  },
+  {
+    "configuration": {
+      "variant": "tsmom:L180"
+    },
+    "daily_sharpe": 0.04890305326458337,
+    "kind": "daily-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "daily:DOGEUSDT:tsmom:L180"
+  },
+  {
+    "configuration": {
+      "variant": "donchian:20/10"
+    },
+    "daily_sharpe": 0.03449542129226912,
+    "kind": "daily-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "daily:DOGEUSDT:donchian:20/10"
+  },
+  {
+    "configuration": {
+      "variant": "donchian:55/20"
+    },
+    "daily_sharpe": 0.04048836976070895,
+    "kind": "daily-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "daily:DOGEUSDT:donchian:55/20"
+  },
+  {
+    "configuration": {
+      "variant": "donchian:100/50"
+    },
+    "daily_sharpe": 0.039229518569253975,
+    "kind": "daily-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "daily:DOGEUSDT:donchian:100/50"
+  },
+  {
+    "configuration": {
+      "variant": "meanrev:RSI2<5"
+    },
+    "daily_sharpe": 0.021809945197989317,
+    "kind": "daily-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "daily:DOGEUSDT:meanrev:RSI2<5"
+  },
+  {
+    "configuration": {
+      "variant": "meanrev:RSI2<10"
+    },
+    "daily_sharpe": 0.02536538699764278,
+    "kind": "daily-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "daily:DOGEUSDT:meanrev:RSI2<10"
+  },
+  {
+    "configuration": {
+      "variant": "meanrev:RSI2<20"
+    },
+    "daily_sharpe": 0.02511600567367394,
+    "kind": "daily-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "daily:DOGEUSDT:meanrev:RSI2<20"
+  },
+  {
+    "configuration": {
+      "variant": "regime:SMA200&breadth>0.4"
+    },
+    "daily_sharpe": 0.046057834972721735,
+    "kind": "daily-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "daily:DOGEUSDT:regime:SMA200&breadth>0.4"
+  },
+  {
+    "configuration": {
+      "variant": "regime:SMA200&breadth>0.5"
+    },
+    "daily_sharpe": 0.045227128253527996,
+    "kind": "daily-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "daily:DOGEUSDT:regime:SMA200&breadth>0.5"
+  },
+  {
+    "configuration": {
+      "variant": "regime:SMA200&breadth>0.6"
+    },
+    "daily_sharpe": 0.052729743903810855,
+    "kind": "daily-fixed",
+    "symbol": "DOGEUSDT",
+    "trial_id": "daily:DOGEUSDT:regime:SMA200&breadth>0.6"
+  },
+  {
+    "configuration": {
+      "family": "donchian"
+    },
+    "daily_sharpe": 0.036986228635885784,
+    "kind": "adaptive-walkforward",
+    "symbol": "DOGEUSDT",
+    "trial_id": "walkforward:DOGEUSDT:donchian"
+  },
+  {
+    "configuration": {
+      "family": "meanrev"
+    },
+    "daily_sharpe": -0.007403856818513096,
+    "kind": "adaptive-walkforward",
+    "symbol": "DOGEUSDT",
+    "trial_id": "walkforward:DOGEUSDT:meanrev"
+  },
+  {
+    "configuration": {
+      "family": "regime"
+    },
+    "daily_sharpe": 0.021884388393979493,
+    "kind": "adaptive-walkforward",
+    "symbol": "DOGEUSDT",
+    "trial_id": "walkforward:DOGEUSDT:regime"
+  },
+  {
+    "configuration": {
+      "family": "trend_sma"
+    },
+    "daily_sharpe": 0.03669836272721447,
+    "kind": "adaptive-walkforward",
+    "symbol": "DOGEUSDT",
+    "trial_id": "walkforward:DOGEUSDT:trend_sma"
+  },
+  {
+    "configuration": {
+      "family": "tsmom"
+    },
+    "daily_sharpe": 0.047089176595721385,
+    "kind": "adaptive-walkforward",
+    "symbol": "DOGEUSDT",
+    "trial_id": "walkforward:DOGEUSDT:tsmom"
+  },
+  {
+    "configuration": {
+      "variant": "trend_sma:SMA50"
+    },
+    "daily_sharpe": 0.045320623557810864,
+    "kind": "daily-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "daily:ETHUSDT:trend_sma:SMA50"
+  },
+  {
+    "configuration": {
+      "variant": "trend_sma:SMA100"
+    },
+    "daily_sharpe": 0.03313686899197967,
+    "kind": "daily-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "daily:ETHUSDT:trend_sma:SMA100"
+  },
+  {
+    "configuration": {
+      "variant": "trend_sma:SMA150"
+    },
+    "daily_sharpe": 0.037733127063731636,
+    "kind": "daily-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "daily:ETHUSDT:trend_sma:SMA150"
+  },
+  {
+    "configuration": {
+      "variant": "trend_sma:SMA200"
+    },
+    "daily_sharpe": 0.03289100949878254,
+    "kind": "daily-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "daily:ETHUSDT:trend_sma:SMA200"
+  },
+  {
+    "configuration": {
+      "variant": "trend_sma:X20/100"
+    },
+    "daily_sharpe": 0.028714622709356222,
+    "kind": "daily-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "daily:ETHUSDT:trend_sma:X20/100"
+  },
+  {
+    "configuration": {
+      "variant": "trend_sma:X50/200"
+    },
+    "daily_sharpe": 0.03313323576408151,
+    "kind": "daily-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "daily:ETHUSDT:trend_sma:X50/200"
+  },
+  {
+    "configuration": {
+      "variant": "tsmom:L30"
+    },
+    "daily_sharpe": 0.04217204585506841,
+    "kind": "daily-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "daily:ETHUSDT:tsmom:L30"
+  },
+  {
+    "configuration": {
+      "variant": "tsmom:L60"
+    },
+    "daily_sharpe": 0.036556299121400175,
+    "kind": "daily-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "daily:ETHUSDT:tsmom:L60"
+  },
+  {
+    "configuration": {
+      "variant": "tsmom:L90"
+    },
+    "daily_sharpe": 0.032181021570565634,
+    "kind": "daily-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "daily:ETHUSDT:tsmom:L90"
+  },
+  {
+    "configuration": {
+      "variant": "tsmom:L180"
+    },
+    "daily_sharpe": 0.02852734953535523,
+    "kind": "daily-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "daily:ETHUSDT:tsmom:L180"
+  },
+  {
+    "configuration": {
+      "variant": "donchian:20/10"
+    },
+    "daily_sharpe": 0.043670927029006844,
+    "kind": "daily-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "daily:ETHUSDT:donchian:20/10"
+  },
+  {
+    "configuration": {
+      "variant": "donchian:55/20"
+    },
+    "daily_sharpe": 0.03668952628594016,
+    "kind": "daily-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "daily:ETHUSDT:donchian:55/20"
+  },
+  {
+    "configuration": {
+      "variant": "donchian:100/50"
+    },
+    "daily_sharpe": 0.039137152735943315,
+    "kind": "daily-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "daily:ETHUSDT:donchian:100/50"
+  },
+  {
+    "configuration": {
+      "variant": "meanrev:RSI2<5"
+    },
+    "daily_sharpe": -0.00427124800502059,
+    "kind": "daily-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "daily:ETHUSDT:meanrev:RSI2<5"
+  },
+  {
+    "configuration": {
+      "variant": "meanrev:RSI2<10"
+    },
+    "daily_sharpe": -0.0040730918837742726,
+    "kind": "daily-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "daily:ETHUSDT:meanrev:RSI2<10"
+  },
+  {
+    "configuration": {
+      "variant": "meanrev:RSI2<20"
+    },
+    "daily_sharpe": 0.006393931294235766,
+    "kind": "daily-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "daily:ETHUSDT:meanrev:RSI2<20"
+  },
+  {
+    "configuration": {
+      "variant": "regime:SMA200&breadth>0.4"
+    },
+    "daily_sharpe": 0.03263457348810648,
+    "kind": "daily-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "daily:ETHUSDT:regime:SMA200&breadth>0.4"
+  },
+  {
+    "configuration": {
+      "variant": "regime:SMA200&breadth>0.5"
+    },
+    "daily_sharpe": 0.03060388386632893,
+    "kind": "daily-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "daily:ETHUSDT:regime:SMA200&breadth>0.5"
+  },
+  {
+    "configuration": {
+      "variant": "regime:SMA200&breadth>0.6"
+    },
+    "daily_sharpe": 0.038148905901578364,
+    "kind": "daily-fixed",
+    "symbol": "ETHUSDT",
+    "trial_id": "daily:ETHUSDT:regime:SMA200&breadth>0.6"
+  },
+  {
+    "configuration": {
+      "family": "donchian"
+    },
+    "daily_sharpe": 0.042354488587485334,
+    "kind": "adaptive-walkforward",
+    "symbol": "ETHUSDT",
+    "trial_id": "walkforward:ETHUSDT:donchian"
+  },
+  {
+    "configuration": {
+      "family": "meanrev"
+    },
+    "daily_sharpe": 0.00625775073955728,
+    "kind": "adaptive-walkforward",
+    "symbol": "ETHUSDT",
+    "trial_id": "walkforward:ETHUSDT:meanrev"
+  },
+  {
+    "configuration": {
+      "family": "regime"
+    },
+    "daily_sharpe": 0.04468716979155416,
+    "kind": "adaptive-walkforward",
+    "symbol": "ETHUSDT",
+    "trial_id": "walkforward:ETHUSDT:regime"
+  },
+  {
+    "configuration": {
+      "family": "trend_sma"
+    },
+    "daily_sharpe": 0.05329579271930284,
+    "kind": "adaptive-walkforward",
+    "symbol": "ETHUSDT",
+    "trial_id": "walkforward:ETHUSDT:trend_sma"
+  },
+  {
+    "configuration": {
+      "family": "tsmom"
+    },
+    "daily_sharpe": 0.04131194751822279,
+    "kind": "adaptive-walkforward",
+    "symbol": "ETHUSDT",
+    "trial_id": "walkforward:ETHUSDT:tsmom"
+  },
+  {
+    "configuration": {
+      "calendar": "weekly",
+      "cost_multiplier": 1,
+      "lookback_days": 60,
+      "role": "candidate",
+      "trial_id": "weekly:L60"
+    },
+    "daily_sharpe": 0.06230115584762447,
+    "kind": "candidate",
+    "symbol": "BTCUSDT",
+    "trial_id": "weekly:L60"
+  },
+  {
+    "configuration": {
+      "calendar": "daily",
+      "cost_multiplier": 1,
+      "lookback_days": 60,
+      "role": "matched_daily_control",
+      "trial_id": "daily:L60:matched"
+    },
+    "daily_sharpe": 0.07047640245727375,
+    "kind": "matched_daily_control",
+    "symbol": "BTCUSDT",
+    "trial_id": "daily:L60:matched"
+  },
+  {
+    "configuration": {
+      "calendar": "weekly",
+      "cost_multiplier": 1,
+      "lookback_days": 45,
+      "role": "diagnostic_only",
+      "trial_id": "weekly:L45:sensitivity"
+    },
+    "daily_sharpe": 0.06864854225842387,
+    "kind": "diagnostic_only",
+    "symbol": "BTCUSDT",
+    "trial_id": "weekly:L45:sensitivity"
+  },
+  {
+    "configuration": {
+      "calendar": "weekly",
+      "cost_multiplier": 1,
+      "lookback_days": 75,
+      "role": "diagnostic_only",
+      "trial_id": "weekly:L75:sensitivity"
+    },
+    "daily_sharpe": 0.0555448041211067,
+    "kind": "diagnostic_only",
+    "symbol": "BTCUSDT",
+    "trial_id": "weekly:L75:sensitivity"
+  },
+  {
+    "configuration": {
+      "calendar": "weekly",
+      "cost_multiplier": 2,
+      "lookback_days": 60,
+      "role": "diagnostic_only",
+      "trial_id": "weekly:L60:double_cost"
+    },
+    "daily_sharpe": 0.06055079700879953,
+    "kind": "diagnostic_only",
+    "symbol": "BTCUSDT",
+    "trial_id": "weekly:L60:double_cost"
+  }
+]

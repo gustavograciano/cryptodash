@@ -1,0 +1,13 @@
+{
+  "api_budget_usd": 10,
+  "books_reconciled": 181,
+  "fills_reconciled_decimal": 93740,
+  "freeze_sha256": "7186003fbbce6c57144acf569b677dea0a2e438c45f712b606be5f6b6a82a709",
+  "holdout_reads": 0,
+  "legacy_files_preserved": 32,
+  "network_requests": 0,
+  "protocol_published_before_replay_commit": "cfda7767db6d708df7e205ec20dc09d7cbd3dbbd",
+  "real_money_enabled": false,
+  "registered_trials": 153,
+  "verifier": "python -I research/strategy-study/scripts/verify.py"
+}
