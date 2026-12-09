@@ -47,6 +47,7 @@ jobs:
       - run: python -I -m unittest discover -s research/dsr-calibration-v2/tests -v
       - run: python -I -m unittest discover -s research/reassessment-158/tests -v
       - run: python -I -m unittest discover -s research/tsmom60-preregistered/tests -v
+      - run: python -I -B -m unittest discover -s research/tsmom60-forward/tests -v
       - run: python -I -m unittest discover -s scripts/retirement/tests -v
       - run: dotnet run --project tests/CryptoDash.ResearchRunner -- --verify-dev
       - run: python scripts/verify-deterministic.py

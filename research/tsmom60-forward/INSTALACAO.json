@@ -1,0 +1,37 @@
+{
+  "observed_at_utc": "2026-12-09T12:54:59.7054410Z",
+  "task": "CriptoDash-BTC60-Forward-Paper-v1",
+  "principal_type": "Interactive",
+  "run_level": "Limited",
+  "interval": "PT5M",
+  "wake_to_run": true,
+  "start_when_available": true,
+  "multiple_instances": "IgnoreNew",
+  "last_result": 0,
+  "last_run_utc": "2026-12-09T12:53:59.0000000Z",
+  "next_run_utc": "2026-12-09T12:56:00.0000000Z",
+  "first_tick": {
+    "local_utc": "2026-12-09T12:54:01.401089+00:00",
+    "status": "AGUARDANDO_D0",
+    "freeze_sha256": "547e8d96d40202e265df3712d0f446998851a9b311aa66994dfc1f11499f2fe0"
+  },
+  "registration": {
+    "d0": "2026-12-10",
+    "last_event": "registration",
+    "events": 1,
+    "journal_tip": "b5351ad87875d80ae753cc1774cb3c7051fb0a6477f474c8188bc26ed4a47663",
+    "status": "ARMADO",
+    "decisions": 0,
+    "latest_checkpoint": null,
+    "freeze_sha256": "547e8d96d40202e265df3712d0f446998851a9b311aa66994dfc1f11499f2fe0",
+    "initial_usdt": 250,
+    "real_money_enabled": false,
+    "testnet_enabled": false,
+    "ai_cost_usd": 0,
+    "global_daily_budget_usd": 10
+  },
+  "tests_local": 28,
+  "market_preflight_closed_day": "2026-12-08",
+  "freeze_commit": "5eb6846be78302f3f2d4c13b2ae14849e6f70e14",
+  "operator_note": "A sessão do Gustavo deve estar iniciada. Após reiniciar, a tarefa retoma no logon. O PC deve estar disponível na janela UTC."
+}

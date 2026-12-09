@@ -1,0 +1,39 @@
+{
+  "protocol_version": "1.0",
+  "frozen_at_utc_local_clock": "2026-12-09T12:53:25.175889+00:00",
+  "d0": "2026-12-10",
+  "final_interval": "2029-12-09",
+  "final_settlement_utc": "2029-12-10T00:00:00Z",
+  "first_checkpoint_utc": "2027-03-10T00:00:00Z",
+  "intervals": 1096,
+  "code_commit": "01faf8f4dc073fe72adadb74ff8c34374502e4be",
+  "files": {
+    "PROTOCOLO.md": "50654afe8ec3fb296fde66e287e8720f0084fd7d4f63828b1927591ebb2281b1",
+    "TRIALS-159.json": "01cbd7942d422515c23450356979483e666fe544046a418a4044400f8dc0cefe",
+    "install-windows.ps1": "96c6bb661972ea510a21cc89a5afafc5f594c27c8b967c38f0602d634f709de9",
+    "scripts/exchange_clock.py": "f2b25ea765f0af7c712ceb2bb1b5760296344b182c3e4c6bd82085061236b67b",
+    "scripts/feed.py": "aa0df4391c1f5d9606955e6dacfe34b85a5accc6c434d4801cded878271e3a5f",
+    "scripts/journal.py": "f1aa35d1841282d3e6baca96e32e073b5d8e63d4bcece728ef9dddc0ec2156e0",
+    "scripts/paper.py": "48b5ec891956e1a4d51f2cde9b9192239bce2d499e11c82210a47372d5442d0a",
+    "scripts/replay.py": "7994049e3dec384af661c958c89867c0333580f37ea5e724a7e687b55ef3bc0b",
+    "scripts/rule.py": "c0edfe84555ae100d0aec7bca8334de01d182b4fa80776b5760769df8b6e5f23",
+    "scripts/service.py": "792680cdc33d5c87a7da736a2a269d5eb83bc63887f6de05202768540bd1e585",
+    "scripts/worker.py": "a86e62d50ce84ecd3cd1c6b496ebd1d392a92889896c5b26e5cbc4f0aa523cee"
+  },
+  "criteria": "B",
+  "diagnostic_trials": 159,
+  "diagnostic_variance_ddof0": 0.008394078963682999,
+  "initial_usdt": 250,
+  "real_money_enabled": false,
+  "testnet_enabled": false,
+  "global_daily_budget_usd": 10,
+  "paper_ai_budget_usd": 0,
+  "python": "3.13.13",
+  "sqlite": "3.50.4",
+  "authorization": {
+    "approved_by": "Gustavo",
+    "date": "2026-12-09",
+    "time_convention": "Persist closed-bar signal within first UTC minute before theoretical open price read",
+    "install_after_freeze": true
+  }
+}
