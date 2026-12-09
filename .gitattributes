@@ -6,3 +6,4 @@ docs/quant/RESEARCH-PROTOCOL-v1.md text eol=lf
 research/tsmom60-preregistered/** text eol=lf
 scripts/retirement/** text eol=lf
 research/strategy-study/legacy/** -whitespace
+PROTOCOLO-HOLDOUT-TSMOM60.md text eol=lf

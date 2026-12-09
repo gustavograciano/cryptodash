@@ -28,6 +28,8 @@ O teto de US$ 10/dia UTC continua global e compartilhado; não vira US$ 10 por r
 
 O guard e o relatório persistem em `C:\Users\gusta\backup-config-local\cryptodash-retirement`, fora do clone descartável. Resultado futuro: `final-15m.json` e SHA-256. O PC precisa estar ligado para executar no instante marcado; em suspensão/desligado, a tarefa roda na próxima oportunidade. Os próprios mandatos já têm expiração, e os lançadores não reabrem o teste depois dela.
 
+O total desde a criação da carteira original inclui mudanças históricas de regras e intervalo (1h/15m), portanto não é atribuído a uma única estratégia. Somente `frozenPhase`, com baseline e regras congeladas, é usado na comparação de 15 minutos. A parcela anterior permanece histórica e não promove estratégia.
+
 O relatório é de **patrimônio marcado, sem liquidação forçada** do paper antigo: lucro realizado, não realizado, valorização do BTC inicial, incremento sobre essa valorização, taxas já deduzidas, IA confirmada e reserva incerta. Também separa o total desde o início da fase congelada de sete dias. Cobrança sem resposta continua reservada; nunca é zerada para melhorar o líquido. O resultado final de 15/12 ainda não existe em 09/12.
 
 ## Preenchimento BTCBRL
