@@ -34,7 +34,7 @@ export default function StrategyDeskPage() {
   }, [data]);
 
   return <div className="workspace-page"><main className="research-main">
-    <nav style={{ display: 'flex', gap: 20, fontSize: 14 }}><Link to="/trading">Mesa quantitativa</Link><Link to="/trading/office">Escritório visual</Link><Link to="/trading/research">Histórico de pesquisa</Link><Link to="/portfolio">Portfólio</Link></nav>
+    <nav style={{ display: 'flex', gap: 20, fontSize: 14 }}><Link to="/trading">Mesa quantitativa</Link><Link to="/trading/office">Escritório dos agentes</Link><Link to="/trading/research">Histórico de pesquisa</Link><Link to="/portfolio">Portfólio</Link></nav>
     <header className="research-intro"><div>
       <p>CRIPTODASH · MESA DE 10 AGENTES · SOMENTE PAPER</p>
       <h1>Dez agentes, dez estratégias, uma carteira virtual cada.</h1>
