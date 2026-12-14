@@ -4,6 +4,7 @@ Mesa quantitativa de baixa frequência em desenvolvimento. **Nenhuma estratégia
 
 A candidata única é BTC TSMOM60 diário, determinística: long/flat, 100%/0%, fechamento contra 60 barras antes e execução na abertura seguinte. Continua bloqueada para paper prospectivo até os próximos gates; não há LLM, notícia ou memória aprovando/vetando ordens. O escritório 3D apresenta apenas registros históricos.
 
+- [Mesa de 10 agentes: uma estratégia por agente, somente paper](docs/quant/MESA-10-AGENTES.md) (`/trading/agents`).
 - [Decisões desta consolidação, operação local e validação](docs/quant/DETERMINISTIC-TRANSITION.md).
 - [Pré-registro B e ressalva sobre exposição histórica de 2025](PROTOCOLO-HOLDOUT-TSMOM60.md).
 - [Contrato anterior aos testes de implementação](research/tsmom60-preregistered/PROTOCOL-IMPLEMENTATION.md).

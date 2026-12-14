@@ -52,6 +52,16 @@ public static class DependencyInjection
             c.Timeout = TimeSpan.FromSeconds(15);
         }).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(5) }),
             tentativas: 2, atrasoBase: TimeSpan.FromSeconds(2), timeoutTotal: TimeSpan.FromSeconds(45));
+        // Mesa multiestratégia: 10 agentes paper determinísticos, um por regra; leitura pública, sem worker nem ordens.
+        var desk = new CryptoDash.Application.Trading.StrategyDeskOptions(); config.GetSection("StrategyDesk").Bind(desk); desk.Validate(); services.AddSingleton(desk);
+        ResilienciaHttp.Aplicar(services.AddHttpClient(CryptoDash.Infrastructure.External.Binance.BinanceDeskData.SpotClient, c => {
+            c.BaseAddress = new Uri("https://data-api.binance.vision"); c.Timeout = TimeSpan.FromSeconds(15); }),
+            tentativas: 2, atrasoBase: TimeSpan.FromSeconds(2), timeoutTotal: TimeSpan.FromSeconds(45));
+        ResilienciaHttp.Aplicar(services.AddHttpClient(CryptoDash.Infrastructure.External.Binance.BinanceDeskData.FuturesClient, c => {
+            c.BaseAddress = new Uri("https://fapi.binance.com"); c.Timeout = TimeSpan.FromSeconds(15); }),
+            tentativas: 1, atrasoBase: TimeSpan.FromSeconds(2), timeoutTotal: TimeSpan.FromSeconds(30));
+        services.AddSingleton<CryptoDash.Application.Trading.IStrategyDeskData, CryptoDash.Infrastructure.External.Binance.BinanceDeskData>();
+        services.AddSingleton<CryptoDash.Application.Trading.StrategyDeskService>();
         // BinancePaperWorker: historical component only; never registered in the deterministic product.
         var aiPaper = new CryptoDash.Application.Trading.AiPaperOptions(); config.GetSection("AiPaper").Bind(aiPaper); aiPaper.Validate(); services.AddSingleton(aiPaper);
         var parallel = new CryptoDash.Application.Trading.ParallelPaperOptions(); config.GetSection("ParallelPaper").Bind(parallel); services.AddSingleton(parallel);

@@ -11,7 +11,7 @@ export default function DeterministicDeskPage() {
   const digest = useQuery({ queryKey: ['descriptive-daily-digest'], queryFn: async () => (await apiClient.get<{ state: string; text?: string; actualUsd?: number; reservedUsd?: number }>('/trading/deterministic/digest')).data });
   const money = (v: number) => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return <main style={{ maxWidth: 1120, margin: '2rem auto', padding: '1rem', color: '#e2e8f0' }}>
-    <nav><Link to="/portfolio">Portfólio</Link> · <Link to="/trading/office">Escritório visual</Link> · <Link to="/trading/research">Histórico de pesquisa</Link></nav>
+    <nav><Link to="/portfolio">Portfólio</Link> · <Link to="/trading/agents">Mesa de 10 agentes</Link> · <Link to="/trading/office">Escritório visual</Link> · <Link to="/trading/research">Histórico de pesquisa</Link></nav>
     <p>CRIPTODASH · MESA QUANTITATIVA</p><h1>Uma regra. Evidências antes de operar.</h1>
     <p role="status">Dinheiro real desabilitado · Testnet bloqueada · Candidata em pré-registro</p>
     {status.isError && <p role="alert">Não foi possível consultar o estado. Nenhuma operação foi autorizada.</p>}

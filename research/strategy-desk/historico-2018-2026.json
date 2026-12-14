@@ -1,0 +1,468 @@
+{
+  "version": "strategy-desk-v1",
+  "costPerSide": 0.0015,
+  "result": [
+    {
+      "period": "2018-01-01..2024-12-31",
+      "id": "tsmom60",
+      "agent": "Atlas",
+      "metrics": {
+        "From": "2018-01-01",
+        "To": "2024-12-31",
+        "Days": 2557,
+        "StartEquity": 1000,
+        "FinalEquity": 14101.51,
+        "NetPnl": 13101.51,
+        "ReturnPct": 1310.15,
+        "CagrPct": 45.9,
+        "MaxDrawdownPct": 60.64,
+        "Sharpe": 1.03,
+        "Trades": 69,
+        "WinRatePct": 30.9,
+        "ExposurePct": 53.6,
+        "CostsPaid": 974.01
+      }
+    },
+    {
+      "period": "2018-01-01..2024-12-31",
+      "id": "golden-cross",
+      "agent": "Orion",
+      "metrics": {
+        "From": "2018-01-01",
+        "To": "2024-12-31",
+        "Days": 2557,
+        "StartEquity": 1000,
+        "FinalEquity": 6057.35,
+        "NetPnl": 5057.35,
+        "ReturnPct": 505.73,
+        "CagrPct": 29.32,
+        "MaxDrawdownPct": 66.81,
+        "Sharpe": 0.77,
+        "Trades": 8,
+        "WinRatePct": 57.1,
+        "ExposurePct": 52,
+        "CostsPaid": 44.49
+      }
+    },
+    {
+      "period": "2018-01-01..2024-12-31",
+      "id": "donchian",
+      "agent": "Bolt",
+      "metrics": {
+        "From": "2018-01-01",
+        "To": "2024-12-31",
+        "Days": 2557,
+        "StartEquity": 1000,
+        "FinalEquity": 14867.91,
+        "NetPnl": 13867.91,
+        "ReturnPct": 1386.79,
+        "CagrPct": 47.01,
+        "MaxDrawdownPct": 54.3,
+        "Sharpe": 1.11,
+        "Trades": 32,
+        "WinRatePct": 45.2,
+        "ExposurePct": 46.3,
+        "CostsPaid": 629.63
+      }
+    },
+    {
+      "period": "2018-01-01..2024-12-31",
+      "id": "macd",
+      "agent": "Pulse",
+      "metrics": {
+        "From": "2018-01-01",
+        "To": "2024-12-31",
+        "Days": 2557,
+        "StartEquity": 1000,
+        "FinalEquity": 7883.87,
+        "NetPnl": 6883.87,
+        "ReturnPct": 688.39,
+        "CagrPct": 34.28,
+        "MaxDrawdownPct": 54.3,
+        "Sharpe": 0.87,
+        "Trades": 89,
+        "WinRatePct": 39.3,
+        "ExposurePct": 51.2,
+        "CostsPaid": 849.91
+      }
+    },
+    {
+      "period": "2018-01-01..2024-12-31",
+      "id": "rsi2",
+      "agent": "Vera",
+      "metrics": {
+        "From": "2018-01-01",
+        "To": "2024-12-31",
+        "Days": 2557,
+        "StartEquity": 1000,
+        "FinalEquity": 1372.95,
+        "NetPnl": 372.95,
+        "ReturnPct": 37.3,
+        "CagrPct": 4.63,
+        "MaxDrawdownPct": 36.61,
+        "Sharpe": 0.32,
+        "Trades": 57,
+        "WinRatePct": 73.7,
+        "ExposurePct": 8.6,
+        "CostsPaid": 192.94
+      }
+    },
+    {
+      "period": "2018-01-01..2024-12-31",
+      "id": "bollinger",
+      "agent": "Lyra",
+      "metrics": {
+        "From": "2018-01-01",
+        "To": "2024-12-31",
+        "Days": 2557,
+        "StartEquity": 1000,
+        "FinalEquity": 593.27,
+        "NetPnl": -406.73,
+        "ReturnPct": -40.67,
+        "CagrPct": -7.18,
+        "MaxDrawdownPct": 69.29,
+        "Sharpe": -0.02,
+        "Trades": 46,
+        "WinRatePct": 58.7,
+        "ExposurePct": 15.4,
+        "CostsPaid": 90.54
+      }
+    },
+    {
+      "period": "2018-01-01..2024-12-31",
+      "id": "candles",
+      "agent": "Iris",
+      "metrics": {
+        "From": "2018-01-01",
+        "To": "2024-12-31",
+        "Days": 2557,
+        "StartEquity": 1000,
+        "FinalEquity": 978.11,
+        "NetPnl": -21.89,
+        "ReturnPct": -2.19,
+        "CagrPct": -0.32,
+        "MaxDrawdownPct": 45.68,
+        "Sharpe": 0.12,
+        "Trades": 106,
+        "WinRatePct": 41.5,
+        "ExposurePct": 15.3,
+        "CostsPaid": 293.03
+      }
+    },
+    {
+      "period": "2018-01-01..2024-12-31",
+      "id": "vol-target",
+      "agent": "Vault",
+      "metrics": {
+        "From": "2018-01-01",
+        "To": "2024-12-31",
+        "Days": 2557,
+        "StartEquity": 1000,
+        "FinalEquity": 11474.21,
+        "NetPnl": 10474.21,
+        "ReturnPct": 1047.42,
+        "CagrPct": 41.67,
+        "MaxDrawdownPct": 38.11,
+        "Sharpe": 1.13,
+        "Trades": 47,
+        "WinRatePct": 19.6,
+        "ExposurePct": 54.3,
+        "CostsPaid": 542.85
+      }
+    },
+    {
+      "period": "2018-01-01..2024-12-31",
+      "id": "rotation",
+      "agent": "Nova",
+      "metrics": {
+        "From": "2018-01-01",
+        "To": "2024-12-31",
+        "Days": 2557,
+        "StartEquity": 1000,
+        "FinalEquity": 17675.87,
+        "NetPnl": 16675.87,
+        "ReturnPct": 1667.59,
+        "CagrPct": 50.68,
+        "MaxDrawdownPct": 89.11,
+        "Sharpe": 0.92,
+        "Trades": 130,
+        "WinRatePct": 45,
+        "ExposurePct": 80,
+        "CostsPaid": 1135.78
+      }
+    },
+    {
+      "period": "2018-01-01..2024-12-31",
+      "id": "funding-carry",
+      "agent": "Echo",
+      "metrics": {
+        "From": "2018-01-01",
+        "To": "2024-12-31",
+        "Days": 2557,
+        "StartEquity": 1000,
+        "FinalEquity": 1297.7,
+        "NetPnl": 297.7,
+        "ReturnPct": 29.77,
+        "CagrPct": 3.79,
+        "MaxDrawdownPct": 1.42,
+        "Sharpe": 5.36,
+        "Trades": 23,
+        "WinRatePct": 45.5,
+        "ExposurePct": 39.7,
+        "CostsPaid": 77.35
+      }
+    },
+    {
+      "period": "2018-01-01..2024-12-31",
+      "id": "buy-and-hold",
+      "agent": "Refer\u00EAncia",
+      "metrics": {
+        "From": "2018-01-01",
+        "To": "2024-12-31",
+        "Days": 2557,
+        "StartEquity": 1000,
+        "FinalEquity": 6811.98,
+        "NetPnl": 5811.98,
+        "ReturnPct": 581.2,
+        "CagrPct": 31.51,
+        "MaxDrawdownPct": 81.18,
+        "Sharpe": 0.75,
+        "Trades": 1,
+        "WinRatePct": null,
+        "ExposurePct": 100,
+        "CostsPaid": 1.5
+      }
+    },
+    {
+      "period": "2025-01-01..2026-11-30",
+      "id": "tsmom60",
+      "agent": "Atlas",
+      "metrics": {
+        "From": "2025-01-01",
+        "To": "2026-11-30",
+        "Days": 699,
+        "StartEquity": 1000,
+        "FinalEquity": 1001.35,
+        "NetPnl": 1.35,
+        "ReturnPct": 0.14,
+        "CagrPct": 0.07,
+        "MaxDrawdownPct": 28.62,
+        "Sharpe": 0.14,
+        "Trades": 15,
+        "WinRatePct": 26.7,
+        "ExposurePct": 48.5,
+        "CostsPaid": 46.74
+      }
+    },
+    {
+      "period": "2025-01-01..2026-11-30",
+      "id": "golden-cross",
+      "agent": "Orion",
+      "metrics": {
+        "From": "2025-01-01",
+        "To": "2026-11-30",
+        "Days": 699,
+        "StartEquity": 1000,
+        "FinalEquity": 538.41,
+        "NetPnl": -461.59,
+        "ReturnPct": -46.16,
+        "CagrPct": -27.62,
+        "MaxDrawdownPct": 52.99,
+        "Sharpe": -0.96,
+        "Trades": 3,
+        "WinRatePct": 0,
+        "ExposurePct": 51.2,
+        "CostsPaid": 6.16
+      }
+    },
+    {
+      "period": "2025-01-01..2026-11-30",
+      "id": "donchian",
+      "agent": "Bolt",
+      "metrics": {
+        "From": "2025-01-01",
+        "To": "2026-11-30",
+        "Days": 699,
+        "StartEquity": 1000,
+        "FinalEquity": 808.97,
+        "NetPnl": -191.03,
+        "ReturnPct": -19.1,
+        "CagrPct": -10.48,
+        "MaxDrawdownPct": 38.33,
+        "Sharpe": -0.39,
+        "Trades": 11,
+        "WinRatePct": 36.4,
+        "ExposurePct": 38.6,
+        "CostsPaid": 29.06
+      }
+    },
+    {
+      "period": "2025-01-01..2026-11-30",
+      "id": "macd",
+      "agent": "Pulse",
+      "metrics": {
+        "From": "2025-01-01",
+        "To": "2026-11-30",
+        "Days": 699,
+        "StartEquity": 1000,
+        "FinalEquity": 860.18,
+        "NetPnl": -139.82,
+        "ReturnPct": -13.98,
+        "CagrPct": -7.56,
+        "MaxDrawdownPct": 29.31,
+        "Sharpe": -0.15,
+        "Trades": 29,
+        "WinRatePct": 28.6,
+        "ExposurePct": 48.9,
+        "CostsPaid": 74.09
+      }
+    },
+    {
+      "period": "2025-01-01..2026-11-30",
+      "id": "rsi2",
+      "agent": "Vera",
+      "metrics": {
+        "From": "2025-01-01",
+        "To": "2026-11-30",
+        "Days": 699,
+        "StartEquity": 1000,
+        "FinalEquity": 1071.47,
+        "NetPnl": 71.47,
+        "ReturnPct": 7.15,
+        "CagrPct": 3.67,
+        "MaxDrawdownPct": 11.78,
+        "Sharpe": 0.39,
+        "Trades": 15,
+        "WinRatePct": 66.7,
+        "ExposurePct": 8.2,
+        "CostsPaid": 45.09
+      }
+    },
+    {
+      "period": "2025-01-01..2026-11-30",
+      "id": "bollinger",
+      "agent": "Lyra",
+      "metrics": {
+        "From": "2025-01-01",
+        "To": "2026-11-30",
+        "Days": 699,
+        "StartEquity": 1000,
+        "FinalEquity": 865.61,
+        "NetPnl": -134.39,
+        "ReturnPct": -13.44,
+        "CagrPct": -7.26,
+        "MaxDrawdownPct": 35.68,
+        "Sharpe": -0.2,
+        "Trades": 16,
+        "WinRatePct": 62.5,
+        "ExposurePct": 18.6,
+        "CostsPaid": 52.16
+      }
+    },
+    {
+      "period": "2025-01-01..2026-11-30",
+      "id": "candles",
+      "agent": "Iris",
+      "metrics": {
+        "From": "2025-01-01",
+        "To": "2026-11-30",
+        "Days": 699,
+        "StartEquity": 1000,
+        "FinalEquity": 494.67,
+        "NetPnl": -505.33,
+        "ReturnPct": -50.53,
+        "CagrPct": -30.76,
+        "MaxDrawdownPct": 50.67,
+        "Sharpe": -2.01,
+        "Trades": 34,
+        "WinRatePct": 27.3,
+        "ExposurePct": 16.2,
+        "CostsPaid": 68.44
+      }
+    },
+    {
+      "period": "2025-01-01..2026-11-30",
+      "id": "vol-target",
+      "agent": "Vault",
+      "metrics": {
+        "From": "2025-01-01",
+        "To": "2026-11-30",
+        "Days": 699,
+        "StartEquity": 1000,
+        "FinalEquity": 1038.6,
+        "NetPnl": 38.6,
+        "ReturnPct": 3.86,
+        "CagrPct": 2,
+        "MaxDrawdownPct": 25,
+        "Sharpe": 0.21,
+        "Trades": 13,
+        "WinRatePct": 23.1,
+        "ExposurePct": 45.8,
+        "CostsPaid": 40.3
+      }
+    },
+    {
+      "period": "2025-01-01..2026-11-30",
+      "id": "rotation",
+      "agent": "Nova",
+      "metrics": {
+        "From": "2025-01-01",
+        "To": "2026-11-30",
+        "Days": 699,
+        "StartEquity": 1000,
+        "FinalEquity": 218.22,
+        "NetPnl": -781.78,
+        "ReturnPct": -78.18,
+        "CagrPct": -54.84,
+        "MaxDrawdownPct": 83.37,
+        "Sharpe": -0.92,
+        "Trades": 39,
+        "WinRatePct": 30.8,
+        "ExposurePct": 71.1,
+        "CostsPaid": 64.17
+      }
+    },
+    {
+      "period": "2025-01-01..2026-11-30",
+      "id": "funding-carry",
+      "agent": "Echo",
+      "metrics": {
+        "From": "2025-01-01",
+        "To": "2026-11-30",
+        "Days": 699,
+        "StartEquity": 1000,
+        "FinalEquity": 994.61,
+        "NetPnl": -5.39,
+        "ReturnPct": -0.54,
+        "CagrPct": -0.28,
+        "MaxDrawdownPct": 0.54,
+        "Sharpe": -0.91,
+        "Trades": 4,
+        "WinRatePct": 0,
+        "ExposurePct": 8,
+        "CostsPaid": 11.97
+      }
+    },
+    {
+      "period": "2025-01-01..2026-11-30",
+      "id": "buy-and-hold",
+      "agent": "Refer\u00EAncia",
+      "metrics": {
+        "From": "2025-01-01",
+        "To": "2026-11-30",
+        "Days": 699,
+        "StartEquity": 1000,
+        "FinalEquity": 636.1,
+        "NetPnl": -363.9,
+        "ReturnPct": -36.39,
+        "CagrPct": -21.04,
+        "MaxDrawdownPct": 52.97,
+        "Sharpe": -0.33,
+        "Trades": 1,
+        "WinRatePct": null,
+        "ExposurePct": 100,
+        "CostsPaid": 1.5
+      }
+    }
+  ]
+}
