@@ -8,6 +8,7 @@ const TradingOfficePage = lazy(() => import('./features/trading/office3d/OfficeE
 const AgentOfficePage = lazy(() => import('./features/trading/agentOffice/AgentOfficePage'));
 const TradingResearchPage = lazy(() => import('./features/trading/TradingResearchPage'));
 const StrategyDeskPage = lazy(() => import('./features/trading/StrategyDeskPage'));
+const B3FloorPage = lazy(() => import('./features/trading/b3Floor/B3FloorPage'));
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
       <Route path="/trading/ai-paper" element={<Navigate to="/trading" replace />} />
       <Route path="/trading/testnet" element={<Navigate to="/trading" replace />} />
       <Route path="/trading/office" element={<AuthGuard><AgentOfficePage /></AuthGuard>} />
+      <Route path="/trading/office/b3" element={<AuthGuard><B3FloorPage /></AuthGuard>} />
       <Route path="/trading/office/predio" element={<AuthGuard><TradingOfficePage /></AuthGuard>} />
       <Route path="/trading/agents" element={<AuthGuard><StrategyDeskPage /></AuthGuard>} />
       <Route path="/trading/research" element={<AuthGuard><TradingResearchPage /></AuthGuard>} />
