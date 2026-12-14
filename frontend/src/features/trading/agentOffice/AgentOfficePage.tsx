@@ -76,7 +76,8 @@ export default function AgentOfficePage() {
     <header className="ao-topbar">
       <Link to="/trading/office" className="ao-brand"><span className="ao-logo" aria-hidden>◆</span>CriptoDash <small>Escritório</small></Link>
       <nav aria-label="Áreas do produto">
-        <NavLink to="/trading/office" end>Escritório</NavLink>
+        <NavLink to="/trading/office" end>Andar Cripto</NavLink>
+        <NavLink to="/trading/office/b3">Andar B3</NavLink>
         <NavLink to="/trading/agents">Relatório dos agentes</NavLink>
         <NavLink to="/trading" end>Mesa quantitativa</NavLink>
         <NavLink to="/trading/research">Pesquisa</NavLink>

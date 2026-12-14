@@ -1,32 +1,63 @@
 import { useEffect, useRef, useState } from 'react';
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createPalette, box, labelTexture, type Palette } from '../office3d/materials';
+import { createPalette, box, labelTexture } from '../office3d/materials';
 import { desk, plant } from '../office3d/furniture';
 import { robot, type RobotModel } from '../office3d/robots';
 import type { CrewRobot } from '../office3d/crewTypes';
-import { ACTIVITY, activityOf, agentColor, positionLabel, taskLine, type Agent } from './model';
+import { ACTIVITY, activityOf, agentColor, positionLabel, taskLine, type Activity, type Agent, type Tone } from './model';
 
-type Props = { agents: Agent[]; dimmed: Set<string>; selected: string | null; onSelect: (id: string | null) => void; onFail: () => void };
-type Bot = RobotModel & { agent: Agent; screen: T.MeshBasicMaterial; ring: T.MeshBasicMaterial; screenKey: string; beacon: T.Mesh; glow: T.PointLight };
+/** O que muda de um andar para outro: textos, cores e o quadro da parede. A sala, as mesas e os robôs são os mesmos. */
+export type OfficeAgent = { id: string; agent: string; name: string };
+export type OfficeStatus = { act: Activity; label: string; verb: string; tone: Tone; color: string };
+export type ScreenLine = { text: string; color?: string; size: number };
+export type OfficeView<A extends OfficeAgent> = {
+  status: (a: A) => OfficeStatus; color: (id: string) => string; screen: (a: A) => ScreenLine[];
+  task: (a: A) => string; footer: (a: A) => string; board: (list: A[]) => ScreenLine[]; screenKey: (a: A) => string;
+};
+const paperPct = (a: Agent) => a.paper ? `Paper ${a.paper.returnPct >= 0 ? '+' : ''}${a.paper.returnPct.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%` : null;
+export const cryptoView: OfficeView<Agent> = {
+  status: a => { const act = activityOf(a); return { act, ...ACTIVITY[act] }; },
+  color: agentColor,
+  screen: a => {
+    const act = activityOf(a); const pnl = a.paper?.returnPct;
+    return [
+      { text: `${a.agent.toUpperCase()} · ${ACTIVITY[act].label}`, color: ACTIVITY[act].color, size: 30 },
+      { text: positionLabel(a.signal), size: 44 },
+      { text: paperPct(a) ?? 'Paper ainda não começou', color: pnl == null ? '#a9bccb' : pnl >= 0 ? '#70edbc' : '#ff8d8a', size: 28 },
+    ];
+  },
+  task: taskLine,
+  footer: a => paperPct(a) ?? positionLabel(a.signal),
+  board: list => {
+    const holding = list.filter(a => activityOf(a) !== 'watching' && activityOf(a) !== 'cut').length;
+    return [
+      { text: `MESA PAPER · ${list.length} AGENTES`, color: '#e8cc87', size: 46 },
+      { text: `${holding} posicionado(s) · ${list.length - holding} em caixa`, size: 34 },
+      { text: 'Dinheiro real bloqueado · decisões no fechamento diário UTC', color: '#a9c0cc', size: 24 },
+    ];
+  },
+  screenKey: a => `${a.signal.asset}/${a.signal.weight}/${a.paper?.returnPct}/${a.cutStatus}`,
+};
+
+type Props<A extends OfficeAgent> = { agents: A[]; view?: OfficeView<A>; dimmed: Set<string>; selected: string | null; onSelect: (id: string | null) => void; onFail: () => void };
+type Bot = RobotModel & { agent: OfficeAgent; screen: T.MeshBasicMaterial; ring: T.MeshBasicMaterial; screenKey: string; beacon: T.Mesh; glow: T.PointLight };
 
 const COLS = 5, GAP_X = 7.6, GAP_Z = 8.4;
-export const seatOf = (index: number) => ({ x: (index % COLS - (COLS - 1) / 2) * GAP_X, z: Math.floor(index / COLS) === 0 ? -GAP_Z / 2 : GAP_Z / 2 });
-
-function screenTexture(p: Palette, a: Agent) {
-  const act = activityOf(a); const pnl = a.paper?.returnPct;
-  return labelTexture(p, [
-    { text: `${a.agent.toUpperCase()} · ${ACTIVITY[act].label}`, color: ACTIVITY[act].color, size: 30 },
-    { text: positionLabel(a.signal), size: 44 },
-    { text: pnl == null ? 'Paper ainda não começou' : `Paper ${pnl >= 0 ? '+' : ''}${pnl.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`, color: pnl == null ? '#a9bccb' : pnl >= 0 ? '#70edbc' : '#ff8d8a', size: 28 },
-  ]);
-}
+/** Duas fileiras de até 5 mesas; com 5 agentes ou menos, uma fileira centralizada. */
+export const seatOf = (index: number, count = 10) => {
+  const perRow = Math.min(COLS, Math.max(1, count)); const rows = Math.ceil(count / perRow); const row = Math.floor(index / perRow);
+  const inRow = Math.min(perRow, count - row * perRow);
+  return { x: (index % perRow - (inRow - 1) / 2) * GAP_X, z: rows === 1 ? 0 : row === 0 ? -GAP_Z / 2 : GAP_Z / 2 };
+};
 
 /** Escritório aberto com um robô por agente. Os rótulos HTML sobre cada robô são projetados a partir da cena 3D. */
-export default function AgentOfficeScene({ agents, dimmed, selected, onSelect, onFail }: Props) {
+export default function AgentOfficeScene<A extends OfficeAgent = Agent>({ agents, view: given, dimmed, selected, onSelect, onFail }: Props<A>) {
+  const view = given ?? (cryptoView as unknown as OfficeView<A>);
+  const viewRef = useRef(view); viewRef.current = view;
   const host = useRef<HTMLDivElement>(null);
   const labels = useRef(new Map<string, HTMLButtonElement>());
-  const api = useRef<{ select: (id: string | null) => void; refresh: (list: Agent[], dim: Set<string>) => void } | null>(null);
+  const api = useRef<{ select: (id: string | null) => void; refresh: (list: A[], dim: Set<string>) => void } | null>(null);
   const cb = useRef({ onSelect, onFail }); cb.current = { onSelect, onFail };
   const [ready, setReady] = useState(false);
   const ids = agents.map(a => a.id).join('/');
@@ -64,35 +95,31 @@ export default function AgentOfficeScene({ agents, dimmed, selected, onSelect, o
 
     const bots = new Map<string, Bot>();
     agents.forEach((a, i) => {
-      const { x, z } = seatOf(i); const color = agentColor(a.id);
+      const v = viewRef.current; const { x, z } = seatOf(i, agents.length); const color = v.color(a.id); const st = v.status(a);
       const station = desk(room, p, x, z, a.agent, a.name, a.id);
       const crew: CrewRobot = { id: a.id, name: a.agent, role: a.name, floor: 1, color, kind: 'Strategy', state: '', task: '', metricLabel: '', metricValue: '', metricSource: '', walletId: null, calls: 0, costUsd: 0, desk: null };
       const model = robot(p, crew);
       model.group.scale.setScalar(1.3); model.home.set(x + .55, 0, z - 1.25); model.group.position.copy(model.home); model.group.rotation.y = 0; scene.add(model.group);
-      const ring = p.own(new T.MeshBasicMaterial({ color: ACTIVITY[activityOf(a)].color, toneMapped: false, transparent: true, opacity: .95 }));
+      const ring = p.own(new T.MeshBasicMaterial({ color: st.color, toneMapped: false, transparent: true, opacity: .95 }));
       model.halo.material = ring; model.halo.visible = true; model.halo.scale.setScalar(1.25);
       station.hit.userData.agentId = a.id;
       // Farol de status sobre a cabeça: mesma cor do anel, visível mesmo com o robô atrás da mesa.
       const beacon = new T.Mesh(p.own(new T.OctahedronGeometry(.17, 0)), ring); beacon.position.y = 2.35; model.group.add(beacon);
-      const glow = new T.PointLight(ACTIVITY[activityOf(a)].color, 2.2, 4.5, 2); glow.position.set(-.9, 1.9, .6); model.group.add(glow);
+      const glow = new T.PointLight(st.color, 2.2, 4.5, 2); glow.position.set(-.9, 1.9, .6); model.group.add(glow);
       bots.set(a.id, { ...model, agent: a, screen: station.screenMaterial, ring, screenKey: '', beacon, glow });
     });
 
-    function refresh(list: Agent[], dim: Set<string>) {
+    function refresh(list: A[], dim: Set<string>) {
+      const v = viewRef.current;
       if (board.map) p.release(board.map);
-      const holding = list.filter(a => activityOf(a) !== 'watching' && activityOf(a) !== 'cut').length;
-      board.map = labelTexture(p, [
-        { text: 'MESA PAPER · 10 AGENTES', color: '#e8cc87', size: 46 },
-        { text: `${holding} posicionado(s) · ${list.length - holding} em caixa`, size: 34 },
-        { text: 'Dinheiro real bloqueado · decisões no fechamento diário UTC', color: '#a9c0cc', size: 24 },
-      ], '#0c1c23', 1024, 256);
+      board.map = labelTexture(p, v.board(list), '#0c1c23', 1024, 256);
       board.needsUpdate = true; boardMesh.visible = true;
       for (const a of list) {
-        const bot = bots.get(a.id); if (!bot) continue; bot.agent = a;
-        const key = `${a.signal.asset}/${a.signal.weight}/${a.paper?.returnPct}/${a.cutStatus}`;
-        if (key !== bot.screenKey) { if (bot.screen.map) p.release(bot.screen.map); bot.screen.map = screenTexture(p, a); bot.screen.needsUpdate = true; bot.screenKey = key; }
-        bot.ring.color.set(ACTIVITY[activityOf(a)].color); bot.glow.color.set(ACTIVITY[activityOf(a)].color);
-        bot.glow.intensity = dim.has(a.id) ? 0 : activityOf(a) === 'watching' ? .6 : 2.4;
+        const bot = bots.get(a.id); if (!bot) continue; bot.agent = a; const st = v.status(a);
+        const key = v.screenKey(a);
+        if (key !== bot.screenKey) { if (bot.screen.map) p.release(bot.screen.map); bot.screen.map = labelTexture(p, v.screen(a)); bot.screen.needsUpdate = true; bot.screenKey = key; }
+        bot.ring.color.set(st.color); bot.glow.color.set(st.color);
+        bot.glow.intensity = dim.has(a.id) ? 0 : st.act === 'watching' ? .6 : 2.4;
         bot.ring.opacity = dim.has(a.id) ? .15 : .95;
       }
     }
@@ -109,9 +136,10 @@ export default function AgentOfficeScene({ agents, dimmed, selected, onSelect, o
       const bot = id ? bots.get(id) : null;
       if (bot) { goalTarget.copy(bot.group.position).add(new T.Vector3(-.4, 1.6, .4)); goalCam.copy(goalTarget).add(new T.Vector3(4.5, 4.2, 8.5)); }
       else {
-        goalTarget.set(0, 0, 2.4);
+        const oneRow = bots.size <= COLS;
+        goalTarget.set(0, oneRow ? 1.4 : 0, oneRow ? -2.2 : 2.4);
         const fit = Math.max(1, 1.7 / Math.max(camera.aspect, .5));
-        goalCam.set(0, 19 * fit, 25 * fit);
+        goalCam.set(0, (oneRow ? 14.5 : 19) * fit, (oneRow ? 25 : 25) * fit);
       }
       if (motion.matches) { camera.position.copy(goalCam); controls.target.copy(goalTarget); moving = false; }
     }
@@ -148,7 +176,7 @@ export default function AgentOfficeScene({ agents, dimmed, selected, onSelect, o
       if (moving) { const k = 1 - Math.exp(-dt * 4.5); camera.position.lerp(goalCam, k); controls.target.lerp(goalTarget, k); if (camera.position.distanceTo(goalCam) < .03) moving = false; }
       controls.update();
       for (const [id, bot] of bots) {
-        const act = activityOf(bot.agent); const phase = id.length;
+        const act = viewRef.current.status(bot.agent as A).act; const phase = id.length;
         bot.body.position.y = still ? 0 : Math.sin(t * 1.4 + phase) * .02;
         bot.arms.forEach((arm, i) => {
           arm.rotation.x = still ? -.3 : act === 'holding' || act === 'carry' ? -1.6 + Math.sin(t * 10 + i * 2 + phase) * .12 : act === 'cut' ? .1 : -.25 + Math.sin(t * .8 + i) * .05;
@@ -186,13 +214,13 @@ export default function AgentOfficeScene({ agents, dimmed, selected, onSelect, o
 
   return <div ref={host} className="ao-scene">
     <div className="ao-scene-labels">{agents.map(a => {
-      const act = activityOf(a);
+      const st = view.status(a);
       return <button key={a.id} ref={el => { if (el) labels.current.set(a.id, el); else labels.current.delete(a.id); }}
         className={`ao-bubble ${selected === a.id ? 'is-selected' : ''} ${dimmed.has(a.id) ? 'is-dimmed' : ''}`}
-        onClick={() => onSelect(a.id)} aria-label={`${a.agent}: ${ACTIVITY[act].verb}. ${taskLine(a)}`}>
-        <span className="ao-bubble-head"><i style={{ background: agentColor(a.id) }} /><strong>{a.agent}</strong><em className={`ao-tone-${ACTIVITY[act].tone}`}>{ACTIVITY[act].label}</em></span>
-        <span className="ao-bubble-task">{taskLine(a)}</span>
-        <span className="ao-bubble-pnl">{a.paper ? `Paper ${a.paper.returnPct >= 0 ? '+' : ''}${a.paper.returnPct.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%` : positionLabel(a.signal)}</span>
+        onClick={() => onSelect(a.id)} aria-label={`${a.agent}: ${st.verb}. ${view.task(a)}`}>
+        <span className="ao-bubble-head"><i style={{ background: view.color(a.id) }} /><strong>{a.agent}</strong><em className={`ao-tone-${st.tone}`}>{st.label}</em></span>
+        <span className="ao-bubble-task">{view.task(a)}</span>
+        <span className="ao-bubble-pnl">{view.footer(a)}</span>
       </button>;
     })}</div>
   </div>;

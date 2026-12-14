@@ -62,6 +62,10 @@ public static class DependencyInjection
             tentativas: 1, atrasoBase: TimeSpan.FromSeconds(2), timeoutTotal: TimeSpan.FromSeconds(30));
         services.AddSingleton<CryptoDash.Application.Trading.IStrategyDeskData, CryptoDash.Infrastructure.External.Binance.BinanceDeskData>();
         services.AddSingleton<CryptoDash.Application.Trading.StrategyDeskService>();
+        // Andar B3 (WIN/WDO): lê barras de 1 min do coletor MT5 em disco; agente de controle em paper, sem ordens.
+        var b3 = new CryptoDash.Application.Trading.B3.B3FloorOptions(); config.GetSection("B3Floor").Bind(b3); b3.Validate(); services.AddSingleton(b3);
+        services.AddSingleton<CryptoDash.Application.Trading.B3.IB3BarSource, CryptoDash.Infrastructure.External.B3.B3CsvBarSource>();
+        services.AddSingleton<CryptoDash.Application.Trading.B3.B3FloorService>();
         // BinancePaperWorker: historical component only; never registered in the deterministic product.
         var aiPaper = new CryptoDash.Application.Trading.AiPaperOptions(); config.GetSection("AiPaper").Bind(aiPaper); aiPaper.Validate(); services.AddSingleton(aiPaper);
         var parallel = new CryptoDash.Application.Trading.ParallelPaperOptions(); config.GetSection("ParallelPaper").Bind(parallel); services.AddSingleton(parallel);
